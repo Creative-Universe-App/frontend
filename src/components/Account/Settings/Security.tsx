@@ -13,8 +13,8 @@ import { SettingsSection } from "@/components/SettingsSection";
 import { usePrototypeAccount } from "@/providers/PrototypeAccountProvider";
 import type { DeviceSession } from "@/providers/prototypeAccount";
 import PasswordEditor from "./PasswordEditor";
-import { mutedText } from "./account.styles";
-import css from "./SecuritySettings.module.css";
+import { mutedText } from "../account.styles";
+import css from "./Security.module.css";
 
 const dateTime = new Intl.DateTimeFormat("en-US", {
   dateStyle: "medium",
@@ -51,7 +51,7 @@ function DeviceAction({ device, onEnd }: { device: DeviceSession; onEnd: () => v
   );
 }
 
-export default function SecuritySettings() {
+export default function Security() {
   const { account, updateAccount, changePassword } = usePrototypeAccount();
   const router = useRouter();
 

@@ -1,9 +1,9 @@
 "use client";
 
 import { usePrototypeAccount } from "@/providers/PrototypeAccountProvider";
-import ProfileSettings from "./ProfileSettings";
-import SecuritySettings from "./SecuritySettings";
-import PreferencesSettings from "./PreferencesSettings";
+import Profile from "./Profile";
+import Security from "./Security";
+import Preferences from "./Preferences";
 import { PageHeader } from "@/components/PageHeader";
 
 export default function Settings({ section }: { section: "profile" | "security" | "preferences" }) {
@@ -13,9 +13,9 @@ export default function Settings({ section }: { section: "profile" | "security" 
     <div className="flex flex-col gap-6 md:gap-8">
       <PageHeader title={section === "profile" ? "Profile" : section === "security" ? "Security" : "Preferences"} lang="en" />
 
-      {section === "profile" && <ProfileSettings key={role} />}
-      {section === "security" && <SecuritySettings key={role} />}
-      {section === "preferences" && <PreferencesSettings />}
+      {section === "profile" && <Profile key={role} />}
+      {section === "security" && <Security key={role} />}
+      {section === "preferences" && <Preferences />}
     </div>
   );
 }

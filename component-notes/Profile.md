@@ -21,8 +21,8 @@ Komposisi halaman profil akun. Mengelola data akun dan layout antarkomponen.
 
 ## Implementation
 
-- [Source](../src/components/Account/Profile.tsx)
-- [Styles](../src/components/Account/Profile.module.css)
+- [Source](../src/components/Account/Profile/Profile.tsx)
+- [Styles](../src/components/Account/Profile/Profile.module.css)
 - [Route](../src/app/account/page.tsx)
 
 [Component Notes](README.md)

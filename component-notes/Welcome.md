@@ -18,7 +18,7 @@ Sapaan berdasarkan nama pengguna dan aksi navigasi detail akun serta pengaturan.
 
 ## Implementation
 
-- [Source](../src/components/Account/Welcome.tsx)
-- [Styles](../src/components/Account/Welcome.module.css)
+- [Source](../src/components/Account/Profile/Welcome.tsx)
+- [Styles](../src/components/Account/Profile/Welcome.module.css)
 
 [Component Notes](README.md)

@@ -10,11 +10,11 @@ import { ToastQueue } from "@react-spectrum/s2/Toast";
 import { usePrototypeAccount } from "@/providers/PrototypeAccountProvider";
 import { departments, getPrototypeAccount } from "@/providers/prototypeAccount";
 import PhotoEditor from "./PhotoEditor";
-import { isNameCorrection, normalizeWhatsApp } from "./profileValidation";
-import { fieldWidth } from "./account.styles";
-import css from "./ProfileSettings.module.css";
+import { isNameCorrection, normalizeWhatsApp } from "../profileValidation";
+import { fieldWidth } from "../account.styles";
+import css from "./Profile.module.css";
 
-export default function ProfileSettings() {
+export default function Profile() {
   const { role, account, updateAccount } = usePrototypeAccount();
   const canEditName = role === "user";
   const canEditWhatsApp = role === "creative" || role === "leader";

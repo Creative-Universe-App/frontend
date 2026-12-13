@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import AccountSettingsFrame from "@/components/Account/AccountSettingsFrame";
+import { SettingsFrame } from "@/components/Account";
 
 export const metadata: Metadata = { title: "Settings | Creative Universe" };
 
 export default function Page() {
   return (
-    <Suspense fallback={null}><AccountSettingsFrame /></Suspense>
+    <Suspense fallback={null}><SettingsFrame /></Suspense>
   );
 }

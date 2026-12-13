@@ -1,3 +1,4 @@
 export { default as AccountLayout } from "./AccountLayout";
-export { default as Settings } from "./Settings";
-export { default as Profile } from "./Profile";
+export { default as Settings } from "./Settings/Settings";
+export { default as Profile } from "./Profile/Profile";
+export { default as SettingsFrame } from "./Settings/SettingsFrame";

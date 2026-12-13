@@ -8,7 +8,7 @@ import { NavigationItem } from "@/components/AppSideNav";
 import { Layout } from "@/components/Layout";
 import Settings from "./Settings";
 
-export default function AccountSettingsFrame() {
+export default function SettingsFrame() {
   const requestedSection = useSearchParams().get("section");
   const section = requestedSection === "security" || requestedSection === "preferences" ? requestedSection : "profile";
   const selectedRoute = `/account/settings?section=${section}`;

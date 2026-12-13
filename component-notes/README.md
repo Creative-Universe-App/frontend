@@ -24,6 +24,13 @@ Ruang kerja pengetahuan khusus UI components Creative Universe. Gunakan untuk ek
 - [Summary](Summary.md)
 - [Overview](Overview.md)
 - [Settings](Settings.md)
+- [SettingsFrame](SettingsFrame.md)
+- [Profile (Settings)](Settings.Profile.md)
+- [Security](Security.md)
+- [Preferences](Preferences.md)
+- [PhotoEditor](PhotoEditor.md)
+- [PasswordEditor](PasswordEditor.md)
+- [Details](Details.md)
 - [PageHeader](PageHeader.md)
 
 ## How to use

@@ -8,8 +8,8 @@ import { InlineAlert, Content, Heading } from "@react-spectrum/s2/InlineAlert";
 import { ToastQueue } from "@react-spectrum/s2/Toast";
 import { getAccountAvatar } from "@/providers/prototypeAccount";
 import { InformationListRow } from "@/components/InformationList";
-import { mutedText } from "./account.styles";
-import css from "./ProfileSettings.module.css";
+import { mutedText } from "../account.styles";
+import css from "./Profile.module.css";
 
 const photoTypes = ["image/jpeg", "image/png", "image/webp"];
 

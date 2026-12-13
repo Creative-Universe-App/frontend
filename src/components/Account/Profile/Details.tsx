@@ -1,10 +1,10 @@
-import { bodyText, mutedText } from "./account.styles";
+import { bodyText, mutedText } from "../account.styles";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 
 const singleColumn = style({ rowGap: 12, marginY: 0 });
 const fieldValue = style({ marginTop: 4 });
 
-export default function AccountDetails({ items, columns = "responsive", emptyLabel = "Belum tersedia" }: {
+export default function Details({ items, columns = "responsive", emptyLabel = "Belum tersedia" }: {
   items: readonly (readonly [string, string | null])[];
   columns?: "one" | "responsive";
   emptyLabel?: string;

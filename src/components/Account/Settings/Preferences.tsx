@@ -6,10 +6,10 @@ import { EditDialog } from "@/components/EditDialog";
 import { InformationList } from "@/components/InformationList";
 import { SettingsSection } from "@/components/SettingsSection";
 import { useTheme } from "@/providers/ThemeProvider";
-import { fieldWidth } from "./account.styles";
-import css from "./PreferencesSettings.module.css";
+import { fieldWidth } from "../account.styles";
+import css from "./Preferences.module.css";
 
-export default function PreferencesSettings() {
+export default function Preferences() {
   const { preference, setPreference } = useTheme();
   const [draft, setDraft] = useState(preference);
   const [isOpen, setOpen] = useState(false);

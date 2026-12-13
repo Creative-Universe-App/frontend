@@ -18,7 +18,7 @@ Identitas akun, informasi profil dan akses ke pengaturan. Mengelola layout inter
 
 ## Implementation
 
-- [Source](../src/components/Account/Summary.tsx)
-- [Styles](../src/components/Account/Summary.module.css)
+- [Source](../src/components/Account/Profile/Summary.tsx)
+- [Styles](../src/components/Account/Profile/Summary.module.css)
 
 [Component Notes](README.md)

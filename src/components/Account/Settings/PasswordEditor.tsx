@@ -4,8 +4,8 @@ import { Form } from "@react-spectrum/s2/Form";
 import { TextField } from "@react-spectrum/s2/TextField";
 import { ToastQueue } from "@react-spectrum/s2/Toast";
 import { demoPassword } from "@/providers/prototypeAccount";
-import { fieldWidth, mutedText } from "./account.styles";
-import css from "./SecuritySettings.module.css";
+import { fieldWidth, mutedText } from "../account.styles";
+import css from "./Security.module.css";
 
 function PasswordForm({ close, onChange }: { close: () => void; onChange: (current: string, replacement: string) => boolean }) {
   const [current, setCurrent] = useState("");

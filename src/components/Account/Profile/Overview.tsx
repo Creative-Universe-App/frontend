@@ -7,7 +7,7 @@ import Chat from "@react-spectrum/s2/icons/Chat";
 import MagicWand from "@react-spectrum/s2/icons/MagicWand";
 import { iconStyle, style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { PrototypeAccount } from "@/providers/prototypeAccount";
-import AccountDetails from "./AccountDetails";
+import Details from "./Details";
 import styles from "./Overview.module.css";
 
 const panel = style({ backgroundColor: "layer-2", borderRadius: "lg", padding: 24 });
@@ -37,7 +37,7 @@ export default function Overview({ account }: { account: PrototypeAccount }) {
 
         <section className={sectionLayout} aria-labelledby="account-contact-title">
           <h3 id="account-contact-title" className={sectionHeading}>Kontak</h3>
-          <AccountDetails columns="one" items={[["Email", account.email], ["WhatsApp", account.whatsapp]]} />
+          <Details columns="one" items={[["Email", account.email], ["WhatsApp", account.whatsapp]]} />
         </section>
         <section aria-labelledby="account-apps-title" className={sectionLayout}>
           <h3 id="account-apps-title" className={sectionHeading}>Akses aplikasi</h3>
@@ -53,7 +53,7 @@ export default function Overview({ account }: { account: PrototypeAccount }) {
         </section>
         <section className={sectionLayout} aria-labelledby="account-access-title">
           <h3 id="account-access-title" className={sectionHeading}>Status dan keanggotaan</h3>
-          <AccountDetails columns="one" items={[
+          <Details columns="one" items={[
             ["Divisi", account.division],
             ["Peran", account.roleLabel],
             ["Status akun", accountStatus],
