@@ -15,6 +15,7 @@ Fondasi komposisi App Frame. Menyatukan struktur header, side, dan content melal
 ## Relationships
 
 - [Navbar](Navbar.md): header yang dikomposisi melalui AppShell.
+- [NotificationsFrame](NotificationsFrame.md): consumer variant header-only untuk full notifications page.
 - [AppSideNav](AppSideNav.md): navigasi side pada variant header-side; Layout mengoordinasikan state dan trigger.
 
 ## Design & behavior

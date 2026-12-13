@@ -5,6 +5,14 @@ import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { ProjectPreview } from "./notifications.types";
 import styles from "./NotificationPreview.module.css";
 
+const previewStyle = style({backgroundColor: "layer-2", borderRadius: "default", padding: 8, display: "flex", flexDirection: "column", gap: 8});
+const imagesStyle = style({display: "flex", gap: 8});
+const thumbnailStyle = style({flexGrow: 1, flexBasis: 0, minWidth: 0});
+const imageStyle = style({width: "full", borderRadius: "default"});
+const footerStyle = style({display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8});
+const titleStyle = style({font: "title-xs"});
+const detailStyle = style({font: "detail-sm", color: "gray-700"});
+
 export default function NotificationPreview({id, project, isCompact = false, referenceImages, referenceTitle, hidden = false}: {
   id?: string;
   project: ProjectPreview;
@@ -55,23 +63,23 @@ export default function NotificationPreview({id, project, isCompact = false, ref
     );
   }
   return (
-    <div className={style({backgroundColor: "layer-2", borderRadius: "default", padding: 8, display: "flex", flexDirection: "column", gap: 8})}>
-      <div className={style({display: "flex", gap: 8})}>
+    <div className={previewStyle}>
+      <div className={imagesStyle}>
         {project.images.map((src, index) => (
-          <div key={src} className={style({flexGrow: 1, flexBasis: 0, minWidth: 0})}>
+          <div key={src} className={thumbnailStyle}>
             <Image src={src} alt={`Project preview ${index + 1}`} width={160} height={160}
-              styles={style({width: "full", borderRadius: "default"})} />
+              styles={imageStyle} />
           </div>
         ))}
       </div>
-      <div className={style({display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8})}>
-        <span className={style({font: "title-xs"})}>{project.title}</span>
+      <div className={footerStyle}>
+        <span className={titleStyle}>{project.title}</span>
         {project.href ? (
           <LinkButton size="S" variant="secondary" href={project.href} aria-label={`Open ${project.title}`}>
             <OpenIn />
           </LinkButton>
         ) : (
-          <span className={style({font: "detail-sm", color: "gray-700"})}>Preview only</span>
+          <span className={detailStyle}>Preview only</span>
         )}
       </div>
     </div>

@@ -9,6 +9,8 @@ Ruang kerja pengetahuan khusus UI components Creative Universe. Gunakan untuk ek
 - [Layout](Layout.md)
 - [Navbar](Navbar.md)
 - [AppSideNav](AppSideNav.md)
+- [NotificationsFrame](NotificationsFrame.md)
+- [NotificationsPage](NotificationsPage.md)
 
 ## How to use
 

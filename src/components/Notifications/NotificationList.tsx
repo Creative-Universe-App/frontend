@@ -11,6 +11,9 @@ interface NotificationListProps {
   onDismiss: (id: string) => void;
 }
 
+const previewList = "notification-list notification-list-preview min-h-0 max-h-[min(400px,calc(100dvh_-_220px))] overflow-y-auto pb-2 md:pb-3";
+const fullList = "notification-list notification-list-flush pb-2 md:pb-3";
+
 const mobileQuery = "(width < 768px)";
 
 function subscribeMobile(listener: () => void) {
@@ -35,9 +38,7 @@ export default function NotificationList({items, onToggleRead, onDismiss, isPrev
     .filter(group => group.items.length > 0), [items]);
 
   return (
-    <div className={isPreview
-      ? "notification-list notification-list-preview min-h-0 max-h-[min(400px,calc(100dvh_-_220px))] overflow-y-auto pb-2 md:pb-3"
-      : "notification-list notification-list-flush pb-2 md:pb-3"}>
+    <div className={isPreview ? previewList : fullList}>
       {groups.length === 0 ? <NotificationEmptyState /> : groups.map(group => (
         <NotificationGroup key={group.title} title={group.title}
           items={group.items} isPreview={isPreview} isCompact={isCompact}
