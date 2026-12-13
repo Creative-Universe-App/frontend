@@ -12,6 +12,7 @@ Pada awal tugas, baca [PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md) dan [README.
 - Gunakan [Design Decision Index](docs/decisions/README.md) untuk menemukan decision records yang relevan. Jangan memuat seluruh folder keputusan secara default.
 - Jika Project Owner menyebut keyword yang terdaftar pada Keyword Index, baca decision record yang ditautkan sebelum implementasi. Ikuti scope dan statusnya; keyword bukan izin rollout global.
 - Periksa source code, public exports, dan konfigurasi aktual sebelum melakukan perubahan.
+- Untuk menjalankan atau memperbaiki preview Codex Cloud, baca [panduan preview](CLOUD_PREVIEW.md).
 - Akses repository pendukung hanya sesuai otoritas dan batasan yang ditetapkan dalam PROJECT_CONTEXT.md.
 
 ## 2. Authority & Scope

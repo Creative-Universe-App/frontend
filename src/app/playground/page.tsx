@@ -5,6 +5,7 @@ import { Link } from "@react-spectrum/s2/Link";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 
 const pages = [
+  { label: "Components", href: "/playground/components" },
   { label: "Typography", href: "/playground/typography" },
   { label: "Navbar", href: "/playground/navbar" },
   { label: "SideNav", href: "/playground/sidenav" },

@@ -3,7 +3,7 @@ import { Button } from "@react-spectrum/s2/Button";
 import { Picker, PickerItem } from "@react-spectrum/s2/Picker";
 import { TextField } from "@react-spectrum/s2/TextField";
 import { TextArea } from "@react-spectrum/s2/TextArea";
-import { SettingsSection } from "@/components/SettingsSection";
+import SupportSection from "./SupportSection";
 import { features } from "./support.config";
 import { full, subtle } from "./support.styles";
 import type { ReportErrors } from "./support.types";
@@ -30,7 +30,7 @@ export default function Report({
   onAttachmentChange, onSubmit,
 }: ReportProps) {
   return (
-    <SettingsSection title="Laporkan kendala" description="Berikan informasi yang membantu kami memahami masalah pada portal.">
+    <SupportSection title="Laporkan kendala" description="Berikan informasi yang membantu kami memahami masalah pada portal.">
       <form noValidate onSubmit={onSubmit} className={css.form}>
         <p className={subtle}>Pratinjau: laporan dan lampiran belum dikirim ke tim bantuan.</p>
         <Picker
@@ -61,6 +61,6 @@ export default function Report({
         </div>
         <div><Button type="submit" variant="accent">Kirim laporan</Button></div>
       </form>
-    </SettingsSection>
+    </SupportSection>
   );
 }

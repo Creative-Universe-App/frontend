@@ -4,6 +4,9 @@ import macros from "unplugin-parcel-macros";
 const plugin = macros.webpack();
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: process.env.CLOUD_PREVIEW_HOSTNAME
+    ? [process.env.CLOUD_PREVIEW_HOSTNAME]
+    : [],
   webpack(config) {
     // Generated macro CSS modules are virtual and must be recreated on each build.
     config.cache = { type: "memory" };

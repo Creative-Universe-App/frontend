@@ -12,7 +12,7 @@ import HelpCircle from "@react-spectrum/s2/icons/HelpCircle";
 import Settings from "@react-spectrum/s2/icons/Settings";
 import { Layout } from "@/components/Layout";
 import { NavigationItem } from "@/components/AppSideNav";
-import { SettingsSection } from "@/components/SettingsSection";
+import DashboardSection from "./DashboardSection";
 import css from "./Dashboard.module.css";
 
 type Kind = "management" | "admin";
@@ -77,28 +77,28 @@ export default function Dashboard({ kind }: { kind: Kind }) {
         </div>
         {isAdmin ? <div className={css.columns}>
           <div className={css.stack}>
-            <div id="accounts"><SettingsSection title="Pengelolaan akun" description="Cari dan tinjau akun serta status aksesnya.">
+            <div id="accounts"><DashboardSection title="Pengelolaan akun" description="Cari dan tinjau akun serta status aksesnya.">
               <div className={css.toolbar}><TextField label="Cari akun" placeholder="Nama atau divisi" value={query} onChange={setQuery} /></div>
               {visibleAccounts.length ? <Rows rows={visibleAccounts.map(a => ({ title: a.name, description: a.description, status: a.status }))} /> : <div className={`${css.panel} ${panel} ${css.empty}`}><p className={muted}>Tidak ada akun contoh yang cocok.</p></div>}
               <p className={muted}>Direktori contoh; tindakan perubahan akun belum tersedia.</p>
-            </SettingsSection></div>
-            <div id="activity"><SettingsSection title="Aktivitas" description="Pantau riwayat tindakan akun, akses, dan operasional."><Unavailable text="Riwayat audit akan ditampilkan setelah sumber data terhubung." /></SettingsSection></div>
+            </DashboardSection></div>
+            <div id="activity"><DashboardSection title="Aktivitas" description="Pantau riwayat tindakan akun, akses, dan operasional."><Unavailable text="Riwayat audit akan ditampilkan setelah sumber data terhubung." /></DashboardSection></div>
           </div>
           <div className={css.stack}>
-            <div id="decisions"><SettingsSection title="Persetujuan Creative" description="Tinjau permohonan onboarding yang membutuhkan keputusan."><Unavailable text="Antrean persetujuan belum terhubung." /></SettingsSection></div>
-            <div id="tickets"><SettingsSection title="Tiket bantuan" description="Pantau laporan dan tindak lanjut yang memerlukan perhatian."><Unavailable text="Antrean tiket belum terhubung." /><div><LinkButton href="/support" variant="secondary" fillStyle="outline">Buka Help &amp; Support</LinkButton></div></SettingsSection></div>
-            <div id="operations"><SettingsSection title="Operasional" description="Status layanan, pemeriksaan, dan maintenance."><Rows rows={[{ title: "Database", description: "Belum ada hasil pemeriksaan", status: "Belum diperiksa" }, { title: "Doran", description: "Sumber layanan belum terhubung", status: "Tidak tersedia" }, { title: "Antrean & worker", description: "Belum ada hasil pemeriksaan", status: "Belum diperiksa" }, { title: "Backup & restore", description: "Laporan belum tersedia", status: "Tidak tersedia" }, { title: "Maintenance", description: "Status dan kontrol belum terhubung", status: "Tidak tersedia" }]} /><p className={muted}>Waktu pemeriksaan terakhir: belum tersedia. Kontrol maintenance belum terhubung.</p></SettingsSection></div>
+            <div id="decisions"><DashboardSection title="Persetujuan Creative" description="Tinjau permohonan onboarding yang membutuhkan keputusan."><Unavailable text="Antrean persetujuan belum terhubung." /></DashboardSection></div>
+            <div id="tickets"><DashboardSection title="Tiket bantuan" description="Pantau laporan dan tindak lanjut yang memerlukan perhatian."><Unavailable text="Antrean tiket belum terhubung." /><div><LinkButton href="/support" variant="secondary" fillStyle="outline">Buka Help &amp; Support</LinkButton></div></DashboardSection></div>
+            <div id="operations"><DashboardSection title="Operasional" description="Status layanan, pemeriksaan, dan maintenance."><Rows rows={[{ title: "Database", description: "Belum ada hasil pemeriksaan", status: "Belum diperiksa" }, { title: "Doran", description: "Sumber layanan belum terhubung", status: "Tidak tersedia" }, { title: "Antrean & worker", description: "Belum ada hasil pemeriksaan", status: "Belum diperiksa" }, { title: "Backup & restore", description: "Laporan belum tersedia", status: "Tidak tersedia" }, { title: "Maintenance", description: "Status dan kontrol belum terhubung", status: "Tidak tersedia" }]} /><p className={muted}>Waktu pemeriksaan terakhir: belum tersedia. Kontrol maintenance belum terhubung.</p></DashboardSection></div>
           </div>
         </div> : <div className={css.columns}>
           <div className={css.stack}>
-            <div id="decisions"><SettingsSection title="Antrean keputusan" description="Tinjau hal yang memerlukan keputusan dari modul terkait."><Unavailable text="Persetujuan Creative dan keputusan pekerjaan belum terhubung." /></SettingsSection></div>
-            <div id="tickets"><SettingsSection title="Tiket bantuan" description="Laporan dalam antrean bersama sesuai izin Help & Support."><Unavailable text="Antrean dan penugasan tiket belum terhubung." /><div><LinkButton href="/support" variant="secondary" fillStyle="outline">Buka Help &amp; Support</LinkButton></div></SettingsSection></div>
-            <div id="work"><SettingsSection title="Rekam kerja" description="Tinjau aktivitas anggota berdasarkan periode dan cakupan."><div className={css.toolbar}><Picker label="Periode" selectedKey={period} onSelectionChange={key => { if (key) setPeriod(String(key)); }}><PickerItem id="bulan-ini">Bulan ini</PickerItem><PickerItem id="bulan-lalu">Bulan lalu</PickerItem></Picker></div><Unavailable text="Aktivitas dari modul sumber belum tersedia untuk periode ini." /></SettingsSection></div>
+            <div id="decisions"><DashboardSection title="Antrean keputusan" description="Tinjau hal yang memerlukan keputusan dari modul terkait."><Unavailable text="Persetujuan Creative dan keputusan pekerjaan belum terhubung." /></DashboardSection></div>
+            <div id="tickets"><DashboardSection title="Tiket bantuan" description="Laporan dalam antrean bersama sesuai izin Help & Support."><Unavailable text="Antrean dan penugasan tiket belum terhubung." /><div><LinkButton href="/support" variant="secondary" fillStyle="outline">Buka Help &amp; Support</LinkButton></div></DashboardSection></div>
+            <div id="work"><DashboardSection title="Rekam kerja" description="Tinjau aktivitas anggota berdasarkan periode dan cakupan."><div className={css.toolbar}><Picker label="Periode" selectedKey={period} onSelectionChange={key => { if (key) setPeriod(String(key)); }}><PickerItem id="bulan-ini">Bulan ini</PickerItem><PickerItem id="bulan-lalu">Bulan lalu</PickerItem></Picker></div><Unavailable text="Aktivitas dari modul sumber belum tersedia untuk periode ini." /></DashboardSection></div>
           </div>
           <div className={css.stack}>
-            <div id="members"><SettingsSection title="Anggota Creative" description={scope === "manager" ? "Pratinjau anggota di seluruh tim Creative." : "Pratinjau anggota dalam cakupan Design."}><TextField label="Cari anggota" placeholder="Nama atau peran" value={query} onChange={setQuery} />{visibleMembers.length ? <Rows rows={visibleMembers.map(member => ({ title: member.name, description: member.role, status: "Aktif" }))} /> : <div className={`${css.panel} ${panel} ${css.empty}`}><p className={muted}>Tidak ada anggota contoh yang cocok.</p></div>}<p className={muted}>Nama dan status di atas adalah data contoh.</p></SettingsSection></div>
-            <SettingsSection title="Aktivitas Sub App" description="Ringkasan kegiatan dari modul dalam cakupan Anda."><Unavailable text="Indikator dan data sumber belum tersedia." /></SettingsSection>
-            <SettingsSection title="Assessment" description="Penilaian dan pelaporan anggota mengikuti aturan Creative Space."><Unavailable text="Data assessment belum terhubung." /></SettingsSection>
+            <div id="members"><DashboardSection title="Anggota Creative" description={scope === "manager" ? "Pratinjau anggota di seluruh tim Creative." : "Pratinjau anggota dalam cakupan Design."}><TextField label="Cari anggota" placeholder="Nama atau peran" value={query} onChange={setQuery} />{visibleMembers.length ? <Rows rows={visibleMembers.map(member => ({ title: member.name, description: member.role, status: "Aktif" }))} /> : <div className={`${css.panel} ${panel} ${css.empty}`}><p className={muted}>Tidak ada anggota contoh yang cocok.</p></div>}<p className={muted}>Nama dan status di atas adalah data contoh.</p></DashboardSection></div>
+            <DashboardSection title="Aktivitas Sub App" description="Ringkasan kegiatan dari modul dalam cakupan Anda."><Unavailable text="Indikator dan data sumber belum tersedia." /></DashboardSection>
+            <DashboardSection title="Assessment" description="Penilaian dan pelaporan anggota mengikuti aturan Creative Space."><Unavailable text="Data assessment belum terhubung." /></DashboardSection>
           </div>
         </div>}
         <p className={`${css.footerNote} ${muted}`}>Akses, angka, dan tindakan pada tampilan ini merupakan pratinjau frontend. Otorisasi dan data sebenarnya harus diperiksa oleh sistem sumber.</p>

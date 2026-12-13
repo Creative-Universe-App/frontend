@@ -9,7 +9,7 @@ import DevicePhone from "@react-spectrum/s2/icons/DevicePhone";
 import { ToastQueue } from "@react-spectrum/s2/Toast";
 import { InformationTable } from "@/components/InformationTable";
 import { InformationList } from "@/components/InformationList";
-import { SettingsSection } from "@/components/SettingsSection";
+import SettingsSection from "./SettingsSection";
 import { usePrototypeAccount } from "@/providers/PrototypeAccountProvider";
 import type { DeviceSession } from "@/providers/prototypeAccount";
 import PasswordEditor from "./PasswordEditor";

@@ -9,3 +9,5 @@ The flow is a frontend preview: tickets exist only in the open page's memory, an
 The route renders SupportFrame, which retains the existing header-side Layout, single ContentArea, SideNav configuration and view-keyed remount. ContentArea owns the main landmark. The private Support view uses PageHeader and data-driven local navigation; Guides, Report and Tickets own their respective presentation. The private useSupport hook retains existing state and validation above the keyed Layout, including draft and tickets when switching views. Feature-local styles are named macros, layout constants and component-owned CSS Modules. No backend or navigation behavior changes are intended.
 
 Runtime QA pending: lint, TypeScript, production build, desktop/mobile layout, guide search, report validation and attachment, ticket detail, view switching and draft persistence.
+
+Support memakai SupportSection lokal untuk menyusun SectionHeader dan konten.

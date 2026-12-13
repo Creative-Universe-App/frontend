@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useSyncExtern
 import { useRouter, useSearchParams } from "next/navigation";
 import { AppShell } from "@/components/Layout";
 import MessagesPage from "./MessagesPage";
-import ConversationPanel from "./ConversationList/ConversationPanel";
+import { useConversationContent } from "./ConversationList/useConversationContent";
 import MessageThread from "./Thread/MessageThread";
 import { useMessages } from "./messages.state";
 import type { ConversationAction, Conversation, MessageAttachment, MessagePerson } from "./messages.types";
@@ -208,6 +208,8 @@ export default function MessagesFrame() {
     requestAnimationFrame(() => listHeading.current?.focus({ preventScroll: true }));
   }, [togglePin, setArchived, deleteConversation, selectedId, router]);
 
+  const conversationContent = useConversationContent({ items: conversations, archivedItems: archivedConversations, activeId: selectedId ?? (isDesktop ? activeId : undefined), onOpen: openConversation, onAction: handleConversationAction, onStartDirect: startDirectMessage, onCreateGroup: startGroup, isDesktop, headingRef: listHeading });
+
   return (
     <div ref={mobileFrame} className={selected ? focusedFrame : listFrame}>
       <AppShell hideNavbarOnMobile={Boolean(selected)} className={selected ? focusedShell : listShell}>
@@ -215,7 +217,7 @@ export default function MessagesFrame() {
           hasSelection={Boolean(selected)}
           listRef={listPanel}
           threadRef={threadPanel}
-          list={<ConversationPanel items={conversations} archivedItems={archivedConversations} activeId={selectedId ?? (isDesktop ? activeId : undefined)} onOpen={openConversation} onAction={handleConversationAction} onStartDirect={startDirectMessage} onCreateGroup={startGroup} isDesktop={isDesktop} headingRef={listHeading} />}
+          list={conversationContent}
           showThread={showThread}
           thread={active ? <MessageThread key={active.id} conversation={active} headingRef={threadHeading} onBack={() => router.push("/messages", { scroll: false })} onSend={sendActiveMessage} onEdit={(id, text) => editMessage(active.id, id, text)} onAction={handleConversationAction} isDraft={isDirectDraft} /> : null}
         />

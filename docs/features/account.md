@@ -12,3 +12,5 @@ Panel **Ringkasan akun** menampilkan Kontak, Status dan keanggotaan, serta Akses
 Perubahan profil, foto, sesi, dan kata sandi berlaku dalam memori selama aplikasi terbuka. Preferensi tema tersimpan di browser dan mengikuti perangkat ketika Auto dipilih. Login dan keamanan menggunakan simulasi frontend; data riwayat dan katalog menggunakan fixture. Ambang koreksi nama merupakan aturan prototipe sementara.
 
 Acuan produk: [View Pengaturan Akun](https://github.com/anjskurniawan/project-notes/blob/45a4c75e7d2504975b339b231a325783196f50b0/Creative%20Universe/Tampilan/Main%20App/Pengaturan%20Akun/View%20Pengaturan%20Akun.md).
+
+Account Settings memakai SettingsSection lokal untuk menyusun SectionHeader dan konten.

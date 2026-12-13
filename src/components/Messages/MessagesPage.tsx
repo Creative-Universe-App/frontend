@@ -23,7 +23,7 @@ export default function MessagesPage({ hasSelection, listRef, threadRef, list, s
   return (
     <Container variant="full" className={`${workspace} ${hasSelection ? "overflow-hidden" : ""} ${workspaceSurface}`}>
       <div ref={listRef} className={`${listLayout} ${hasSelection ? "hidden" : "flex"} ${listSurface}`}>
-        {list}
+        <aside aria-label="Conversation list" className="flex min-h-0 flex-1 flex-col md:overflow-y-auto md:overscroll-contain">{list}</aside>
       </div>
       <section ref={threadRef} aria-label="Conversation workspace" className={`${threadLayout} ${hasSelection ? "flex" : "hidden"} ${threadSurface}`}>
         {showThread && (thread ?? <div className={emptyState}>Select a conversation to get started.</div>)}

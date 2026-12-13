@@ -4,7 +4,7 @@ import { Picker, PickerItem } from "@react-spectrum/s2/Picker";
 import { ToastQueue } from "@react-spectrum/s2/Toast";
 import { EditDialog } from "@/components/EditDialog";
 import { InformationList } from "@/components/InformationList";
-import { SettingsSection } from "@/components/SettingsSection";
+import SettingsSection from "./SettingsSection";
 import { useTheme } from "@/providers/ThemeProvider";
 import { fieldWidth } from "../account.styles";
 import css from "./Preferences.module.css";

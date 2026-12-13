@@ -1,5 +1,4 @@
-.section { display: flex; flex-direction: column; gap: 16px; }
-.section h2 { font-size: 21px; line-height: 31.5px; font-weight: 700; }
+.heading { font-size: 21px; line-height: 31.5px; font-weight: 700; }
 .intro { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 8px; }
 .intro p { min-width: 0; }
 .action { display: flex; flex-shrink: 0; justify-content: flex-end; padding-inline: 32px; }

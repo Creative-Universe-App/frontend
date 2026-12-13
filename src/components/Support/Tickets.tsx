@@ -1,6 +1,6 @@
 import { Button } from "@react-spectrum/s2/Button";
 import File from "@react-spectrum/s2/icons/File";
-import { SettingsSection } from "@/components/SettingsSection";
+import SupportSection from "./SupportSection";
 import { InformationList } from "@/components/InformationList";
 import { body, subtle } from "./support.styles";
 import type { Ticket } from "./support.types";
@@ -15,7 +15,7 @@ interface TicketsProps {
 
 export default function Tickets({ tickets, selected, onSelect, onReport }: TicketsProps) {
   return (
-    <SettingsSection
+    <SupportSection
       title={selected ? "Detail tiket" : "Tiket saya"}
       description={selected ? "Periksa ringkasan dan perkembangan laporan Anda." : "Lihat laporan yang Anda buat dan status penanganannya."}
     >
@@ -49,6 +49,6 @@ export default function Tickets({ tickets, selected, onSelect, onReport }: Ticke
           <Button variant="secondary" fillStyle="outline" onPress={onReport}>Laporkan kendala</Button>
         </div>
       )}
-    </SettingsSection>
+    </SupportSection>
   );
 }

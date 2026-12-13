@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Button } from "@react-spectrum/s2/Button";
 import { EditDialog } from "@/components/EditDialog";
 import { InformationList, InformationListRow } from "@/components/InformationList";
-import { SettingsSection } from "@/components/SettingsSection";
+import SettingsSection from "./SettingsSection";
 import { Form } from "@react-spectrum/s2/Form";
 import { Picker, PickerItem } from "@react-spectrum/s2/Picker";
 import { TextField } from "@react-spectrum/s2/TextField";
