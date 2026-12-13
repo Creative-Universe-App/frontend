@@ -32,6 +32,8 @@ Ruang kerja pengetahuan khusus UI components Creative Universe. Gunakan untuk ek
 - [PasswordEditor](PasswordEditor.md)
 - [Details](Details.md)
 - [PageHeader](PageHeader.md)
+- [NotificationsFrame](NotificationsFrame.md)
+- [NotificationsPage](NotificationsPage.md)
 
 ## How to use
 

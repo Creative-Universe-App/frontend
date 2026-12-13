@@ -12,6 +12,8 @@ interface NotificationGroupProps {
   onDismiss: (id: string) => void;
 }
 
+const headingStyle = style({font: "title-xs"});
+
 export default function NotificationGroup({title, items, isPreview, isCompact, onToggleRead, onDismiss}: NotificationGroupProps) {
   if (!items.length) return null;
   const content = items.map(item => (
@@ -25,7 +27,7 @@ export default function NotificationGroup({title, items, isPreview, isCompact, o
   const GroupHeading = isPreview ? "h3" : "h2";
   return (
     <section aria-label={title}>
-      <div className={style({font: "title-xs"})}>
+      <div className={headingStyle}>
         <GroupHeading className="segment-heading">
           {title}
         </GroupHeading>

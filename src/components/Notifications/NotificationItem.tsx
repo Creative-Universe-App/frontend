@@ -24,6 +24,18 @@ const rowStyle = style({
   paddingY: 12,
 });
 
+const readStyle = style({ backgroundColor: { default: "transparent", ":hover": "gray-100" } });
+const unreadStyle = style({ backgroundColor: { default: "accent-subtle", ":hover": "accent-200" } });
+const unreadText = style({ fontWeight: "bold" });
+const imageStyle = style({width: 40, borderRadius: "default"});
+const headerStyle = style({display: "flex", alignItems: "start", gap: 12});
+const artworkStyle = style({width: 40, flexShrink: 0});
+const bodyStyle = style({flexGrow: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 4});
+const messageStyle = style({font: {default: "ui-xs", md: "ui-sm"}, margin: 0});
+const timeStyle = style({font: "detail-sm", margin: 0});
+const actionsStyle = style({display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0});
+const previewStyle = style({marginTop: 12});
+
 function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, onDismiss}: NotificationItemProps) {
   const project = item.project;
   const isExpandable = project !== undefined;
@@ -35,9 +47,9 @@ function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, on
   const actionSize = isCompact ? "S" : "M";
   const readStatus = item.isRead ? "Read" : "Unread";
   const stateStyle = item.isRead
-    ? style({ backgroundColor: { default: "transparent", ":hover": "gray-100" } })
-    : style({ backgroundColor: { default: "accent-subtle", ":hover": "accent-200" } });
-  const unreadEmphasis = item.isRead ? undefined : style({ fontWeight: "bold" });
+    ? readStyle
+    : unreadStyle;
+  const unreadEmphasis = item.isRead ? undefined : unreadText;
   const reference = isCompact && useReferenceAssets ? item.mobileReference : undefined;
   const displayName = reference?.name ?? item.name;
   const displayMessage = reference?.message ?? item.message;
@@ -51,7 +63,7 @@ function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, on
     <Avatar src={item.image} size={40} alt="" />
   ) : (
     <Image src={item.image} alt="" width={160} height={160}
-      styles={style({width: 40, borderRadius: "default"})} />
+      styles={imageStyle} />
   );
   const actions = (
     <NotificationActions name={displayName} isRead={item.isRead} size={actionSize} isCompact={isCompact}
@@ -62,7 +74,7 @@ function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, on
     <>
       <div className={isCompact
         ? `notification-header-box ${styles.header}`
-        : style({display: "flex", alignItems: "start", gap: 12})}>
+        : headerStyle}>
         {isCompact ? (
           usesStack ? (
             <ListItemAvatar as="div" variant="stack"
@@ -79,11 +91,11 @@ function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, on
               appBadge={reference?.serviceIcon} />
           )
         ) : (
-          <div className={style({width: 40, flexShrink: 0})}>{image}</div>
+          <div className={artworkStyle}>{image}</div>
         )}
         <div className={isCompact
           ? `notification-body ${styles.body}`
-          : style({flexGrow: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 4})}>
+          : bodyStyle}>
           {isCompact ? (
             <>
               <div className={`content ${styles.content}`} id={`content_${containerId}`}>
@@ -93,15 +105,15 @@ function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, on
             </>
           ) : (
             <>
-              <p className={style({font: {default: "ui-xs", md: "ui-sm"}, margin: 0})}>
+              <p className={messageStyle}>
                 <span className={unreadEmphasis}>{item.name}</span>{" "}{item.message}
               </p>
-              <p className={style({font: "detail-sm", margin: 0})}>{item.time}</p>
+              <p className={timeStyle}>{item.time}</p>
             </>
           )}
           {!isCompact && <span role="status" className="sr-only">{displayName}: {readStatus}</span>}
         </div>
-        <div className={isCompact ? `morediv ${styles.actions}` : style({display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0})}>
+        <div className={isCompact ? `morediv ${styles.actions}` : actionsStyle}>
           {isCompact ? <div role="none"><div>{actions}</div></div> : actions}
           {isExpandable && (
             <ActionButton size={actionSize} isQuiet UNSAFE_className={isCompact ? `${isExpanded ? "chevron-box-open " : ""}chevron-box chevronbutton ${styles.chevronButton} ` : undefined} aria-expanded={isExpanded} aria-controls={previewId}
@@ -125,7 +137,7 @@ function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, on
       ) : (
         <div id={previewId} hidden={!isExpanded}>
           {isExpanded && (
-            <div className={style({marginTop: 12})}>
+            <div className={previewStyle}>
               <NotificationPreview project={project} />
             </div>
           )}

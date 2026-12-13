@@ -17,7 +17,7 @@ Kategori registry bukan struktur folder wajib.
 
 | Module | Responsibility | Public Components |
 |---|---|---|
-| [PageHeader](../../src/components/PageHeader/) | Shared page heading with semantic header and h1, Spectrum typography, and consumer-provided title and optional language. | PageHeader, PageHeaderProps (type) |
+| [PageHeader](../../src/components/PageHeader/) | Shared page heading with semantic header and h1, default Spectrum typography, and consumer-provided title and optional language. Optional headingId supports labelled content; className and headingClassName allow consumer-owned layout and an explicit heading style override; children allow content within the header, such as a divider. Existing Settings defaults are unchanged. | PageHeader, PageHeaderProps (type) |
 | [MobileDrawer](../../src/components/MobileDrawer/) | Shared drawer shell and content layout with an optional title, scroll body, and fixed or scrolling footer. ResponsiveDrawer uses that content layout in a React Aria modal drawer on mobile and a Spectrum Popover on desktop for Notifications, Messages, and App Launcher. `ResponsiveDrawer` supports `hideDesktopFooter` for feature-specific opt-out. App Launcher uses it to keep its footer on mobile only. The drawer supplies mobile backdrop, motion, and safe-area handling. Features own their content and trigger state. | MobileDrawer, ResponsiveDrawer, ViewAllFooter |
 | [ListSection](../../src/components/ListSection/) | Shared mobile grouped-list section with title and feature-owned children; uses the Notifications section heading styling. Used by Notifications and Messages drawers. | ListSection |
 | [ListItemContainer](../../src/components/ListItemContainer/) | Shared compact row surface and visual interaction states for Notifications and Messages. Typed article and React Aria Button roots, shared padding, focus ring and theme; content layout and business state remain feature-owned. | ListItemContainer |
@@ -52,7 +52,7 @@ Kategori registry bukan struktur folder wajib.
 | [Support](../../src/components/Support/) | Frontend prototype for help search, issue reports, and a local ticket list and detail view. | Support |
 | [Dashboard](../../src/components/Dashboard/) | Role-oriented Management and Admin dashboard previews with shared layout, navigation, and fixture-based filters. | Dashboard |
 | [Messages](../../src/components/Messages/) | Messaging interface. | MessageMenu, MessagesPage |
-| [Notifications](../../src/components/Notifications/) | Notification interface. | NotificationMenu, NotificationsPage |
+| [Notifications](../../src/components/Notifications/) | `NotificationsFrame` selects the header-only App Frame for `/notifications`. Private `NotificationsPage` owns the full container, sticky PageHeader, scroll and content composition; NotificationList and children are shared with the adaptive NotificationMenu. Both surfaces use the same provider. | NotificationMenu (default), NotificationsFrame |
 | [OperationalAttention](../../src/components/OperationalAttention/) | Operational attention dan queue preview. | OperationalAttention, OperationalQueuePreview |
 
 ## 5. Development & Preview

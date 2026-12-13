@@ -14,12 +14,15 @@ Shared heading halaman. Memusatkan semantic heading dan typography judul.
 
 ## Relationships
 
-- [Settings](Settings.md): consumer.
+- [Settings](Settings.md): consumer default.
+- [NotificationsPage](NotificationsPage.md): consumer dengan sticky header, heading ID, style override yang mempertahankan baseline, dan divider.
 
 ## Implementation
 
 - [Source](../src/components/PageHeader/PageHeader.tsx)
 - [Public entry point](../src/components/PageHeader/index.ts)
+
+Aktual: optional headingId, className, headingClassName dan children mendukung komposisi notification tanpa mengubah default Settings. Layout, divider dan style khusus route tetap consumer-owned.
 
 ## Next
 

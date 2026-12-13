@@ -15,6 +15,7 @@ Global navigation dan utility actions. Reference implementation untuk kualitas o
 ## Relationships
 
 - [Layout](Layout.md): consumer tidak merakit ulang private children Navbar; header dikomposisi melalui AppShell.
+- [NotificationsPage](NotificationsPage.md): berbagi NotificationList dan provider dengan NotificationMenu pada Navbar.
 - [AppSideNav](AppSideNav.md): terkait melalui navigationTrigger yang dikoordinasikan oleh Layout, bukan kepemilikan side panel oleh Navbar.
 
 ## Implementation
