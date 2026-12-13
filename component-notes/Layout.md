@@ -21,7 +21,7 @@ Fondasi komposisi App Frame. Menyatukan struktur header, side, dan content melal
 - [Profile](Profile.md): konten route dengan variant `header-only` dan ContentArea `single`.
 
 - [Settings](Settings.md): konten route dengan variant `header-side` dan ContentArea `single`.
-- [NotificationsFrame](NotificationsFrame.md): consumer variant `header-only` dengan scroll ownership pada full notification page.
+- [NotificationsFrame](NotificationsFrame.md): consumer variant `header-only` dan ContentArea `single` dengan scroll ownership pada full notification page.
 
 ## Design & behavior
 

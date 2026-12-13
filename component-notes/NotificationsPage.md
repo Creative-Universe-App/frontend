@@ -10,11 +10,11 @@ tags:
 
 ## Overview
 
-Private view untuk full notification feed. Memiliki Full Container, sticky heading, content section, dan scroll ownership; mengambil items dan callbacks dari NotificationsProvider.
+Private view untuk full notification feed. Memiliki wrapper full-width non-landmark, sticky heading, content section, dan scroll ownership; mengambil items dan callbacks dari NotificationsProvider.
 
 ## Relationships
 
-- [NotificationsFrame](NotificationsFrame.md): parent yang memilih App Frame.
+- [NotificationsFrame](NotificationsFrame.md): parent yang memilih App Frame dan ContentArea single; ContentArea memiliki satu-satunya landmark `<main>` untuk halaman.
 - [PageHeader](PageHeader.md): shared semantic heading, dengan sticky layout dan divider milik halaman.
 - [Navbar](Navbar.md): NotificationMenu dan halaman menggunakan NotificationList, children, serta provider yang sama; tidak ada fork item atau state.
 

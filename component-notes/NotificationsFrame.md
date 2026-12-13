@@ -14,7 +14,7 @@ Composition entry point untuk route `/notifications`. Route hanya merender frame
 
 ## Relationships
 
-- [Layout](Layout.md): menyediakan App Frame `header-only` dan Navbar.
+- [Layout](Layout.md): menyediakan App Frame `header-only`, Navbar, dan ContentArea `single` sebagai pemilik landmark main.
 - [NotificationsPage](NotificationsPage.md): private content composition untuk full notifications page.
 
 ## Implementation

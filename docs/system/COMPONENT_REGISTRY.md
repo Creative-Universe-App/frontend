@@ -52,7 +52,7 @@ Kategori registry bukan struktur folder wajib.
 | [Support](../../src/components/Support/) | Frontend prototype for help search, issue reports, and a local ticket list and detail view. | Support |
 | [Dashboard](../../src/components/Dashboard/) | Role-oriented Management and Admin dashboard previews with shared layout, navigation, and fixture-based filters. | Dashboard |
 | [Messages](../../src/components/Messages/) | Messaging interface. | MessageMenu, MessagesPage |
-| [Notifications](../../src/components/Notifications/) | `NotificationsFrame` selects the header-only App Frame for `/notifications`. Private `NotificationsPage` owns the full container, sticky PageHeader, scroll and content composition; NotificationList and children are shared with the adaptive NotificationMenu. Both surfaces use the same provider. | NotificationMenu (default), NotificationsFrame |
+| [Notifications](../../src/components/Notifications/) | `NotificationsFrame` selects the header-only App Frame and single ContentArea for `/notifications`. ContentArea owns the main landmark; private `NotificationsPage` owns the full-width non-landmark wrapper, sticky PageHeader, scroll and content composition; NotificationList and children are shared with the adaptive NotificationMenu. Both surfaces use the same provider. | NotificationMenu (default), NotificationsFrame |
 | [OperationalAttention](../../src/components/OperationalAttention/) | Operational attention dan queue preview. | OperationalAttention, OperationalQueuePreview |
 
 ## 5. Development & Preview
