@@ -6,6 +6,8 @@ import { Layout } from "@/components/Layout";
 import Settings from "./Settings";
 import { getSettingsSection, getSettingsSectionHref, settingsSections } from "./settings.config";
 
+const content = "w-full px-4 md:px-6";
+
 export default function SettingsFrame() {
   const requestedSection = useSearchParams().get("section");
   const { id: section } = getSettingsSection(requestedSection);
@@ -22,7 +24,7 @@ export default function SettingsFrame() {
         ))}
       </>,
     }}>
-      <div lang="en" className="w-full px-4 md:px-6">
+      <div lang="en" className={content}>
         <Settings section={section} />
       </div>
     </Layout>

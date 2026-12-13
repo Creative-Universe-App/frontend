@@ -20,7 +20,7 @@ Konfigurasi App Frame dan navigasi berdasarkan parameter section.
 
 ## Design & behavior
 
-Aktual: navigasi, selectedRoute, dan resolusi parameter `section` menggunakan konfigurasi yang sama dengan Settings. Profile menjadi fallback untuk parameter yang tidak dikenali atau kosong.
+Aktual: navigasi, selectedRoute, dan resolusi parameter `section` menggunakan konfigurasi yang sama dengan Settings. Profile menjadi fallback untuk parameter yang tidak dikenali atau kosong. Utility layout konten dideklarasikan secara lokal pada SettingsFrame.
 
 ## Implementation
 

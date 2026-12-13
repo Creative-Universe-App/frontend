@@ -14,6 +14,8 @@ import { isNameCorrection, normalizeWhatsApp } from "../profileValidation";
 import { fieldWidth } from "../account.styles";
 import css from "./Profile.module.css";
 
+const layout = "flex flex-col gap-10";
+
 export default function Profile() {
   const { role, account, updateAccount } = usePrototypeAccount();
   const canEditName = role === "user";
@@ -64,7 +66,7 @@ export default function Profile() {
   }
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className={layout}>
       <SettingsSection title="Profile information" description={<>Manage your profile photo and personal details. {account.source === "Doran" ? "Your username and email come from Doran." : "Contact your account administrator to correct local account information."}</>}>
         <div className={css.listContainer}>
         <InformationList label="Profile information">

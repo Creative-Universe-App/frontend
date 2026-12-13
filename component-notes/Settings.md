@@ -21,7 +21,7 @@ Komposisi konten pengaturan akun berdasarkan section aktif: Profile, Security, a
 
 ## Design & behavior
 
-Aktual: konfigurasi section menentukan ID, label, icon, komponen, serta reset state saat role berubah. Judul dan konten aktif mengikuti konfigurasi yang sama dengan navigasi.
+Aktual: konfigurasi section menentukan ID, label, icon, komponen, serta reset state saat role berubah. Judul dan konten aktif mengikuti konfigurasi yang sama dengan navigasi. Layout lokal dideklarasikan pada masing-masing komponen; CSS khusus editor berada pada CSS Module milik editor.
 
 ## Implementation
 

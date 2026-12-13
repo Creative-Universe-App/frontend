@@ -5,7 +5,9 @@ import { TextField } from "@react-spectrum/s2/TextField";
 import { ToastQueue } from "@react-spectrum/s2/Toast";
 import { demoPassword } from "@/providers/prototypeAccount";
 import { fieldWidth, mutedText } from "../account.styles";
-import css from "./Security.module.css";
+import css from "./PasswordEditor.module.css";
+
+const description = `mb-4 ${mutedText}`;
 
 function PasswordForm({ close, onChange }: { close: () => void; onChange: (current: string, replacement: string) => boolean }) {
   const [current, setCurrent] = useState("");
@@ -32,7 +34,7 @@ function PasswordForm({ close, onChange }: { close: () => void; onChange: (curre
     <>
       <Heading slot="title">Change password</Heading>
       <Content>
-        <p className={`mb-4 ${mutedText}`}>The demo account initial password is <code>{demoPassword}</code>. Other device sessions will end after the change.</p>
+        <p className={description}>The demo account initial password is <code>{demoPassword}</code>. Other device sessions will end after the change.</p>
         <Form id="change-account-password" validationBehavior="aria" onSubmit={save}>
           <TextField label="Current password" type="password" autoComplete="current-password" value={current} autoFocus isRequired styles={fieldWidth}
             onChange={value => { setCurrent(value); setError(undefined); }} isInvalid={error?.field === "current"} errorMessage={error?.field === "current" ? error.message : undefined} />

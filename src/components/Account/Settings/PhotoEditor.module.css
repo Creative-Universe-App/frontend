@@ -1,0 +1,3 @@
+.photoActions { display: flex; justify-content: flex-end; gap: 8px; width: max-content; margin-left: auto; }
+.photoButton { border: 2px solid currentColor !important; background: transparent !important; }
+.removeButton { border-color: color-mix(in srgb, currentColor 20%, transparent) !important; }

@@ -14,11 +14,11 @@ Pengelolaan foto profil.
 
 ## Relationships
 
-- [Profile (Settings)](Settings.Profile.md): parent dan pemilik stylesheet yang digunakan bersama.
+- [Profile (Settings)](Settings.Profile.md): parent.
 
 ## Implementation
 
 - [Source](../src/components/Account/Settings/PhotoEditor.tsx)
-- [Styles](../src/components/Account/Settings/Profile.module.css)
+- [Styles](../src/components/Account/Settings/PhotoEditor.module.css)
 
 [Component Notes](README.md)

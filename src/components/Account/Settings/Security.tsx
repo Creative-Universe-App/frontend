@@ -16,6 +16,9 @@ import PasswordEditor from "./PasswordEditor";
 import { mutedText } from "../account.styles";
 import css from "./Security.module.css";
 
+const layout = "flex flex-col gap-10";
+const emptyState = `mt-4 ${mutedText}`;
+
 const dateTime = new Intl.DateTimeFormat("en-US", {
   dateStyle: "medium",
   timeStyle: "short",
@@ -56,7 +59,7 @@ export default function Security() {
   const router = useRouter();
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className={layout}>
       <SettingsSection title="Password" description={account.source === "Doran" ? "Change your password through Doran." : "Manage the password for your local Admin account."}>
         <div className={css.tableContainer}>
           <InformationList label="Password" items={[{
@@ -96,7 +99,7 @@ export default function Security() {
                 }} />,
               } }))} />
             </div>
-        ) : <p className={`mt-4 ${mutedText}`}>No active device sessions.</p>}
+        ) : <p className={emptyState}>No active device sessions.</p>}
       </SettingsSection>
 
       <SettingsSection title="Sign-in history" description="Your account activity over the last 90 days.">

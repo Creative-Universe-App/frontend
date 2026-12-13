@@ -9,7 +9,9 @@ import { ToastQueue } from "@react-spectrum/s2/Toast";
 import { getAccountAvatar } from "@/providers/prototypeAccount";
 import { InformationListRow } from "@/components/InformationList";
 import { mutedText } from "../account.styles";
-import css from "./Profile.module.css";
+import css from "./PhotoEditor.module.css";
+
+const errorSpacing = "mt-4";
 
 const photoTypes = ["image/jpeg", "image/png", "image/webp"];
 
@@ -68,7 +70,7 @@ export default function PhotoEditor({ name, source, onSave }: PhotoEditorProps) 
     <InformationListRow label="Profile photo" value={<>
         <Avatar src={getAccountAvatar(name, preview ?? source)} size={64} alt={preview ? "Profile photo preview" : ""} />
           {preview && <p className={mutedText}>New photo preview</p>}
-      {error && <div className="mt-4"><InlineAlert variant="negative"><Heading>Photo could not be used</Heading><Content>{error}</Content></InlineAlert></div>}
+      {error && <div className={errorSpacing}><InlineAlert variant="negative"><Heading>Photo could not be used</Heading><Content>{error}</Content></InlineAlert></div>}
     </>} action={<div className={css.photoActions}>
             {source && !preview && (
               <DialogTrigger>
