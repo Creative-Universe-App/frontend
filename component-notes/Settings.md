@@ -6,7 +6,7 @@ tags:
   - account
 ---
 
-# AccountSettings
+# Settings
 
 ## Overview
 
@@ -19,7 +19,7 @@ Komposisi konten pengaturan akun berdasarkan section aktif: Profile, Security, a
 
 ## Implementation
 
-- [Source](../src/components/Account/AccountSettings.tsx)
+- [Source](../src/components/Account/Settings.tsx)
 - [Frame](../src/components/Account/AccountSettingsFrame.tsx)
 - [Route](../src/app/account/settings/page.tsx)
 

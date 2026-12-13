@@ -14,7 +14,7 @@ Shared heading halaman. Memusatkan semantic heading dan typography judul.
 
 ## Relationships
 
-- [AccountSettings](AccountSettings.md): consumer.
+- [Settings](Settings.md): consumer.
 
 ## Implementation
 

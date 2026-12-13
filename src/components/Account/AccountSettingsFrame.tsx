@@ -2,11 +2,11 @@
 
 import { useSearchParams } from "next/navigation";
 import User from "@react-spectrum/s2/icons/User";
-import Settings from "@react-spectrum/s2/icons/Settings";
+import SettingsIcon from "@react-spectrum/s2/icons/Settings";
 import Lock from "@react-spectrum/s2/icons/Lock";
 import { NavigationItem } from "@/components/AppSideNav";
 import { Layout } from "@/components/Layout";
-import AccountSettings from "./AccountSettings";
+import Settings from "./Settings";
 
 export default function AccountSettingsFrame() {
   const requestedSection = useSearchParams().get("section");
@@ -21,11 +21,11 @@ export default function AccountSettingsFrame() {
       children: <>
         <NavigationItem id="profile" href="/account/settings?section=profile" icon={<User />} label="Profile" />
         <NavigationItem id="security" href="/account/settings?section=security" icon={<Lock />} label="Security" />
-        <NavigationItem id="preferences" href="/account/settings?section=preferences" icon={<Settings />} label="Preferences" />
+        <NavigationItem id="preferences" href="/account/settings?section=preferences" icon={<SettingsIcon />} label="Preferences" />
       </>,
     }}>
       <div lang="en" className="w-full px-4 md:px-6">
-        <AccountSettings section={section} />
+        <Settings section={section} />
       </div>
     </Layout>
   );

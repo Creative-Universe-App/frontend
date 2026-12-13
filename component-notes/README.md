@@ -23,7 +23,7 @@ Ruang kerja pengetahuan khusus UI components Creative Universe. Gunakan untuk ek
 - [Welcome](Welcome.md)
 - [Summary](Summary.md)
 - [Overview](Overview.md)
-- [AccountSettings](AccountSettings.md)
+- [Settings](Settings.md)
 - [PageHeader](PageHeader.md)
 
 ## How to use

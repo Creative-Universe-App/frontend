@@ -6,7 +6,7 @@ import SecuritySettings from "./SecuritySettings";
 import PreferencesSettings from "./PreferencesSettings";
 import { PageHeader } from "@/components/PageHeader";
 
-export default function AccountSettings({ section }: { section: "profile" | "security" | "preferences" }) {
+export default function Settings({ section }: { section: "profile" | "security" | "preferences" }) {
   const { role } = usePrototypeAccount();
 
   return (

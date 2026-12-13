@@ -20,7 +20,7 @@ Fondasi komposisi App Frame. Menyatukan struktur header, side, dan content melal
 
 - [Profile](Profile.md): konten route dengan variant `header-only` dan ContentArea `single`.
 
-- [AccountSettings](AccountSettings.md): konten route dengan variant `header-side` dan ContentArea `single`.
+- [Settings](Settings.md): konten route dengan variant `header-side` dan ContentArea `single`.
 
 ## Design & behavior
 
