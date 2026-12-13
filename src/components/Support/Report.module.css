@@ -1,0 +1,4 @@
+.form { display: flex; flex-direction: column; gap: 20px; max-width: 640px; }
+.attachment { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.attachment input { max-width: 100%; }
+.error { color: #c9252d; font-size: 14px; }

@@ -21,6 +21,7 @@ Fondasi komposisi App Frame. Menyatukan struktur header, side, dan content melal
 - [Profile](Profile.md): konten route dengan variant `header-only` dan ContentArea `single`.
 
 - [Settings](Settings.md): konten route dengan variant `header-side` dan ContentArea `single`.
+- [SupportFrame](SupportFrame.md): consumer variant `header-side` dan ContentArea `single` dengan view-keyed frame dan state lokal di atasnya.
 - [NotificationsFrame](NotificationsFrame.md): consumer variant `header-only` dan ContentArea `single` dengan scroll ownership pada full notification page.
 - [MessagesFrame](MessagesFrame.md): mempertahankan AppShell shared dan focused mobile frame sesuai DD-010/DD-065; tidak menggunakan ContentArea generik karena split-view dan viewport ownership khusus.
 

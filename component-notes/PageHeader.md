@@ -15,6 +15,7 @@ Shared heading halaman. Memusatkan semantic heading dan typography judul.
 ## Relationships
 
 - [Settings](Settings.md): consumer default.
+- [Support](Support.md): consumer default dengan description child dan styling lokal.
 - [ConversationPanel](ConversationPanel.md): heading yang focusable, compose action dan search dengan susunan header yang tetap.
 - [NotificationsPage](NotificationsPage.md): consumer dengan sticky header, heading ID, style override yang mempertahankan baseline, dan divider.
 

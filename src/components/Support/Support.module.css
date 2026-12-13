@@ -1,8 +1,1 @@
 .navigation { display: flex; flex-wrap: wrap; gap: 8px; }
-.contentWidth { max-width: 480px; }
-.form { display: flex; flex-direction: column; gap: 20px; max-width: 640px; }
-.attachment { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
-.attachment input { max-width: 100%; }
-.error { color: #c9252d; font-size: 14px; }
-.link { color: #315efb; text-decoration: underline; }
-.empty { display: flex; align-items: flex-start; flex-direction: column; gap: 12px; padding: 24px 0; }

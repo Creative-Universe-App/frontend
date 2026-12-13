@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Support } from "@/components/Support";
+import { SupportFrame } from "@/components/Support";
 
 export const metadata: Metadata = { title: "Help & support | Creative Universe" };
-export default function Page() { return <Support />; }
+export default function Page() { return <SupportFrame />; }
