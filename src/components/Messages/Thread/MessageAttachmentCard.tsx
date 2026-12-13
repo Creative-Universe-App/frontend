@@ -4,7 +4,7 @@ import { CloseButton } from "@react-spectrum/s2/CloseButton";
 import Download from "@react-spectrum/s2/icons/Download";
 import FileIcon from "@react-spectrum/s2/icons/File";
 import { iconStyle, style } from "@react-spectrum/s2/style" with { type: "macro" };
-import type { MessageAttachment } from "./messages.types";
+import type { MessageAttachment } from "../messages.types";
 
 interface MessageAttachmentCardProps {
   attachment: MessageAttachment;
@@ -39,6 +39,10 @@ function downloadFile(file: File) {
   window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
+const fileIcon = iconStyle({ size: "L", color: "neutral" });
+const fileName = style({ font: "ui-sm", fontWeight: "medium", margin: 0 });
+const fileSize = style({ font: "detail", color: "neutral-subdued", margin: 0 });
+
 export default function MessageAttachmentCard({ attachment, onRemove }: MessageAttachmentCardProps) {
   const { file } = attachment;
   const imageRef = useRef<HTMLImageElement>(null);
@@ -59,7 +63,7 @@ export default function MessageAttachmentCard({ attachment, onRemove }: MessageA
   return (
     <div className={`flex min-w-0 items-center gap-2 p-2 ${surface}`}>
       <div className={`relative flex size-10 shrink-0 items-center justify-center overflow-hidden ${thumbnail}`}>
-        <FileIcon styles={iconStyle({ size: "L", color: "neutral" })} />
+        <FileIcon styles={fileIcon} />
         {isImage && (
           // Local File object preview, not a remote image to optimize.
           // eslint-disable-next-line @next/next/no-img-element
@@ -67,10 +71,10 @@ export default function MessageAttachmentCard({ attachment, onRemove }: MessageA
         )}
       </div>
       <div className="min-w-0 flex-1">
-        <p title={file.name} className={`truncate ${style({ font: "ui-sm", fontWeight: "medium", margin: 0 })}`}>
+        <p title={file.name} className={`truncate ${fileName}`}>
           {file.name}
         </p>
-        <p className={style({ font: "detail", color: "neutral-subdued", margin: 0 })}>
+        <p className={fileSize}>
           {formatFileSize(file.size)}
         </p>
       </div>

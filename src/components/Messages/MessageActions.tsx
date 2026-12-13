@@ -56,8 +56,7 @@ export function MessageActions({ item, onAction }: MessageActionsProps) {
           key={id}
           aria-label={`${label} ${item.name}`}
           onPress={() => onAction(id)}
-          style={{ width: ACTION_WIDTH }}
-          className={state => `flex shrink-0 flex-col items-center justify-center gap-1 ${railStyle} ${actionStyle({ ...state, isDestructive: id === "delete" })}`}
+          className={state => `flex w-[64px] shrink-0 flex-col items-center justify-center gap-1 ${railStyle} ${actionStyle({ ...state, isDestructive: id === "delete" })}`}
         >
           <Icon styles={id === "delete" ? destructiveIcon : neutralIcon} />
           <span>{label}</span>

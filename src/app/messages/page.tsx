@@ -1,10 +1,10 @@
 import { Suspense } from "react";
-import { MessagesPage } from "@/components/Messages";
+import { MessagesFrame } from "@/components/Messages";
 
 export default function Page() {
   return (
     <Suspense fallback={null}>
-      <MessagesPage />
+      <MessagesFrame />
     </Suspense>
   );
 }

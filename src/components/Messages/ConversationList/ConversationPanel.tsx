@@ -8,9 +8,10 @@ import { AlertDialog, DialogContainer } from "@react-spectrum/s2/AlertDialog";
 import { SearchField } from "@react-spectrum/s2/SearchField";
 import { Tabs, TabList, Tab, TabPanel } from "@react-spectrum/s2/Tabs";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
+import { PageHeader } from "@/components/PageHeader";
 import SwipeableMessageItem from "./SwipeableMessageItem";
 import ComposeDialog from "./ComposeDialog";
-import type { ComposeMode, Conversation, ConversationAction, MessagePerson } from "./messages.types";
+import type { ComposeMode, Conversation, ConversationAction, MessagePerson } from "../messages.types";
 
 interface ConversationPanelProps {
   items: Conversation[];
@@ -30,6 +31,17 @@ const filters = [
   { id: "groups", label: "Groups" },
   { id: "archived", label: "Archived" },
 ] as const;
+
+const panelLayout = "flex min-h-0 flex-1 flex-col md:overflow-y-auto md:overscroll-contain";
+const fieldWidth = style({ width: "full" });
+const stickyHeader = `sticky top-14 z-10 shrink-0 pb-2 md:top-0 ${style({ backgroundColor: "layer-2" })}`;
+const headerLayout = "flex flex-col gap-3 px-4 pt-3";
+const headingRow = "flex items-center justify-between gap-2";
+const heading = style({ font: "heading-xl", margin: 0 });
+const tabsInset = "px-4";
+const listInset = "pb-3 pt-1 md:px-2";
+const emptyText = `px-3 py-6 text-center ${style({ font: "body-sm", color: "gray-700" })}`;
+const listLayout = "m-0 list-none p-0";
 
 function ConversationPanel({ items, archivedItems, activeId, onOpen, onAction, onStartDirect, onCreateGroup, isDesktop, headingRef }: ConversationPanelProps) {
   const [query, setQuery] = useState("");
@@ -94,12 +106,10 @@ function ConversationPanel({ items, archivedItems, activeId, onOpen, onAction, o
   }, [items, archivedItems, selectedFilter, search]);
 
   return (
-    <aside aria-label="Conversation list" className="flex min-h-0 flex-1 flex-col md:overflow-y-auto md:overscroll-contain">
-      <Tabs aria-label="Conversation filters" selectedKey={selectedFilter} onSelectionChange={key => { setSelectedFilter(String(key)); setOpenSwipeId(null); }} styles={style({ width: "full" })}>
-        <div className={`sticky top-14 z-10 shrink-0 pb-2 md:top-0 ${style({ backgroundColor: "layer-2" })}`}>
-          <header className="flex flex-col gap-3 px-4 pt-3">
-            <div className="flex items-center justify-between gap-2">
-              <h1 ref={headingRef} tabIndex={-1} className={style({ font: "heading-xl", margin: 0 })}>Messages</h1>
+    <aside aria-label="Conversation list" className={panelLayout}>
+      <Tabs aria-label="Conversation filters" selectedKey={selectedFilter} onSelectionChange={key => { setSelectedFilter(String(key)); setOpenSwipeId(null); }} styles={fieldWidth}>
+        <div className={stickyHeader}>
+          <PageHeader title="Messages" headingRef={headingRef} headingTabIndex={-1} className={headerLayout} headingRowClassName={headingRow} headingClassName={heading} action={
               <MenuTrigger direction="bottom" align="end">
                 <ActionButton isQuiet size="M" aria-label="Compose"><Edit /></ActionButton>
                 <Menu onAction={key => {
@@ -111,19 +121,19 @@ function ConversationPanel({ items, archivedItems, activeId, onOpen, onAction, o
                   <MenuItem id="group" textValue="New group"><UserGroup /><Text slot="label">New group</Text></MenuItem>
                 </Menu>
               </MenuTrigger>
-            </div>
-            <SearchField aria-label="Search conversations" placeholder="Search messages" value={query} onChange={value => { setQuery(value); setOpenSwipeId(null); }} styles={style({ width: "full" })} />
-          </header>
-          <div className="px-4">
+            }>
+            <SearchField aria-label="Search conversations" placeholder="Search messages" value={query} onChange={value => { setQuery(value); setOpenSwipeId(null); }} styles={fieldWidth} />
+          </PageHeader>
+          <div className={tabsInset}>
             <TabList>{filters.map(filter => <Tab key={filter.id} id={filter.id}>{filter.label}</Tab>)}</TabList>
           </div>
         </div>
         {filters.map(filter => (
             <TabPanel key={filter.id} id={filter.id}>
-              {selectedFilter === filter.id && <div className="pb-3 pt-1 md:px-2">
-                {ordered.length === 0 && <p className={`px-3 py-6 text-center ${style({ font: "body-sm", color: "gray-700" })}`}>{filter.id === "archived" && !search ? "No archived conversations." : "No conversations found."}</p>}
+              {selectedFilter === filter.id && <div className={listInset}>
+                {ordered.length === 0 && <p className={emptyText}>{filter.id === "archived" && !search ? "No archived conversations." : "No conversations found."}</p>}
                 {ordered.length > 0 && (
-                  <ul aria-label="Conversations" className="m-0 list-none p-0">
+                  <ul aria-label="Conversations" className={listLayout}>
                     {ordered.map(item => (
                       <li key={item.id}>
                         <SwipeableMessageItem

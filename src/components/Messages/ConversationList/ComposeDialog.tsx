@@ -12,8 +12,8 @@ import { Button as AriaButton } from "react-aria-components";
 import ChevronRight from "@react-spectrum/s2/icons/ChevronRight";
 import UserGroup from "@react-spectrum/s2/icons/UserGroup";
 import { iconStyle, style } from "@react-spectrum/s2/style" with { type: "macro" };
-import { messagePeople } from "./messages.data";
-import type { ComposeMode, MessagePerson } from "./messages.types";
+import { messagePeople } from "../messages.data";
+import type { ComposeMode, MessagePerson } from "../messages.types";
 
 interface ComposeDialogProps {
   mode: ComposeMode;
@@ -47,6 +47,11 @@ function PersonIdentity({ person }: { person: MessagePerson }) {
   );
 }
 
+const groupIcon = iconStyle({ size: "XL", color: "neutral" });
+const fieldWidth = style({ width: "full" });
+const sectionTitle = style({ font: "title-sm" });
+const chevronIcon = iconStyle({ size: "S", color: "neutral" });
+
 export default function ComposeDialog({ mode, isDesktop, onDismiss, onChoosePerson, onCreateGroup }: ComposeDialogProps) {
   const [query, setQuery] = useState("");
   const [groupName, setGroupName] = useState("");
@@ -64,23 +69,23 @@ export default function ComposeDialog({ mode, isDesktop, onDismiss, onChoosePers
           <>
             <div className="flex justify-center">
               <div className={`flex size-16 items-center justify-center ${groupAvatar}`}>
-                <UserGroup styles={iconStyle({ size: "XL", color: "neutral" })} />
+                <UserGroup styles={groupIcon} />
               </div>
             </div>
-            <TextField label="Group name" isRequired value={groupName} onChange={setGroupName} styles={style({ width: "full" })} />
+            <TextField label="Group name" isRequired value={groupName} onChange={setGroupName} styles={fieldWidth} />
             <div className="flex items-center justify-between">
-              <span className={style({ font: "title-sm" })}>Members</span>
+              <span className={sectionTitle}>Members</span>
               <span className={identityRole}>{memberIds.length} selected</span>
             </div>
           </>
         )}
-        <SearchField aria-label="Search people" placeholder="Search people" value={query} onChange={setQuery} styles={style({ width: "full" })} />
+        <SearchField aria-label="Search people" placeholder="Search people" value={query} onChange={setQuery} styles={fieldWidth} />
         {isGroup && selectedPeople.length > 0 && (
           <TagGroup aria-label="Selected members" size="S" onRemove={keys => setMemberIds(current => current.filter(id => !keys.has(id)))}>
             {selectedPeople.map(person => <Tag key={person.id} id={person.id}>{person.name}</Tag>)}
           </TagGroup>
         )}
-        {!isGroup && <span className={style({ font: "title-sm" })}>People</span>}
+        {!isGroup && <span className={sectionTitle}>People</span>}
         <ul aria-label={isGroup ? "Choose group members" : "People"} className="m-0 list-none p-0">
           {matches.map(person => (
             <li key={person.id}>
@@ -92,7 +97,7 @@ export default function ComposeDialog({ mode, isDesktop, onDismiss, onChoosePers
               ) : (
                 <AriaButton onPress={() => onChoosePerson(person)} aria-label={`Message ${person.name}`} className={state => `flex min-h-14 w-full items-center gap-2 px-2 py-2 text-left ${personRow(state)}`}>
                   <PersonIdentity person={person} />
-                  <ChevronRight styles={iconStyle({ size: "S", color: "neutral" })} />
+                  <ChevronRight styles={chevronIcon} />
                 </AriaButton>
               )}
             </li>

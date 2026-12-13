@@ -4,8 +4,8 @@ import { AlertDialog, DialogContainer } from "@react-spectrum/s2/AlertDialog";
 import { Avatar } from "@react-spectrum/s2/Avatar";
 import ChevronLeft from "@react-spectrum/s2/icons/ChevronLeft";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
-import { MessageActionMenu } from "./MessageActions";
-import type { Conversation, ConversationAction } from "./messages.types";
+import { MessageActionMenu } from "../MessageActions";
+import type { Conversation, ConversationAction } from "../messages.types";
 
 interface ConversationHeaderProps {
   conversation: Conversation;
@@ -14,6 +14,10 @@ interface ConversationHeaderProps {
   onAction: (action: ConversationAction, item: Conversation) => void;
   isDraft: boolean;
 }
+
+const headerSurface = style({ backgroundColor: "layer-2", borderColor: "gray-200" });
+const nameText = style({ font: "ui-sm", fontWeight: "medium", margin: 0 });
+const subtitleText = style({ font: "detail", color: "neutral-subdued", margin: 0 });
 
 export default function ConversationHeader({
   conversation,
@@ -38,7 +42,7 @@ export default function ConversationHeader({
   }
 
   return (
-    <header className={`flex h-14 w-full shrink-0 items-center gap-3 border-0 border-b border-solid px-2 md:px-6 ${style({ backgroundColor: "layer-2", borderColor: "gray-200" })}`}>
+    <header className={`flex h-14 w-full shrink-0 items-center gap-3 border-0 border-b border-solid px-2 md:px-6 ${headerSurface}`}>
       <div className="flex min-w-0 flex-1 items-center gap-2">
         <div className="shrink-0 md:hidden">
           <ActionButton size="M" isQuiet aria-label="Back to messages" onPress={onBack}>
@@ -49,10 +53,10 @@ export default function ConversationHeader({
           <Avatar src={conversation.avatarSrc} size={32} alt="" />
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <h2 ref={headingRef} tabIndex={-1} className={`truncate ${style({ font: "ui-sm", fontWeight: "medium", margin: 0 })}`}>
+          <h2 ref={headingRef} tabIndex={-1} className={`truncate ${nameText}`}>
             {conversation.name}
           </h2>
-          <p className={`truncate ${style({ font: "detail", color: "neutral-subdued", margin: 0 })}`}>
+          <p className={`truncate ${subtitleText}`}>
             {subtitle}
           </p>
         </div>

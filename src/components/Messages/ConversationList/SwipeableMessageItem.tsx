@@ -1,8 +1,8 @@
-import { memo, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { memo, useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
-import MessageItem from "./MessageItem";
-import { ACTION_WIDTH, MessageActionMenu, MessageActions } from "./MessageActions";
-import type { Conversation, ConversationAction } from "./messages.types";
+import MessageItem from "../MessageItem";
+import { ACTION_WIDTH, MessageActionMenu, MessageActions } from "../MessageActions";
+import type { Conversation, ConversationAction } from "../messages.types";
 
 interface SwipeableMessageItemProps {
   item: Conversation;
@@ -25,6 +25,8 @@ interface Gesture {
 const INTENT_THRESHOLD = 8;
 const SNAP_THRESHOLD = 0.35;
 
+const rowSurface = style({ backgroundColor: "layer-2" });
+
 function SwipeableMessageItem({ item, isSelected, isDesktop, isOpen, onOpenChange, onOpen, onAction }: SwipeableMessageItemProps) {
   const width = ACTION_WIDTH * (item.isArchived ? 2 : 3);
   const [dragOffset, setDragOffset] = useState<number | null>(null);
@@ -32,10 +34,16 @@ function SwipeableMessageItem({ item, isSelected, isDesktop, isOpen, onOpenChang
   const suppressPress = useRef(false);
   const offset = dragOffset ?? (isOpen ? -width : 0);
   const rowRef = useRef<HTMLDivElement>(null);
+  const swipeRef = useRef<HTMLDivElement>(null);
   const dragFrame = useRef(0);
   const pendingOffset = useRef(0);
 
   useEffect(() => () => cancelAnimationFrame(dragFrame.current), []);
+
+  // Pointer geometry is measured at runtime, not a static view style.
+  useLayoutEffect(() => {
+    swipeRef.current?.style.setProperty("--swipe-offset", `${offset}px`);
+  }, [offset]);
 
   function start(event: PointerEvent<HTMLDivElement>) {
     suppressPress.current = false;
@@ -96,13 +104,13 @@ function SwipeableMessageItem({ item, isSelected, isDesktop, isOpen, onOpenChang
   return (
     <div ref={rowRef} data-swipe-id={item.id} className="group relative overflow-hidden">
       {!isDesktop && (
-        <div className={`absolute inset-y-0 right-0 flex md:hidden ${style({ backgroundColor: "layer-2" })}`} inert={!isOpen} aria-hidden={!isOpen}>
+        <div className={`absolute inset-y-0 right-0 flex md:hidden ${rowSurface}`} inert={!isOpen} aria-hidden={!isOpen}>
           <MessageActions item={item} onAction={activate} />
         </div>
       )}
       <div
-        className={`relative flex min-w-0 items-center max-md:touch-pan-y max-md:select-none max-md:translate-x-[var(--swipe-offset)] ${dragOffset === null ? "motion-safe:transition-transform motion-safe:duration-150" : ""} ${style({ backgroundColor: "layer-2" })}`}
-        style={{ "--swipe-offset": `${offset}px` } as CSSProperties}
+        className={`relative flex min-w-0 items-center max-md:touch-pan-y max-md:select-none max-md:translate-x-[var(--swipe-offset,0px)] ${dragOffset === null ? "motion-safe:transition-transform motion-safe:duration-150" : ""} ${rowSurface}`}
+        ref={swipeRef}
         onPointerDownCapture={start}
         onPointerMoveCapture={move}
         onPointerUpCapture={event => finish(event)}

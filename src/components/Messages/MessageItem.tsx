@@ -54,6 +54,15 @@ const selectedStyle = style<{ isHovered: boolean; isPressed: boolean }>({
   borderRadius: "default",
 });
 
+const selectionIndicator = style({ backgroundColor: "accent", borderRadius: "full" });
+const avatarWrapper = style({ display: "block", width: 40, flexShrink: 0 });
+const compactReadName = style({ font: "ui-sm", fontWeight: "medium" });
+const compactUnreadName = style({ font: "ui-sm", fontWeight: "bold" });
+const regularName = style({ font: "ui" });
+const compactDetail = style({ font: "ui-xs", color: "neutral-subdued" });
+const regularDetail = style({ font: "detail" });
+const pinIcon = iconStyle({ size: "S", color: "neutral" });
+
 export default function MessageItem({ item, onOpen, isSelected = false, showPin = false, showInteractionFeedback = true, density = "regular", isMobilePreview = false }: MessageItemProps) {
   const isPinned = showPin && item.isPinned;
   const isCompact = density === "compact";
@@ -99,23 +108,23 @@ export default function MessageItem({ item, onOpen, isSelected = false, showPin 
       }}
     >
       {isSelected && (
-        <span aria-hidden="true" className={`absolute inset-y-3 start-0 w-0.5 ${style({ backgroundColor: "accent", borderRadius: "full" })}`} />
+        <span aria-hidden="true" className={`absolute inset-y-3 start-0 w-0.5 ${selectionIndicator}`} />
       )}
       {isCompact ? (
         <Avatar src={item.avatarSrc} size={48} alt="" />
       ) : (
-        <span className={style({ display: "block", width: 40, flexShrink: 0 })}>
+        <span className={avatarWrapper}>
           <Avatar src={item.avatarSrc} size={40} alt="" />
         </span>
       )}
       <span className={isCompact ? compactTextStyle : regularTextStyle}>
-        <span className={`truncate ${isCompact ? (item.isRead ? style({ font: "ui-sm", fontWeight: "medium" }) : style({ font: "ui-sm", fontWeight: "bold" })) : `${style({ font: "ui" })} ${item.isRead ? "font-normal" : "font-semibold"}`}`}>{item.name}</span>
-        <span className={`truncate ${isCompact ? style({ font: "ui-xs", color: "neutral-subdued" }) : `${style({ font: "detail" })} ${item.isRead ? "font-normal" : "font-medium"}`}`}>{item.preview}</span>
+        <span className={`truncate ${isCompact ? (item.isRead ? compactReadName : compactUnreadName) : `${regularName} ${item.isRead ? "font-normal" : "font-semibold"}`}`}>{item.name}</span>
+        <span className={`truncate ${isCompact ? compactDetail : `${regularDetail} ${item.isRead ? "font-normal" : "font-medium"}`}`}>{item.preview}</span>
       </span>
       <span className={isCompact ? compactMetaStyle : regularMetaStyle}>
-        <span className={isCompact ? style({ font: "ui-xs", color: "neutral-subdued" }) : style({ font: "detail" })}>{item.time}</span>
+        <span className={isCompact ? compactDetail : regularDetail}>{item.time}</span>
         <span className={`flex items-center justify-end gap-1 ${isCompact ? "min-h-4" : "min-h-3"}`}>
-          {isPinned && <PinOn aria-hidden="true" styles={isCompact ? iconStyle({ size: "S", color: "neutral" }) : undefined} />}
+          {isPinned && <PinOn aria-hidden="true" styles={isCompact ? pinIcon : undefined} />}
           {!item.isRead && <span className="flex h-3 w-3 items-center justify-center"><NotificationBadge /></span>}
           {!item.isRead || isPinned ? null : <span className="h-3 w-3" />}
         </span>

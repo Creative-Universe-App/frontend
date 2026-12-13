@@ -16,6 +16,7 @@ Global navigation dan utility actions. Reference implementation untuk kualitas o
 
 - [Layout](Layout.md): consumer tidak merakit ulang private children Navbar; header dikomposisi melalui AppShell.
 - [NotificationsPage](NotificationsPage.md): berbagi NotificationList dan provider dengan NotificationMenu pada Navbar.
+- [MessagesFrame](MessagesFrame.md): Navbar disembunyikan pada focused conversation mobile; MessageMenu berbagi MessageItem dan provider dengan full route.
 - [AppSideNav](AppSideNav.md): terkait melalui navigationTrigger yang dikoordinasikan oleh Layout, bukan kepemilikan side panel oleh Navbar.
 
 ## Implementation

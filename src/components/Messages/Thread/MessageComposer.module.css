@@ -1,0 +1,8 @@
+/* Preserve the existing native action button geometry and alignment. */
+.attachmentTrigger.attachmentTrigger {
+  border-radius: 9999px !important;
+}
+
+.attachmentOption.attachmentOption {
+  justify-content: start !important;
+}

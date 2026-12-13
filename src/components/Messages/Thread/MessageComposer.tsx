@@ -12,8 +12,9 @@ import Add from "@react-spectrum/s2/icons/Add";
 import Send from "@react-spectrum/s2/icons/Send";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import MessageAttachmentCard from "./MessageAttachmentCard";
-import type { MessageAttachment, MessageComposition, MessagePerson } from "./messages.types";
+import type { MessageAttachment, MessageComposition, MessagePerson } from "../messages.types";
 import { MessageQuote } from "./MessageComposition";
+import css from "./MessageComposer.module.css";
 
 interface MessageComposerProps {
   name: string;
@@ -63,6 +64,10 @@ function resizeInput(input: HTMLTextAreaElement) {
   input.style.height = `${Math.max(minHeight, Math.min(contentHeight, maxHeight))}px`;
   input.style.overflowY = contentHeight > maxHeight ? "auto" : "hidden";
 }
+
+const contextText = style({ font: "ui-xs", color: "neutral-subdued", margin: 0 });
+const suggestionSurface = style({ backgroundColor: "gray-100" });
+const selectedSuggestion = style({ backgroundColor: "gray-200", borderRadius: "sm" });
 
 export default function MessageComposer({ name, onSend, composition, mentionPeople, onCancelComposition, onEditText, onSaveEdit }: MessageComposerProps) {
   const [draft, setDraft] = useState("");
@@ -276,7 +281,7 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
           {composition && (
             <div className="flex min-w-0 items-start gap-2">
               <div className="min-w-0 flex-1">
-                <p className={style({ font: "ui-xs", color: "neutral-subdued", margin: 0 })}>
+                <p className={contextText}>
                   {editing ? "Editing message" : "Replying to " + (composition.message.isOwn ? "yourself" : composition.message.sender)}
                 </p>
                 <MessageQuote message={composition.message} />
@@ -285,13 +290,13 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
             </div>
           )}
           {suggestions.length > 0 && (
-            <div className={`min-w-0 rounded-lg p-2 ${style({ backgroundColor: "gray-100" })}`}>
-              <p className={style({ font: "ui-xs", color: "neutral-subdued", margin: 0 })} role="status">
+            <div className={`min-w-0 rounded-lg p-2 ${suggestionSurface}`}>
+              <p className={contextText} role="status">
                 {suggestions.length} mention suggestions · {suggestions[selectedMention].name} selected
               </p>
               <ul aria-label="Mention suggestions" className="m-0 max-h-32 list-none overflow-y-auto p-0">
                 {suggestions.map((person, index) => (
-                  <li key={person.id} className={index === selectedMention ? style({ backgroundColor: "gray-200", borderRadius: "sm" }) : undefined}>
+                  <li key={person.id} className={index === selectedMention ? selectedSuggestion : undefined}>
                     <ActionButton isQuiet size="M" aria-label={`Mention ${person.name}`} onPress={() => chooseMention(person)}>
                       <Avatar src={person.avatarSrc} size={20} alt="" />
                       {person.name}
@@ -319,7 +324,7 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
                     isQuiet
                     size="M"
                     aria-label="Add attachments"
-                    UNSAFE_style={{ borderRadius: "9999px" }}
+                    UNSAFE_className={css.attachmentTrigger}
                   >
                     <Add />
                   </ActionButton>
@@ -345,7 +350,7 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
                       aria-controls={mobileAttachmentOpen ? attachmentPanelId : undefined}
                       preventFocusOnPress
                       onPress={() => setMobileAttachmentOpen(open => !open)}
-                      UNSAFE_style={{ borderRadius: "9999px" }}
+                      UNSAFE_className={css.attachmentTrigger}
                     >
                       <Add />
                     </ActionButton>
@@ -362,7 +367,7 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
                         isQuiet
                         preventFocusOnPress
                         styles={attachmentOptionStyle}
-                        UNSAFE_style={{ justifyContent: "start" }}
+                        UNSAFE_className={css.attachmentOption}
                         onPress={() => openAttachmentPicker("media")}
                       >
                         <ImageIcon />
@@ -373,7 +378,7 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
                         isQuiet
                         preventFocusOnPress
                         styles={attachmentOptionStyle}
-                        UNSAFE_style={{ justifyContent: "start" }}
+                        UNSAFE_className={css.attachmentOption}
                         onPress={() => openAttachmentPicker("files")}
                       >
                         <FileIcon />
