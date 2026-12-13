@@ -1,17 +1,15 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import User from "@react-spectrum/s2/icons/User";
-import SettingsIcon from "@react-spectrum/s2/icons/Settings";
-import Lock from "@react-spectrum/s2/icons/Lock";
 import { NavigationItem } from "@/components/AppSideNav";
 import { Layout } from "@/components/Layout";
 import Settings from "./Settings";
+import { getSettingsSection, getSettingsSectionHref, settingsSections } from "./settings.config";
 
 export default function SettingsFrame() {
   const requestedSection = useSearchParams().get("section");
-  const section = requestedSection === "security" || requestedSection === "preferences" ? requestedSection : "profile";
-  const selectedRoute = `/account/settings?section=${section}`;
+  const { id: section } = getSettingsSection(requestedSection);
+  const selectedRoute = getSettingsSectionHref(section);
 
   return (
     <Layout key={section} variant="header-side" contentLayout="single" contentBackground="layer-1" sideNav={{
@@ -19,9 +17,9 @@ export default function SettingsFrame() {
       stateControl: "hamburger",
       selectedRoute,
       children: <>
-        <NavigationItem id="profile" href="/account/settings?section=profile" icon={<User />} label="Profile" />
-        <NavigationItem id="security" href="/account/settings?section=security" icon={<Lock />} label="Security" />
-        <NavigationItem id="preferences" href="/account/settings?section=preferences" icon={<SettingsIcon />} label="Preferences" />
+        {settingsSections.map(({ id, label, Icon }) => (
+          <NavigationItem key={id} id={id} href={getSettingsSectionHref(id)} icon={<Icon />} label={label} />
+        ))}
       </>,
     }}>
       <div lang="en" className="w-full px-4 md:px-6">

@@ -19,10 +19,15 @@ Komposisi konten pengaturan akun berdasarkan section aktif: Profile, Security, a
 - [SettingsFrame](SettingsFrame.md): komposisi App Frame dan navigasi section.
 - [Profile (Settings)](Settings.Profile.md), [Security](Security.md), dan [Preferences](Preferences.md): konten section.
 
+## Design & behavior
+
+Aktual: konfigurasi section menentukan ID, label, icon, komponen, serta reset state saat role berubah. Judul dan konten aktif mengikuti konfigurasi yang sama dengan navigasi.
+
 ## Implementation
 
 - [Source](../src/components/Account/Settings/Settings.tsx)
 - [Frame](../src/components/Account/Settings/SettingsFrame.tsx)
+- [Section configuration](../src/components/Account/Settings/settings.config.ts)
 - [Route](../src/app/account/settings/page.tsx)
 
 [Component Notes](README.md)
