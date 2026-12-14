@@ -1,24 +1,36 @@
 # Preview Creative Universe di Codex Cloud
 
-Panduan ini berlaku untuk workspace Codex Cloud dan preview pribadi. Periksa konfigurasi environment pada setiap sesi karena port dan hostname dapat berubah.
+Gunakan [setup frontend](README.md#development) dari root Git checkout frontend.
+Untuk environment bersama `docs`, `frontend`, dan `backend`, ikuti [checklist pilot
+Cloud](https://github.com/Creative-Universe-App/docs/blob/main/feasibility/CLOUD_ENVIRONMENT.md#checklist-pilot-codex-cloud).
+Preview prototype berjalan mandiri dengan data sintetis.
 
-1. Temukan root checkout frontend dengan `git rev-parse --show-toplevel`. Periksa `git remote -v` dan `git status --short`. Jalankan langkah berikut dari root checkout tersebut.
-2. Periksa status environment dan portal HTTP yang aktif melalui `cloud_environment.environment_status`. Catat port dan hostname dari URL portal yang sesuai. Pada environment yang dipakai saat panduan ini dibuat, port-nya adalah `200`. Jangan menganggap hostname atau port tersebut tetap berlaku untuk environment lain.
-3. Periksa proses Next.js dan listener pada port tersebut. Gunakan server development untuk checkout ini. Jika server sudah berjalan dengan port dan `CLOUD_PREVIEW_HOSTNAME` yang benar, gunakan kembali. Jika perlu menjalankan ulang, hentikan hanya server aplikasi yang relevan.
-4. Jalankan perintah berikut dari root repository, dengan mengganti nilai contoh sesuai portal aktif. Hostname tidak menyertakan `https://`, port, atau path.
+1. Periksa remote, SHA, status Git, dan proses Next dari checkout ini. Gunakan port
+   yang kosong, misalnya `3000`, dan mulai server pada `0.0.0.0` bila task akan
+   memakai gateway. Gunakan `127.0.0.1` untuk pemeriksaan di browser dalam VM.
+2. Jika **HTTP Previews** tersedia, tambahkan port server di pengaturan task,
+   pilih **Apply** lalu **Apply to this chat**. Buka link HTTPS privat untuk
+   mendapatkan hostname aktual. Gunakan hostname tanpa skema, port, atau path.
+3. Restart proses Next milik task dengan hostname tersebut agar `next.config.ts`
+   memasukkannya ke `allowedDevOrigins`. Contoh di bawah menggunakan port 3000
+   dan hostname ilustrasi.
 
-   ```bash
-   CLOUD_PREVIEW_HOSTNAME=<hostname-preview-aktif> npm run dev -- --hostname 0.0.0.0 --port <port-preview-aktif>
+   ```sh
+   CLOUD_PREVIEW_HOSTNAME=preview.example.test npm run dev -- --hostname 0.0.0.0 --port 3000
    ```
 
-   Misalnya, jika portal aktif menggunakan port `200` dan hostname `example--200--preview.chatgpt.site`:
-
-   ```bash
-   CLOUD_PREVIEW_HOSTNAME=example--200--preview.chatgpt.site npm run dev -- --hostname 0.0.0.0 --port 200
+   ```powershell
+   $env:CLOUD_PREVIEW_HOSTNAME = 'preview.example.test'
+   npm run dev -- --hostname 0.0.0.0 --port 3000
    ```
 
-5. Pastikan `next.config.ts` meneruskan `CLOUD_PREVIEW_HOSTNAME` ke `allowedDevOrigins`. Jika tidak ada, periksa versi checkout dan konfigurasi sebelum memperbaikinya. Konfigurasi tersebut diperlukan agar Next.js mengizinkan resource development dan Fast Refresh dari hostname preview.
-6. Verifikasi di browser dengan ukuran layar mobile. Pastikan pemilih role tampil, pilih role dan tekan **Continue**, lalu pastikan Home terbuka. Periksa konsol dan koneksi WebSocket untuk memastikan Fast Refresh tersambung, misalnya melalui pesan `[HMR] connected`. HTTP 200 saja tidak cukup. Jika pengujian menggunakan hostname yang diarahkan ke localhost atau gateway tidak dapat diakses, jelaskan batasannya dan jangan menyatakan akses dari HP telah terverifikasi.
-7. Bagikan URL HTTP preview yang dikembalikan status environment, termasuk route yang diminta. Jika muncul halaman putih, periksa error browser, log server, kegagalan memuat JavaScript, dan pesan `Blocked cross-origin request` sebelum menyimpulkan penyebabnya.
+4. Buka link privat dari perangkat target. Pada viewport mobile, pilih role,
+   tekan **Continue**, lalu verifikasi Home dan pemuatan aset JavaScript. Periksa
+   koneksi WebSocket HMR dan konsol. Jika muncul halaman putih, cocokkan port,
+   log server, origin request dan kegagalan pemuatan aset. Saat hostname berubah,
+   ulangi langkah restart. Catat apakah pengujian melalui loopback atau gateway.
+5. Hapus port dari HTTP Previews dan hentikan server milik task setelah selesai.
 
-Preview ini menggunakan mode development, bukan production build. Pastikan server tetap berjalan selama preview digunakan. Hostname untuk `allowedDevOrigins` bersifat konfigurasi proses dan perlu disetel kembali saat server dijalankan ulang.
+Laporan hasil pilot Cloud berada di [Cloud Environment](https://github.com/Creative-Universe-App/docs/blob/main/feasibility/CLOUD_ENVIRONMENT.md).
+[OpenAI HTTP Previews](https://learn.chatgpt.com/docs/environments/cloud-environments#preview-an-app-or-connect-over-ssh) ·
+[Next.js allowedDevOrigins](https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins)

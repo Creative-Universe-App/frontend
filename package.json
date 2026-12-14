@@ -2,6 +2,10 @@
   "name": "creative-universe-frontend",
   "version": "0.1.0",
   "private": true,
+  "devEngines": {
+    "runtime": { "name": "node", "version": "24.16.0", "onFail": "warn" },
+    "packageManager": { "name": "npm", "version": "12.2.3", "onFail": "warn" }
+  },
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",

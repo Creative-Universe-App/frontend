@@ -1,0 +1,4 @@
+[mcp_servers.react-spectrum-s2]
+command = "npx"
+args = ["--yes", "@react-spectrum/mcp@1.2.1"]
+startup_timeout_sec = 60

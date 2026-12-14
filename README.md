@@ -17,14 +17,36 @@ This repository contains the application interface, reusable components, and des
 
 ## Development
 
+Open a shell in the Git root on Windows (PowerShell) or Linux. Use Node.js
+**24.16.0** and npm **12.2.3** for reproducible validation. npm reports a
+[`devEngines`](package.json) warning when either version differs. Check
+`node --version` and `npm --version` before installing. Use the same operating
+system and architecture for install and execution so npm selects the correct
+native binaries from `package-lock.json`.
+
 | Command | Description |
 | --- | --- |
-| `npm ci` | Install dependencies |
-| `npm run dev` | Start the development server |
+| `npm ci --no-audit --no-fund` | Install from the committed lockfile |
+| `npm run dev -- --hostname 127.0.0.1 --port 3000` | Start the development server at `http://127.0.0.1:3000` |
 | `npm run lint` | Run ESLint |
-| `npx tsc --noEmit` | Check TypeScript types |
-| `npm run build` | Create a production build |
-| `npm run start` | Serve the production build locally |
+| `npm exec --no -- tsc --noEmit` | Check types after `npm run dev` or `npm run build` has generated Next.js types |
+| `npm run build` | Run `prebuild` to prepare Spectrum macros and build with Webpack |
+| `npm run start -- --hostname 127.0.0.1 --port 3000` | Serve the build locally after stopping the dev server |
+
+The prototype runs without a backend or required environment variables.
+`CLOUD_PREVIEW_HOSTNAME` is optional and scoped to the dev server. See
+[Cloud Preview](CLOUD_PREVIEW.md) for the hostname and port supplied by the task.
+
+**Recovery.** Stop the server for this checkout. Check the runtime versions and
+rerun `npm ci --no-audit --no-fund` after a lockfile change or a move between
+platforms. `npm ci` replaces `node_modules`. If dev output is stale, delete the
+ignored `.next/dev` directory in this checkout before restarting. `npm run build`
+already clears old build output and preserves `.next/dev`. For a build that
+fails in the Spectrum macro preparation step, reinstall from the lockfile and
+use the error to check the installed plugin version before changing the workaround.
+
+[npm clean install](https://docs.npmjs.com/cli/v12/commands/npm-ci) ·
+[Next.js installation](https://nextjs.org/docs/app/getting-started/installation)
 
 ## Repository Structure
 

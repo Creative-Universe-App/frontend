@@ -127,22 +127,36 @@ Jangan mengubah global styling atau internal styling native components untuk men
 
 ## 9. Adobe AI Tooling
 
-Gunakan resource Adobe yang sudah tersedia sesuai jenis pertanyaan. Skill memberi panduan kerja dan referensi. MCP menyediakan lookup langsung. Dokumentasi resmi dan source pada versi dependency yang dipakai dapat diperiksa dari sesi tanpa skill atau MCP.
+Mulai dari Component Registry, Component Guidelines, dan tipe dari dependency
+yang dipasang lewat lockfile. Gunakan tooling Adobe sesuai tugas.
 
 | Kebutuhan | Resource |
 | --- | --- |
-| Memilih dan mengimplementasikan komponen React Spectrum S2 atau React Aria, termasuk styling dan pengujian | Skill `react-spectrum-s2` |
-| Audit kepatuhan Spectrum, styling, aksesibilitas, dan penggunaan komponen | Skill `spectrum-audit`, khusus untuk tugas audit atau review |
-| Mencari design token, skema komponen, dan panduan desain lintas platform | Skill `design-data` untuk lookup lokal yang didukung; Adobe Design Data MCP (`@adobe/design-data-mcp`) untuk data dan panduan yang tersedia melalui server |
-| Mengecek API, contoh, dokumentasi React Spectrum S2 dan React Aria, nilai Style Macros, ikon, atau ilustrasi | React Spectrum S2 MCP (`@react-spectrum/mcp`) |
+| Audit konfigurasi, penggunaan komponen, styling, aksesibilitas dan tes Spectrum | Skill resmi Adobe [`spectrum-audit`](../../.agents/skills/spectrum-audit/SKILL.md). Skill memandu pemeriksaan dan laporan ketika audit diminta. |
+| API/props, contoh React Spectrum S2 dan React Aria, Style Macros, ikon, ilustrasi | MCP resmi Adobe `react-spectrum-s2` atau [dokumentasi React Spectrum](https://react-spectrum.adobe.com/llms.txt). Cocokkan hasil dengan dependency yang terpasang. |
+| Token dan skema lintas platform | [Spectrum Design Data](https://spectrum.adobe.com/support/ai-resource-guide). Evaluasi `design-data` dan `@adobe/design-data-mcp` bila pekerjaan berulang membutuhkan dataset lintas platform yang belum tercakup oleh referensi saat ini. |
 
 ### Setup dan cara pakai
 
-Langkah setup ini berlaku untuk pekerjaan konfigurasi tooling yang diotorisasi. Gunakan referensi resmi untuk tugas UI yang berjalan tanpa tooling tersebut.
+- Buka sesi baru dari root frontend. Codex menemukan `spectrum-audit` melalui
+  `.agents/skills/`. Salinan skill dan referensinya berasal dari [indeks resmi Adobe](https://react-spectrum.adobe.com/.well-known/skills/index.json)
+  pada Fase 06 dan memuat lisensi upstream. Untuk pembaruan, tinjau salinan baru
+  beserta dependensi referensinya dan commit revisinya bersama. Skill authoring
+  `react-spectrum-s2` mencakup pustaka referensi yang juga dapat dibuka lewat
+  lookup MCP/dokumentasi. Skill migrasi relevan jika ada migrasi Spectrum v3.
+- Tinjau [`.codex/config.toml`](../../.codex/config.toml) sebelum memberi trust pada
+  checkout frontend. Codex dengan project config tepercaya menjalankan stdio
+  Adobe dari `npx` dengan Node/npm baseline repo. Versi server `1.2.1` dipin.
+  Resolusi dependency transitif MCP mengikuti registry pada unduhan awal.
+  MCP ini menyediakan lookup baca publik dan tidak membutuhkan credential.
+- Di Codex, buka katalog MCP sesi dan jalankan `get_s2_page` untuk `Button`.
+  `codex mcp get react-spectrum-s2` membantu memeriksa registrasi CLI. Jika
+  tool belum muncul, periksa root, trust, `npx` di PATH, izin cache dan akses
+  `registry.npmjs.org`, lalu mulai sesi baru. Untuk klien tanpa MCP proyek, gunakan
+  dokumentasi resmi. Keputusan project tetap mengikuti standar Creative Universe.
 
-- Instal skill `react-spectrum-s2` dan `spectrum-audit` dari [React Spectrum: Working with AI](https://react-spectrum.adobe.com/ai), serta `design-data` dari [Spectrum Design Data: AI resources](https://opensource.adobe.com/spectrum-design-data/ai/). Pilih skill tersebut saat instalasi; skill migrasi Spectrum v3 dan Spectrum Web Components bukan bagian dari setup frontend ini.
-- Daftarkan kedua server sebagai MCP lokal (stdio) di klien agent, bukan sebagai dependency aplikasi. Baseline yang sudah dites di Hermes: `npx -y @adobe/design-data-mcp@1.20.8` dan `npx -y @react-spectrum/mcp@1.2.1`. Di Hermes pada Windows, gunakan `npx.cmd` jika diperlukan. Verifikasi dengan lookup skema `button` di Design Data dan halaman `Button` di React Spectrum S2.
-- Sebelum membuat atau mengubah komponen, cek Component Registry dan Component Guidelines terlebih dulu. Setelah itu gunakan resource Adobe untuk menjawab pertanyaan spesifik. Jika MCP tidak tersedia, gunakan referensi skill atau dokumentasi resmi.
-- Untuk API dan contoh kode, cocokkan hasil lookup dengan versi dependency dan implementasi yang terpasang. Untuk keputusan project, ikuti dokumentasi dan keputusan Creative Universe yang sudah disetujui. Jika bertentangan dengan panduan Adobe, laporkan perbedaannya; jangan mengubah standar project diam-diam.
+[Adobe Working with AI](https://react-spectrum.adobe.com/ai) ·
+[Codex skills](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) ·
+[Codex MCP](https://learn.chatgpt.com/docs/extend/mcp#configure-with-configtoml)
 
 Layout dan responsive standards mengikuti [LAYOUT_GUIDELINES.md](LAYOUT_GUIDELINES.md).
