@@ -21,8 +21,7 @@ export default function Greeting({ greeting, date, name, division }: GreetingPro
     >
       <p
         className={`cu-home-greeting-date ${style({
-          font: "detail-sm",
-          fontSize: { default: "detail-sm", lg: "ui" },
+          font: "detail",
           color: "gray-700",
         })}`}
       >
@@ -33,13 +32,11 @@ export default function Greeting({ greeting, date, name, division }: GreetingPro
       <h1
         id="home-greeting"
         className={`cu-home-greeting-title ${style({
-          font: "heading-xl",
-          fontSize: {
+          font: {
             default: "heading-xl",
-            lg: "heading-2xl",
+            lg: "heading-3xl",
             "2xl": "heading-3xl",
           },
-          fontWeight: "bold",
           color: "gray-900",
         })}`}
       >
@@ -47,8 +44,7 @@ export default function Greeting({ greeting, date, name, division }: GreetingPro
       </h1>
       <p
         className={`cu-home-greeting-identity ${style({
-          font: "ui-sm",
-          fontSize: { default: "ui-sm", lg: "ui" },
+          font: "body",
           color: "gray-700",
         })}`}
       >

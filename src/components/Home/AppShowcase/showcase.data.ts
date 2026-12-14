@@ -15,10 +15,11 @@ const applicationDefinitions = [
 ] as const;
 
 const fullImageApps = new Set<string>(["studio", "board", "review"]);
+const artworkTemplate = "/login/image-template.jpg";
 
 export const apps: CarouselApp[] = applicationDefinitions.map(([id, name, description]) => ({
   id, name, description, kind: fullImageApps.has(id) ? "full-image" : "application",
-  artwork: `/images/sub-apps/${id}-poster.png`,
+  artwork: artworkTemplate,
 }));
 
 function informationCard(kind: Exclude<ShowcaseKind, "application" | "full-image">, name: string, description: string): CarouselApp {
@@ -47,11 +48,11 @@ const roleSchedules = {
 
 // The Home catalogue follows the product modules; artwork is illustrative until module artwork is approved.
 const portalModules: CarouselApp[] = [
-  { id: "requests", name: "ODCS Design", description: "Request design work, follow progress and review results.", kind: "application", artwork: "/images/sub-apps/requests-poster.png" },
-  { id: "production", name: "ODCS Video & Photo", description: "Video and photography requests and production workflow.", kind: "application", artwork: "/images/sub-apps/studio-poster.png" },
-  { id: "creative-space", name: "Creative Space", description: "Creative member directory and authorized reports.", kind: "application", artwork: "/images/sub-apps/library-poster.png" },
-  { id: "retail", name: "Retail Store", description: "KV work and authorized store opening information.", kind: "application", artwork: "/images/sub-apps/board-poster.png" },
-  { id: "form", name: "Form", description: "Create, publish and manage forms within your permissions.", kind: "application", artwork: "/images/sub-apps/brand-poster.png" },
+  { id: "requests", name: "ODCS Design", description: "Request design work, follow progress and review results.", kind: "application", artwork: artworkTemplate },
+  { id: "production", name: "ODCS Video & Photo", description: "Video and photography requests and production workflow.", kind: "application", artwork: artworkTemplate },
+  { id: "creative-space", name: "Creative Space", description: "Creative member directory and authorized reports.", kind: "application", artwork: artworkTemplate },
+  { id: "retail", name: "Retail Store", description: "KV work and authorized store opening information.", kind: "application", artwork: artworkTemplate },
+  { id: "form", name: "Form", description: "Create, publish and manage forms within your permissions.", kind: "application", artwork: artworkTemplate },
 ];
 
 function portalCards(ids: readonly string[]) {

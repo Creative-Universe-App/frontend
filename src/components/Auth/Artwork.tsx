@@ -2,6 +2,7 @@
 
 import type { PointerEvent } from "react";
 import Image from "next/image";
+import imageTemplate from "../../../public/login/image-template.jpg";
 
 import styles from "./Artwork.module.css";
 
@@ -39,10 +40,8 @@ export default function Artwork() {
       <span className={styles.registration} />
       <div className={styles.print}>
         <Image
-          src="/login/creative-universe-login-artsy.png"
+          src={imageTemplate}
           alt=""
-          width={1086}
-          height={1448}
           sizes="(max-width: 1023px) 320px, (max-width: 1439px) 44vw, 640px"
           loading="eager"
           unoptimized

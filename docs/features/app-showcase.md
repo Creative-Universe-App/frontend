@@ -2,6 +2,8 @@
 
 Catatan teknis khusus showcase cards dan carousel. Baca hanya jika tugas berkaitan dengan fitur ini.
 
+Home application and full-image showcase artwork currently uses the shared image template while new artwork is prepared.
+
 - Showcase cards menggunakan container query height units. Render dalam frame 5:7 dengan ukuran yang ditentukan dan `container-type: size`.
 - Carousel mengelola selection secara internal. Gunakan `defaultSelectedId` untuk initial selection, `onActiveChange` untuk observasi, dan `renderCard` untuk presentasi card. Gunakan React `key` baru untuk reset collection.
 - CarouselNavigation menggunakan React Aria Button dengan native Spectrum ChevronLeft/ChevronRight. Pertahankan hit area bulat 44px dan overlay yang tidak menghalangi drag di luar tombol; native ActionButton tidak menyediakan bentuk dan surface yang sama melalui public API.

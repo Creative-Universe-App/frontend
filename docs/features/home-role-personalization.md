@@ -3,6 +3,12 @@
 Status: Home base design approved; three role-specific Home previews implemented, visual review pending.
 Date: 2026-12-08.
 
+## Current temporary review
+
+For all four roles, the left Home area currently renders Greeting and the Crea AI button. Other workspace sections are temporarily omitted from Home while the layout is reviewed; their components and role configuration remain available. On desktop, the shared 12-column grid allocates five columns to the left area and seven to the showcase. The showcase uses the same background as the surrounding Home area, and its role-specific default cards are unchanged. Earlier sections below document the previous approved design, not the current temporary composition.
+
+Greeting typography uses the native Spectrum heading, body, and detail presets demonstrated in the typography playground. Mobile retains its local spacing and wrapping behavior, while the earlier custom font overrides described in DD-036 are no longer applied.
+
 ## Principles
 
 - Maintain one Home implementation with shared Spectrum 2 components, responsive grid, typography, spacing, and interaction conventions.

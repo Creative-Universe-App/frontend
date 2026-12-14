@@ -4,6 +4,10 @@ Date: 2026-12-09
 Status: Approved (owner-directed size change; visual QA pending)
 Level: Feature
 
+## Typography update
+
+The owner subsequently requested Home typography follow the native Spectrum tokens shown in the typography playground. The custom mobile font sizes, line heights, weights, and color overrides described below are no longer applied. Mobile greeting spacing and wrapping remain in effect; desktop and mobile now use native Spectrum font presets.
+
 ## Decision
 
 Owner requested the Home greeting mobile heading match the 64px Spectrum website reference rather than its current 36px size. Keep the semantic h1, native Spectrum font family, bold weight and theme-aware color. Apply a local 4rem size below 768px (64px at the reference 16px root) with a compact 1.05 line-height as an initial visual choice. The reference screenshot measures a two-line inline strong bounding box, not a computed line-height; verify the resulting greeting in browser. Permit natural wrapping and long-word fallback on narrow screens. Do not alter the global font system or desktop responsive heading presets.

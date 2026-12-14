@@ -2,6 +2,12 @@
   container-type: inline-size;
 }
 
+@media (width >= 1024px) {
+  .grid.grid {
+    gap: 8px;
+  }
+}
+
 .section {
   grid-column: 1 / -1;
   min-width: 0;

@@ -1,31 +1,14 @@
-/* DD-036: reference-sized Home greeting on mobile only. */
+/* Preserve the mobile greeting spacing and allow long text to wrap. */
 @media (width < 768px) {
   .cu-home-greeting {
     gap: 0.75rem;
-  }
-
-  .cu-home-greeting .cu-home-greeting-date,
-  .cu-home-greeting .cu-home-greeting-identity {
-    font-size: 1rem;
-    font-weight: 400;
-    line-height: 1.5;
-    color: light-dark(#717171, #b3b3b3);
-  }
-
-  .cu-home-greeting .cu-home-greeting-name {
-    font: inherit;
-    color: inherit;
   }
 
   .cu-home-greeting .cu-home-greeting-title {
     align-self: stretch;
     width: auto;
     max-width: 100%;
-    font-size: 4rem;
-    font-weight: 700;
-    line-height: 1;
     text-align: start;
-    color: light-dark(#000, #fff);
     overflow-wrap: anywhere;
   }
 }
