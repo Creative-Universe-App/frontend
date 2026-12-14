@@ -17,6 +17,8 @@ import { OnboardingStatusPreview, OnboardingFormPreview } from "@/components/Onb
 import { ConversationFiltersPreview, ConversationListPreview, ComposeDialogPreview, MessageItemPreview, MessageActionsPreview, MessageActionMenuPreview } from "@/components/Messages";
 import { MessageThreadPreview, ConversationHeaderPreview, MessageComposerPreview, MessageAttachmentCardPreview, MessageQuotePreview, MentionTextPreview } from "@/components/Messages";
 import MessageBubble from "@/components/Messages/Thread/MessageBubble";
+import MessageImage from "@/components/Messages/Thread/MessageImage";
+import MessageAttachmentCard from "@/components/Messages/Thread/MessageAttachmentCard";
 import { SwipeableMessageItemPreview, MessageListPreview, MessageEmptyStatePreview, MessageMenuPreview } from "@/components/Messages";
 import { NotificationListPreview, NotificationGroupPreview, NotificationEmptyStatePreview, NotificationItemPreview, NotificationActionsPreview, NotificationProjectPreview, NotificationMenuPreview } from "@/components/Notifications";
 import { Breadcrumbs, Breadcrumb } from "@react-spectrum/s2/Breadcrumbs";
@@ -260,6 +262,14 @@ export default function ComponentsPage() {
               </MessageBubble>
               <MessageBubble {...bubblePreviewActions} id="preview-wrapped" sender="Jordan Lee" sentDateLabel="Dec 10, 2026" timestamp="10:02 AM" isForwarded>
                 I’ve added the latest design files to the project folder. Please review the updated layout and send feedback when you have a chance.
+              </MessageBubble>
+              <MessageBubble {...bubblePreviewActions} id="preview-image-only" sender="Jordan Lee" sentDateLabel="Dec 10, 2026" timestamp="11:15 AM" media={<MessageImage source="/images/sub-apps/studio-poster.png" alt="Creative Studio poster" />} hasCaption={false} />
+              <MessageBubble {...bubblePreviewActions} id="preview-image-caption" sender="You" sentDateLabel="Dec 10, 2026" timestamp="11:20 AM" variant="outgoing" media={<MessageImage source="/images/sub-apps/brand-poster.png" alt="Brand Hub poster" />}>
+                Here is the latest visual for review.
+              </MessageBubble>
+              <MessageBubble {...bubblePreviewActions} id="preview-file-only" sender="Jordan Lee" sentDateLabel="Dec 10, 2026" timestamp="11:25 AM" media={<MessageAttachmentCard inBubble attachment={{ id: "preview-pdf", file: new File(["Creative brief preview"], "creative-brief.pdf", { type: "application/pdf" }) }} />} hasCaption={false} mediaMetadata="below" />
+              <MessageBubble {...bubblePreviewActions} id="preview-file-caption" sender="You" sentDateLabel="Dec 10, 2026" timestamp="11:30 AM" variant="outgoing" media={<MessageAttachmentCard inBubble attachment={{ id: "preview-csv", file: new File(["Task,Status\nReview,Ready"], "production-plan.csv", { type: "text/csv" }) }} />} mediaMetadata="below">
+                Here is the production plan for review.
               </MessageBubble>
               <MessageBubble {...bubblePreviewActions} id="preview-long-word" sender="You" sentDateLabel="Dec 10, 2026" timestamp="10:42 AM" variant="outgoing">
                 creative-universe-project-review-design-assets-final-version-2026-december

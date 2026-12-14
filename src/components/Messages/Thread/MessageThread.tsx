@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type Ref } from "react";
 import { Avatar } from "@react-spectrum/s2/Avatar";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
-import guides from "./MessageThreadGuides.module.css";
 import MessageBubble from "./MessageBubble";
 import MessageComposer from "./MessageComposer";
 import MessageAttachmentCard from "./MessageAttachmentCard";
+import MessageImage from "./MessageImage";
 import ConversationHeader from "./ConversationHeader";
 import type { Conversation, ConversationAction, MessageAttachment, MessageComposition, ThreadMessage } from "../messages.types";
 import { getThreadMessages, messagePeople } from "../messages.data";
@@ -72,7 +72,7 @@ export default function MessageThread({ conversation, onBack, onSend, headingRef
         onAction={onAction}
         isDraft={isDraft}
       />
-      <div ref={timeline} tabIndex={0} className={`min-h-0 min-w-0 overflow-x-hidden overflow-y-auto overscroll-contain px-4 py-4 md:px-6 ${timelineFocus} ${guides.timeline}`} role="log" aria-label={`Messages with ${conversation.name}`} aria-live="polite">
+      <div ref={timeline} tabIndex={0} className={`min-h-0 min-w-0 overflow-x-hidden overflow-y-auto overscroll-contain px-4 py-4 md:px-6 ${timelineFocus}`} role="log" aria-label={`Messages with ${conversation.name}`} aria-live="polite">
         <div className="flex w-full flex-col gap-6">
           {messages.length === 0 ? (
             <p className={`m-0 py-6 text-center ${emptyText}`}>
@@ -92,6 +92,8 @@ export default function MessageThread({ conversation, onBack, onSend, headingRef
                     && previous.sender === message.sender;
                   const spacing = !previous ? "" : sameSender ? "mt-2" : "mt-4";
 
+                  const images = message.attachments?.filter(attachment => ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"].includes(attachment.file.type)) ?? [];
+                  const files = message.attachments?.filter(attachment => !images.includes(attachment)) ?? [];
                   const quoted = message.replyToId ? messagesById.get(message.replyToId) : undefined;
                   return (
                     <div key={message.id} className={spacing}>
@@ -105,13 +107,11 @@ export default function MessageThread({ conversation, onBack, onSend, headingRef
                         leading={conversation.isGroup && !message.isOwn && !sameSender ? <Avatar src={conversation.avatarSrc} size={32} alt="" /> : undefined}
                         contentLeading={conversation.isGroup && !message.isOwn ? <span className={detailText}>{message.sender}</span> : undefined}
                         onReply={() => setComposition({ kind: "reply", message })}
-                        addon={message.attachments?.length ? (
-                          <ul aria-label="Message attachments" className="m-0 flex w-full max-w-[320px] min-w-0 flex-col gap-2 list-none p-0">
-                            {message.attachments.map(attachment => (
-                              <li key={attachment.id} className="min-w-0"><MessageAttachmentCard attachment={attachment} /></li>
-                            ))}
-                          </ul>
-                        ) : undefined}
+                        media={message.attachments?.length ? message.attachments.map(attachment => images.includes(attachment)
+                          ? <MessageImage key={attachment.id} source={attachment.file} alt={attachment.file.name} />
+                          : <MessageAttachmentCard key={attachment.id} attachment={attachment} inBubble />) : undefined}
+                        hasCaption={Boolean(message.text.trim() || quoted)}
+                        mediaMetadata={files.length ? "below" : "overlay"}
                       >
                         {quoted && <MessageQuote message={quoted} />}
                         <MentionText text={message.text} people={mentionPeople} />

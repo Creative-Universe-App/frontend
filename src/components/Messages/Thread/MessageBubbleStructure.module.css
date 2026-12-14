@@ -87,6 +87,33 @@
   padding-block-end: 2px;
 }
 
+.media {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-inline-size: min(100%, 24rem);
+}
+
+.media + :global(.message-bubble-text-flow:not([hidden])) {
+  margin-block-start: 6px;
+}
+
+.content[data-media-only="true"][data-media-metadata="overlay"] .metadataSlot {
+  inset-inline-end: 6px;
+  inset-block-end: 8px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  background: rgb(0 0 0 / 65%);
+}
+
+.content[data-media-only="true"][data-media-metadata="overlay"] .metadataSlot span {
+  color: white;
+}
+
+.content[data-media-only="true"][data-media-metadata="below"] {
+  padding-block-end: 20px;
+}
+
 .selectableText {
   white-space: pre-wrap;
   overflow-wrap: anywhere;

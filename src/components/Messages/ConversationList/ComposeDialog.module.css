@@ -1,0 +1,4 @@
+/* The project's border-box reset otherwise consumes the takeover's viewport height. */
+:global([data-rac]):has(> .fullscreen) {
+  padding-bottom: 0;
+}

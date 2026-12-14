@@ -1,9 +1,0 @@
-.timeline:not(:focus-visible) {
-  outline: 2px dashed #2582ed;
-  outline-offset: -2px;
-}
-
-.timeline > div {
-  outline: 2px dashed #18a269;
-  outline-offset: -2px;
-}

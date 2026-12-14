@@ -11,7 +11,10 @@ interface MessageBubbleProps {
   sender: string;
   sentDateLabel: string;
   timestamp: string;
-  children: ReactNode;
+  children?: ReactNode;
+  media?: ReactNode;
+  hasCaption?: boolean;
+  mediaMetadata?: "overlay" | "below";
   variant?: "incoming" | "outgoing";
   direction?: "ltr" | "rtl" | "auto";
   isVirtualized?: boolean;
@@ -25,7 +28,7 @@ interface MessageBubbleProps {
   onReply?: () => void;
 }
 
-type ContentProps = Pick<MessageBubbleProps, "sender" | "sentDateLabel" | "timestamp" | "children" | "contentLeading"> & {
+type ContentProps = Pick<MessageBubbleProps, "sender" | "sentDateLabel" | "timestamp" | "children" | "contentLeading" | "media" | "hasCaption" | "mediaMetadata"> & {
   direction: NonNullable<MessageBubbleProps["direction"]>;
 };
 
@@ -35,12 +38,13 @@ const incomingSurface = style({ backgroundColor: "gray-100", color: "neutral", b
 const outgoingSurface = style({ backgroundColor: "layer-2", color: "neutral", borderRadius: "lg" });
 const forwardedColor = style({ color: "neutral-subdued" });
 
-function BubbleContent({ sender, sentDateLabel, timestamp, children, direction, contentLeading }: ContentProps) {
+function BubbleContent({ sender, sentDateLabel, timestamp, children, direction, contentLeading, media, hasCaption, mediaMetadata }: ContentProps) {
   return (
-    <div className={styles.content} dir={direction}>
+    <div className={styles.content} dir={direction} data-media-only={media && !hasCaption ? "true" : undefined} data-media-metadata={media && !hasCaption ? mediaMetadata : undefined}>
       <div className="message-bubble-copyable-text" data-pre-plain-text={`[${timestamp}, ${sentDateLabel}] ${sender}: `}>
         <div className="message-bubble-content-leading">{contentLeading}</div>
-        <div className={`message-bubble-text-flow ${bodyText}`}>
+        {media && <div className={styles.media}>{media}</div>}
+        <div className={`message-bubble-text-flow ${bodyText}`} hidden={Boolean(media && !hasCaption)}>
           <span className={styles.selectableText} data-testid="selectable-text" dir={direction}>
             <span>{children}</span>
           </span>
@@ -78,7 +82,7 @@ function BubbleActions({ isForwarded, secondaryAction }: Pick<MessageBubbleProps
 }
 
 export default function MessageBubble({
-  id, sender, sentDateLabel, timestamp, children, variant = "incoming", direction = "ltr",
+  id, sender, sentDateLabel, timestamp, children, media, hasCaption = true, mediaMetadata = "overlay", variant = "incoming", direction = "ltr",
   isVirtualized = false, leading, contentLeading, tail, overlay, secondaryAction, addon, isForwarded = false, onReply,
 }: MessageBubbleProps) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -103,6 +107,9 @@ export default function MessageBubble({
                           timestamp={timestamp}
                           direction={direction}
                           contentLeading={contentLeading}
+                          media={media}
+                          hasCaption={hasCaption}
+                          mediaMetadata={mediaMetadata}
                         >
                           {children}
                         </BubbleContent>

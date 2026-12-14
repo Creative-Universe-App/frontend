@@ -10,6 +10,10 @@ MessagesPage owns the full Container (one main landmark), the desktop conversati
 
 Static Spectrum declarations are named in owning components, and composer button overrides are colocated in a CSS Module. VisualViewport dimensions, swipe offsets and textarea sizing remain runtime measurements. No state contract, feature behavior, route URLs or dependency changes are intended.
 
+## Image messages
+
+Image attachments render inside the existing message bubble with their intrinsic aspect ratio. Image-only messages overlay the timestamp; messages with a caption retain the text-flow timestamp. Other attachments use reusable file cards inside the same bubble, with a separate timestamp row when there is no caption and text-flow metadata when there is one. File cards identify common document, spreadsheet, audio and video types and offer local download. Local previews use object URLs that are revoked when the image unmounts or changes; attachments remain in-memory prototype data.
+
 ## Validation
 
 Pending: lint, TypeScript, production build, desktop split-view and mobile keyboard/viewport, swipe, focus restoration, compose, attachments, reply/edit, archive and deletion. See [DD-016](../decisions/DD-016-messages-conversation-header.md) and the [Component Notes](../../component-notes/MessagesFrame.md).

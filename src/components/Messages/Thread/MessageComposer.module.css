@@ -3,6 +3,16 @@
   border-radius: 9999px !important;
 }
 
+.sendButton.sendButton {
+  border-radius: 9999px !important;
+}
+
 .attachmentOption.attachmentOption {
   justify-content: start !important;
+}
+@media (min-width: 48rem) {
+  .action button {
+    width: 40px;
+    height: 40px;
+  }
 }

@@ -14,6 +14,7 @@ import UserGroup from "@react-spectrum/s2/icons/UserGroup";
 import { iconStyle, style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { messagePeople } from "../messages.data";
 import type { ComposeMode, MessagePerson } from "../messages.types";
+import styles from "./ComposeDialog.module.css";
 
 interface ComposeDialogProps {
   mode: ComposeMode;
@@ -120,7 +121,7 @@ export default function ComposeDialog({ mode, isDesktop, onDismiss, onChoosePers
       {content}
     </Dialog>
   ) : (
-    <FullscreenDialog variant="fullscreenTakeover" aria-label={title}>
+    <FullscreenDialog variant="fullscreenTakeover" aria-label={title} UNSAFE_className={styles.fullscreen}>
       <Heading>
         <span className="flex w-full items-center justify-between gap-3">
           <span>{title}</span>

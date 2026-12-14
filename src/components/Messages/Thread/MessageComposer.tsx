@@ -66,7 +66,7 @@ function resizeInput(input: HTMLTextAreaElement) {
 }
 
 const contextText = style({ font: "detail-sm", color: "neutral-subdued", margin: 0 });
-const footerSurface = style({ backgroundColor: "layer-2", borderColor: "gray-200" });
+const footerSurface = style({ backgroundColor: "layer-2" });
 const suggestionSurface = style({ backgroundColor: "gray-100" });
 const selectedSuggestion = style({ backgroundColor: "gray-200", borderRadius: "sm" });
 
@@ -270,9 +270,9 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
   }
 
   return (
-    <footer className={`shrink-0 border-0 border-t border-solid px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 md:px-6 ${footerSurface}`}>
+    <footer className={`shrink-0 border-0 px-4 pb-[max(12px,env(safe-area-inset-bottom))] md:px-6 ${footerSurface}`}>
       <form
-        className="mx-auto w-full max-w-4xl"
+        className="w-full"
         onSubmit={event => { event.preventDefault(); send(); }}
       >
         <Group
@@ -316,9 +316,9 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
               ))}
             </ul>
           )}
-          <div className={`relative flex min-w-0 items-end gap-1.5 p-1.5 ${composerRowStyle}`}>
+          <div className={`relative flex min-w-0 items-end gap-1 p-1 ${composerRowStyle}`}>
             {!editing && (
-              <div className="flex min-h-10 min-w-10 shrink-0 items-center justify-center">
+              <div className={`flex min-h-10 min-w-10 shrink-0 items-center justify-center ${css.action}`}>
                 <div className="hidden md:flex">
                   <MenuTrigger direction="top" align="start">
                   <ActionButton
@@ -422,8 +422,8 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
                 className={`block min-h-[1lh] w-full resize-none ${inputStyle}`}
               />
             </TextField>
-            <div className="flex min-h-10 min-w-10 shrink-0 items-center justify-center">
-              <Button variant="primary" size="M" type="submit" aria-label={editing ? "Save edit" : "Send message"} isDisabled={!canSend}>
+            <div className={`flex min-h-10 min-w-10 shrink-0 items-center justify-center ${css.action}`}>
+              <Button variant="primary" size="M" type="submit" aria-label={editing ? "Save edit" : "Send message"} isDisabled={!canSend} UNSAFE_className={css.sendButton}>
                 {editing ? <Checkmark /> : <Send />}
               </Button>
             </div>
