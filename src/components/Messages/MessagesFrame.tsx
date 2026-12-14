@@ -29,7 +29,7 @@ function getServerSnapshot() {
 const focusedFrame = "flex h-dvh min-h-0 w-full flex-col overflow-hidden max-md:fixed max-md:inset-x-0 max-md:top-0";
 const listFrame = "contents";
 const focusedShell = "h-full max-h-full min-h-0! overflow-hidden";
-const listShell = "md:h-dvh md:max-h-dvh md:overflow-hidden";
+const listShell = "h-dvh max-h-dvh overflow-hidden";
 
 export default function MessagesFrame() {
   const router = useRouter();

@@ -5,7 +5,7 @@ import type { InformationItem } from "./information.data";
 
 const triggerStyle = style<{ isFocusVisible: boolean }>({ ...focusRing(), font: "ui-xs", color: "gray-700", textDecoration: { default: "none", ":hover": "underline" } });
 
-export default function InformationDialog({ title, description }: InformationItem) {
+export default function InformationDialog({ title, description, closeLabel }: InformationItem & { closeLabel: string }) {
   return (
     <DialogTrigger>
       <AriaButton type="button" className={(state) => `min-h-6 cursor-pointer bg-transparent px-1.5 ${triggerStyle(state)}`}>{title}</AriaButton>
@@ -14,7 +14,7 @@ export default function InformationDialog({ title, description }: InformationIte
           <>
             <Heading slot="title">{title}</Heading>
             <Content><p>{description}</p></Content>
-            <ButtonGroup><Button variant="primary" onPress={close}>Tutup</Button></ButtonGroup>
+            <ButtonGroup><Button variant="primary" onPress={close}>{closeLabel}</Button></ButtonGroup>
           </>
         )}
       </Dialog>

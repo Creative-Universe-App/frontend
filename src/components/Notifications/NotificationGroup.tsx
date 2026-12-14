@@ -13,11 +13,12 @@ interface NotificationGroupProps {
 }
 
 const headingStyle = style({font: "title-xs"});
+const pageHeading = style({ font: "heading-sm" });
 
 export default function NotificationGroup({title, items, isPreview, isCompact, onToggleRead, onDismiss}: NotificationGroupProps) {
   if (!items.length) return null;
   const content = items.map(item => (
-    <NotificationItem key={item.id} item={item} useReferenceAssets={isPreview} isCompact={isCompact} onToggleRead={onToggleRead} onDismiss={onDismiss} />
+    <NotificationItem key={item.id} item={item} useReferenceAssets={isPreview} isCompact={isCompact} usePageTypography={!isPreview} onToggleRead={onToggleRead} onDismiss={onDismiss} />
   ));
 
   if (isPreview && isCompact) {
@@ -28,7 +29,7 @@ export default function NotificationGroup({title, items, isPreview, isCompact, o
   return (
     <section aria-label={title}>
       <div className={headingStyle}>
-        <GroupHeading className="segment-heading">
+        <GroupHeading className={isPreview ? "segment-heading" : `notification-page-group-heading ${pageHeading}`}>
           {title}
         </GroupHeading>
       </div>

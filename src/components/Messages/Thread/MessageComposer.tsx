@@ -45,7 +45,7 @@ const attachmentPanelStyle = style({
 const attachmentOptionStyle = style({ width: "full" });
 
 const inputStyle = style({
-  font: "body-sm",
+  font: "body",
   color: "neutral",
   backgroundColor: "transparent",
   borderWidth: 0,
@@ -65,7 +65,8 @@ function resizeInput(input: HTMLTextAreaElement) {
   input.style.overflowY = contentHeight > maxHeight ? "auto" : "hidden";
 }
 
-const contextText = style({ font: "ui-xs", color: "neutral-subdued", margin: 0 });
+const contextText = style({ font: "detail-sm", color: "neutral-subdued", margin: 0 });
+const footerSurface = style({ backgroundColor: "layer-2", borderColor: "gray-200" });
 const suggestionSurface = style({ backgroundColor: "gray-100" });
 const selectedSuggestion = style({ backgroundColor: "gray-200", borderRadius: "sm" });
 
@@ -269,7 +270,7 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
   }
 
   return (
-    <footer className="shrink-0 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-2 md:px-6">
+    <footer className={`shrink-0 border-0 border-t border-solid px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 md:px-6 ${footerSurface}`}>
       <form
         className="mx-auto w-full max-w-4xl"
         onSubmit={event => { event.preventDefault(); send(); }}

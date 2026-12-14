@@ -3,81 +3,48 @@
 import { Button } from "@react-spectrum/s2/Button";
 import { Divider } from "@react-spectrum/s2/Divider";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
-import { Panel } from "@/components/Auth";
-import LoginHeader from "./LoginHeader";
+import { Panel, FormHeader, useAuthViewport } from "@/components/Auth";
 import UsernameStep from "./UsernameStep";
 import PasswordStep from "./PasswordStep";
 import LoginSupport from "./LoginSupport";
 import { useLoginForm } from "./useLoginForm";
 
 export default function Form() {
+  const { isDesktop, fieldSize, buttonSize } = useAuthViewport();
   const {
-    isPassword,
     username,
     password,
     visible,
-    error,
+    usernameError,
+    passwordError,
     notice,
     pending,
-    hasMoved,
     containerRef,
     sectionRef,
     updateUsername,
     updatePassword,
     setVisible,
-    changeStep,
     submit
   } = useLoginForm();
 
   return (
     <Panel labelledBy="login-heading" transition={{ containerRef, sectionRef }}>
-      <LoginHeader isPassword={isPassword} />
+      <FormHeader headingId="login-heading" title="Sign in" description="Use your PastiSukses account." spacing="compact" />
 
       <form noValidate onSubmit={submit} className="mt-8 flex flex-col gap-4">
-        {isPassword ? (
-          <PasswordStep
-            username={username}
-            password={password}
-            visible={visible}
-            pending={pending}
-            error={error}
-            hasMoved={hasMoved}
-            onPasswordChange={updatePassword}
-            onVisibilityChange={setVisible}
-          />
-        ) : (
-          <UsernameStep
-            username={username}
-            error={error}
-            hasMoved={hasMoved}
-            onUsernameChange={updateUsername}
-          />
-        )}
+        <UsernameStep username={username} error={usernameError} size={fieldSize} onUsernameChange={updateUsername} />
+        <PasswordStep password={password} visible={visible} pending={pending} error={passwordError} size={fieldSize} onPasswordChange={updatePassword} onVisibilityChange={setVisible} />
 
         <Button
           type="submit"
           variant="primary"
           fillStyle="fill"
-          size="M"
+          size={buttonSize}
           isPending={pending}
-          styles={style({ width: "full", marginTop: 8 })}
+          styles={isDesktop ? style({ alignSelf: "end", marginTop: 8 }) : style({ width: "full", marginTop: 8 })}
         >
-          {isPassword ? "Masuk" : "Berikutnya"}
+          Sign in
         </Button>
-
-        {isPassword && (
-          <Button
-            type="button"
-            variant="secondary"
-            fillStyle="outline"
-            size="M"
-            isDisabled={pending}
-            onPress={() => changeStep("username")}
-            styles={style({ width: "full" })}
-          >
-            Kembali
-          </Button>
-        )}
 
         {notice &&
           <p
@@ -92,7 +59,7 @@ export default function Form() {
       <div className="mt-6 flex flex-col gap-6">
         <Divider size="S" />
         <p className={`text-center ${style({ font: "ui-sm", color: "gray-700" })}`}>
-          Mengalami kesulitan?{" "}<LoginSupport />
+          Having trouble?{" "}<LoginSupport />
         </p>
       </div>
     </Panel>

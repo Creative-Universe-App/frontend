@@ -1,0 +1,379 @@
+.artwork {
+  --art-x: 0px;
+  --art-y: 0px;
+  --art-tilt-x: 0deg;
+  --art-tilt-y: 0deg;
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 520px);
+  margin: 16px auto;
+  padding: 10px;
+  perspective: 1000px;
+}
+.typingText {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+  animation: typing-text 4s steps(17, end) infinite alternate;
+}
+@keyframes typing-text {
+  0%, 10% { clip-path: inset(0 100% 0 0); }
+  55%, 100% { clip-path: inset(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typingText { animation: none; }
+}
+.backing {
+  position: absolute;
+  inset: 14px 10px 8px;
+  z-index: -1;
+  pointer-events: none;
+  --layer-turn: -4deg;
+  --layer-x: 0px;
+  --layer-y: 0px;
+  transform: translate(var(--layer-x), var(--layer-y)) rotate(var(--layer-turn));
+  animation: paper-drift 9s ease-in-out infinite;
+}
+.backingLime {
+  background: #dfff00;
+  --layer-turn: -7deg;
+  --layer-x: -10px;
+  --layer-y: 5px;
+  animation-delay: -5s;
+}
+.backingPink {
+  background: #ff459e;
+  --layer-turn: 5deg;
+  --layer-x: 10px;
+  --layer-y: 8px;
+  animation-delay: -2s;
+}
+.backingViolet {
+  background: #9555ff;
+  --layer-turn: -2deg;
+  --layer-x: 17px;
+  --layer-y: -5px;
+  animation-delay: -7s;
+}
+.backingBlue {
+  background: #2446ed;
+  animation-delay: -3.5s;
+}
+@keyframes paper-drift {
+  0%,
+  100% {
+    transform: translate(var(--layer-x), var(--layer-y))
+      rotate(var(--layer-turn));
+  }
+  50% {
+    transform: translate(calc(var(--layer-x) + 5px), calc(var(--layer-y) - 7px))
+      rotate(calc(var(--layer-turn) + 2deg));
+  }
+}
+.print {
+  overflow: hidden;
+  border: 1px solid #141412;
+  background: #f6f6f3;
+  box-shadow: 8px 8px 0 #141412;
+  transform: rotate(1.5deg) rotateX(var(--art-tilt-x))
+    rotateY(var(--art-tilt-y));
+  transition: transform 240ms ease-out;
+}
+.print img {
+  display: block;
+  width: 100%;
+  height: min(65svh, 650px);
+  object-fit: cover;
+  object-position: center;
+}
+.printEdge {
+  display: block;
+  height: 16px;
+  border-top: 1px solid #141412;
+  background: repeating-conic-gradient(#141412 0% 25%, #f6f6f3 0% 50%) 0 0 /
+    16px 16px;
+}
+.registration {
+  position: absolute;
+  z-index: 2;
+  top: -4px;
+  left: -2px;
+  width: 24px;
+  height: 24px;
+  border: 5px solid #141412;
+  border-radius: 50%;
+  background: #dfff00;
+}
+.star {
+  position: absolute;
+  z-index: 2;
+  right: -16px;
+  bottom: 30px;
+  width: 64px;
+  height: 64px;
+  background: #dfff00;
+  clip-path: polygon(
+    50% 0%,
+    59% 29%,
+    85% 15%,
+    71% 41%,
+    100% 50%,
+    71% 59%,
+    85% 85%,
+    59% 71%,
+    50% 100%,
+    41% 71%,
+    15% 85%,
+    29% 59%,
+    0% 50%,
+    29% 41%,
+    15% 15%,
+    41% 29%
+  );
+  transform: rotate(12deg);
+}
+.sticker {
+  position: absolute;
+  z-index: 3;
+  --sticker-turn: -8deg;
+  --sticker-scale: 1;
+  transform: translate3d(
+      calc(var(--art-x) * -1.2),
+      calc(var(--art-y) * -1.2),
+      0
+    )
+    rotate(var(--sticker-turn)) scale(var(--sticker-scale));
+  transition: transform 240ms ease-out;
+  user-select: none;
+}
+.sticker:hover {
+  --sticker-scale: 1.08;
+}
+.stickerFace {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 50px;
+  padding: 10px 22px;
+  border: 1px solid #141412;
+  box-shadow: 4px 5px 0 #141412;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  animation: sticker-float 5.5s ease-in-out infinite;
+}
+.sticker:hover .stickerFace {
+  animation-play-state: paused;
+}
+.creativity {
+  top: 11%;
+  left: -28px;
+}
+.universe {
+  bottom: -12px;
+  left: 50%;
+  margin-left: -122px;
+  --sticker-turn: 3deg;
+}
+.universe .stickerFace {
+  min-height: 46px;
+  border-radius: 999px;
+  background: #141412;
+  color: #f6f6f3;
+  border-color: #f6f6f3;
+  font-size: 16px;
+  box-shadow: 3px 4px 0 #9555ff;
+  animation-delay: -4s;
+}
+.universe .universeArrow {
+  display: inline-block;
+  color: #dfff00;
+  font-size: 23px;
+  animation: universe-arrow 1.8s ease-in-out infinite;
+}
+@keyframes universe-arrow {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(3px, -3px);
+  }
+}
+.creativity .stickerFace {
+  border-radius: 999px;
+  background: #f6f6f3;
+  color: #141412;
+}
+.creativity .stickerFace > span {
+  font-size: 26px;
+  line-height: 1;
+}
+.ideas {
+  top: 40%;
+  right: -24px;
+  --sticker-turn: 7deg;
+}
+.ideas .stickerFace {
+  background: #9555ff;
+  color: #fff;
+  animation-delay: -1.8s;
+}
+.ideas .stickerFace > span {
+  font-size: 30px;
+  line-height: 1;
+}
+.imagine {
+  bottom: 13%;
+  left: -24px;
+  --sticker-turn: -5deg;
+}
+.imagine .stickerFace {
+  padding-inline: 28px;
+  background: #dfff00;
+  color: #141412;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%);
+  border: 0;
+  box-shadow: none;
+  animation-delay: -3.2s;
+}
+.pixels {
+  top: -10px;
+  right: 34px;
+  --sticker-turn: 6deg;
+}
+.pixels .stickerFace {
+  width: 58px;
+  height: 58px;
+  min-height: 0;
+  padding: 0;
+  background: conic-gradient(
+      #9555ff 0% 25%,
+      #dfff00 0% 50%,
+      #141412 0% 75%,
+      #dfff00 0%
+    )
+    0 0 / 28px 28px;
+  animation-delay: -2.4s;
+}
+@keyframes sticker-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(1deg);
+  }
+}
+@media (max-width: 1023px) {
+  .artwork {
+    width: min(300px, calc(100% - 32px));
+    margin-block: 8px 12px;
+    padding: 6px;
+  }
+  .backing {
+    inset: 8px 6px 4px;
+    --layer-x: 0px;
+    --layer-y: 0px;
+  }
+  .print {
+    box-shadow: 5px 5px 0 #141412;
+  }
+  .print img {
+    height: var(--login-artwork-image-height, clamp(240px, 34svh, 300px));
+  }
+  .printEdge {
+    height: 12px;
+    background-size: 12px 12px;
+  }
+  .registration {
+    width: 18px;
+    height: 18px;
+    border-width: 4px;
+  }
+  .star {
+    width: 42px;
+    height: 42px;
+    right: -7px;
+    bottom: 20px;
+  }
+  .stickerFace {
+    min-height: 32px;
+    gap: 10px;
+    padding: 6px 12px;
+    font-size: 12px;
+    box-shadow: 3px 3px 0 #141412;
+  }
+  .creativity {
+    left: -18px;
+  }
+  .creativity .stickerFace > span,
+  .ideas .stickerFace > span {
+    font-size: 18px;
+  }
+  .ideas {
+    right: -16px;
+  }
+  .imagine {
+    left: -16px;
+    bottom: 10%;
+  }
+  .imagine .stickerFace {
+    font-size: 8px;
+    padding-inline: 18px;
+  }
+  .pixels {
+    right: 18px;
+  }
+  .pixels .stickerFace {
+    width: 34px;
+    height: 34px;
+    background-size: 16px 16px;
+  }
+  .universe {
+    bottom: -9px;
+    margin-left: -82px;
+  }
+  .universe .stickerFace {
+    min-height: 32px;
+    font-size: 11px;
+    padding-inline: 14px;
+  }
+  .universe .universeArrow {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .artwork {
+    --art-x: 0px !important;
+    --art-y: 0px !important;
+    --art-tilt-x: 0deg !important;
+    --art-tilt-y: 0deg !important;
+  }
+  .print,
+  .sticker {
+    transition: none;
+  }
+  .stickerFace,
+  .backing,
+  .universe .universeArrow {
+    animation: none;
+  }
+}
+@media (max-height: 650px) and (max-width: 1023px) {
+  .artwork {
+    display: none;
+  }
+}
+
+@media (min-width: 1720px) {
+  .print img {
+    height: auto;
+    aspect-ratio: 1;
+  }
+}

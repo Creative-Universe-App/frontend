@@ -1,0 +1,174 @@
+.root {
+  --action-size: 32px;
+  --action-gap: 4px;
+  --action-rail: calc(var(--action-size) + var(--action-gap));
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-inline-end: var(--action-rail);
+}
+
+.item > :global(.message-bubble-leading-slot) {
+  position: absolute;
+  transform: translateX(calc(-100% - 8px));
+}
+
+.item:has(> :global(.message-bubble-leading-slot:not(:empty))) {
+  padding-inline-start: 40px;
+}
+
+.root[data-variant="outgoing"] .item {
+  align-items: flex-end;
+  padding-inline: var(--action-rail) 0;
+}
+
+.container {
+  position: relative;
+  inline-size: fit-content;
+  max-inline-size: min(100%, 42rem);
+}
+
+.bubble {
+  position: relative;
+  padding: 8px 12px;
+}
+
+.contextMenu {
+  position: absolute;
+  inset-block-start: 0;
+  right: 0;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bubble:focus-within .contextMenu,
+.bubble[data-menu-open] .contextMenu {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: hover) {
+  .bubble:hover .contextMenu {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.contextMenu > button {
+  position: relative;
+}
+
+/* ActionMenu supplies its own trigger icon. Keep the native button and focus ring. */
+.contextMenu > button > [slot="icon"] {
+  visibility: hidden;
+}
+
+.contextMenu > button::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  content: "";
+  transform: translate(-50%, -70%) rotate(45deg);
+}
+
+.content {
+  position: relative;
+  padding-block-end: 2px;
+}
+
+.selectableText {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.metadataSpacer {
+  display: inline-flex;
+  block-size: 0;
+  overflow: hidden;
+  vertical-align: middle;
+  visibility: hidden;
+  white-space: nowrap;
+  padding-inline-start: 8px;
+}
+
+.metadataSlot {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: 0;
+}
+
+.metadata {
+  display: flex;
+  align-items: center;
+  line-height: 0;
+  white-space: nowrap;
+}
+
+.actions {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 100%;
+  display: flex;
+  flex-direction: column;
+  inline-size: var(--action-rail);
+  padding-inline-start: var(--action-gap);
+}
+
+.root[data-variant="outgoing"] .actions {
+  inset-inline: auto 100%;
+  padding-inline: 0 var(--action-gap);
+}
+
+.forwardedIndicator:not([hidden]) {
+  display: grid;
+  place-items: center;
+  min-block-size: var(--action-size);
+}
+
+.forwardedIndicator svg {
+  display: block;
+}
+
+.tailSlot {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 100%;
+}
+
+.root[data-variant="outgoing"] .tailSlot {
+  inset-inline: 100% auto;
+}
+
+.overlaySlot {
+  position: absolute;
+  inset: 0;
+}
+
+.overlaySlot:empty {
+  pointer-events: none;
+}
+
+.addonSlot {
+  max-inline-size: min(100%, 42rem);
+}
+
+.addonSlot:not(:empty) {
+  margin-block-start: 4px;
+}
+
+@media (pointer: coarse) {
+  .root {
+    --action-size: 40px;
+  }
+}

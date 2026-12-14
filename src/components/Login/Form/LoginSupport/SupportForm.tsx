@@ -12,23 +12,23 @@ export default function SupportForm({ close, submitted, onSubmit, formId }: { cl
 
   return (
     <>
-      <Heading slot="title">Laporkan Kendala Login</Heading>
+      <Heading slot="title">Report a sign-in issue</Heading>
       <Content>
         {submitted ? (
-          <p role="status">Simulasi laporan selesai. Tidak ada tiket atau data kontak yang dikirim.</p>
+          <p role="status">Report simulation complete. No ticket or contact information was sent.</p>
         ) : (
           <form id={formId} onSubmit={submit} className="flex flex-col gap-4">
-            <p className={style({ font: "ui", color: "gray-700" })}>Jelaskan kendala Anda dan sertakan kontak yang dapat dihubungi. Jangan masukkan kata sandi.</p>
-            <TextArea label="Uraian kendala" name="description" isRequired styles={style({ width: "full" })} />
-            <TextField label="Email" name="email" type="email" isRequired styles={style({ width: "full" })} />
-            <TextField label="Nomor WhatsApp" name="whatsapp" type="tel" isRequired styles={style({ width: "full" })} />
+            <p className={style({ font: "ui", color: "gray-700" })}>Describe the issue and provide your contact information. Do not include your password.</p>
+            <TextArea label="Issue description" name="description" isRequired necessityIndicator="label" styles={style({ width: "full" })} />
+            <TextField label="Email" name="email" type="email" isRequired necessityIndicator="label" styles={style({ width: "full" })} />
+            <TextField label="WhatsApp number" name="whatsapp" type="tel" isRequired necessityIndicator="label" styles={style({ width: "full" })} />
           </form>
         )}
       </Content>
       <ButtonGroup>
-        {submitted ? <Button variant="primary" onPress={close}>Tutup</Button> : <>
-          <Button variant="secondary" onPress={close}>Batal</Button>
-          <Button variant="accent" type="submit" form={formId}>Kirim laporan</Button>
+        {submitted ? <Button variant="primary" onPress={close}>Close</Button> : <>
+          <Button variant="secondary" onPress={close}>Cancel</Button>
+          <Button variant="accent" type="submit" form={formId}>Submit report</Button>
         </>}
       </ButtonGroup>
     </>

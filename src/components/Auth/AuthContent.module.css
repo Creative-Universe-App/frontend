@@ -1,0 +1,29 @@
+.fitViewport main > div {
+  align-self: stretch;
+  align-items: stretch;
+}
+
+.fitViewport main > div > :not([data-artwork-area]) {
+  justify-content: center;
+}
+
+@media (min-width: 1024px) {
+  .fitViewport main > div {
+    max-width: 100%;
+    grid-template-columns: repeat(2, minmax(0, min(400px, (100dvh - 180px) * 0.8)));
+    column-gap: 96px;
+  }
+
+  .fitViewport main > div > [data-artwork-area] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .fitViewport [data-login-artwork] img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+}

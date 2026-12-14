@@ -3,8 +3,8 @@ import Status from "./Status";
 
 export default function OnboardingStatus() {
   return (
-    <AuthContent>
-      <Status />
+    <AuthContent fitViewport>
+      <div className="flex h-full w-full items-center justify-center"><Status /></div>
     </AuthContent>
   );
 }

@@ -3,7 +3,7 @@ import Form from "./Form";
 
 export default function Login() {
   return (
-    <AuthContent>
+    <AuthContent fitViewport>
       <Form />
     </AuthContent>
   );

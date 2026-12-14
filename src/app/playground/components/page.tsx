@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { Container } from "@/components/Layout";
 import { Disclosure, DisclosureTitle, DisclosurePanel } from "@react-spectrum/s2/Disclosure";
+import { ToastQueue } from "@react-spectrum/s2/Toast";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeader } from "@/components/SectionHeader";
@@ -15,6 +16,7 @@ import { LoginFormPreview } from "@/components/Login";
 import { OnboardingStatusPreview, OnboardingFormPreview } from "@/components/Onboarding";
 import { ConversationFiltersPreview, ConversationListPreview, ComposeDialogPreview, MessageItemPreview, MessageActionsPreview, MessageActionMenuPreview } from "@/components/Messages";
 import { MessageThreadPreview, ConversationHeaderPreview, MessageComposerPreview, MessageAttachmentCardPreview, MessageQuotePreview, MentionTextPreview } from "@/components/Messages";
+import MessageBubble from "@/components/Messages/Thread/MessageBubble";
 import { SwipeableMessageItemPreview, MessageListPreview, MessageEmptyStatePreview, MessageMenuPreview } from "@/components/Messages";
 import { NotificationListPreview, NotificationGroupPreview, NotificationEmptyStatePreview, NotificationItemPreview, NotificationActionsPreview, NotificationProjectPreview, NotificationMenuPreview } from "@/components/Notifications";
 import { Breadcrumbs, Breadcrumb } from "@react-spectrum/s2/Breadcrumbs";
@@ -71,7 +73,9 @@ const notificationMenuProps = [["onPress", "() => void", "Callback opsional saat
 const conversationFiltersProps = [
   ["query", "string", "Nilai pencarian."], ["onQueryChange", "(value: string) => void", "Menangani perubahan pencarian."],
   ["selectedFilter", "string", "Filter aktif."], ["onFilterChange", "(value: string) => void", "Menangani perubahan filter."],
-  ["header", "(search: ReactNode) => ReactNode", "Menyusun header dan kolom pencarian, opsional."], ["children", "ReactNode", "Konten filter aktif, opsional."],
+  ["header", "ReactNode", "Header opsional yang tampil di atas pencarian dan tab."], ["children", "ReactNode", "Konten filter aktif, opsional."],
+  ["searchSize", '"M" | "L"', "Ukuran kolom pencarian. Default M."],
+  ["tabAction", "ReactNode", "Aksi opsional di sebelah kiri daftar tab."],
 ] as const;
 const conversationListProps = [
   ["items", "Conversation[]", "Daftar percakapan."], ["activeId", "string", "ID pilihan, opsional."],
@@ -168,6 +172,10 @@ const sectionProps = [
   ["action", "ReactNode", "Action opsional."], ["children", "ReactNode", "Isi bagian."],
 ] as const;
 
+const bubblePreviewActions = {
+  onReply: () => ToastQueue.info("Reply selected in the preview.", { timeout: 3000 }),
+};
+
 export default function ComponentsPage() {
   return (
     <Container variant="full" className="flex-1">
@@ -242,6 +250,22 @@ export default function ComponentsPage() {
         <ComponentPreview name="MessageEmptyState" path="src/components/Messages/MessageEmptyState.tsx" components={["IllustratedMessage"]} spectrumComponents={["IllustratedMessage"]} api={[]} apiNote="Komponen ini tidak menerima props."><MessageEmptyStatePreview /></ComponentPreview>
         <ComponentPreview name="MessageMenu" path="src/components/Messages/MessageMenu.tsx" components={["DialogTrigger"]} spectrumComponents={["DialogTrigger"]} api={messageMenuProps}><MessageMenuPreview /></ComponentPreview>
         <ComponentCategory name="Thread" level={3}>
+          <ComponentPreview headingLevel={4} name="MessageBubble" path="src/components/Messages/Thread/MessageBubble.tsx" spectrumComponents={["ActionMenu"]}>
+            <div className="mx-auto flex w-full max-w-4xl flex-col gap-4">
+              <MessageBubble {...bubblePreviewActions} id="preview" sender="Jordan Lee" sentDateLabel="Dec 10, 2026" timestamp="9:00 AM">
+                Lorem ipsum
+              </MessageBubble>
+              <MessageBubble {...bubblePreviewActions} id="preview-outgoing" sender="You" sentDateLabel="Dec 10, 2026" timestamp="9:29 PM" variant="outgoing" addon={<span className={style({ font: "detail-sm" })}>👍</span>}>
+                I’ll review it tomorrow.
+              </MessageBubble>
+              <MessageBubble {...bubblePreviewActions} id="preview-wrapped" sender="Jordan Lee" sentDateLabel="Dec 10, 2026" timestamp="10:02 AM" isForwarded>
+                I’ve added the latest design files to the project folder. Please review the updated layout and send feedback when you have a chance.
+              </MessageBubble>
+              <MessageBubble {...bubblePreviewActions} id="preview-long-word" sender="You" sentDateLabel="Dec 10, 2026" timestamp="10:42 AM" variant="outgoing">
+                creative-universe-project-review-design-assets-final-version-2026-december
+              </MessageBubble>
+            </div>
+          </ComponentPreview>
           <ComponentPreview headingLevel={4} name="MessageThread" path="src/components/Messages/Thread/MessageThread.tsx" components={["ConversationHeader", "MessageComposer", "Avatar", "ActionMenu", "UserMessage", "MessageQuote", "MentionText", "MessageAttachmentCard"]} spectrumComponents={["Avatar", "ActionMenu", "UserMessage"]} api={messageThreadProps} apiNote="Komponen internal modul Messages."><MessageThreadPreview /></ComponentPreview>
           <ComponentPreview headingLevel={4} name="ConversationHeader" path="src/components/Messages/Thread/ConversationHeader.tsx" components={["ActionButton", "Avatar", "MessageActionMenu", "DialogContainer"]} spectrumComponents={["ActionButton", "Avatar", "DialogContainer"]} api={conversationHeaderProps} apiNote="Komponen internal modul Messages."><ConversationHeaderPreview /></ComponentPreview>
           <ComponentPreview headingLevel={4} name="MessageComposer" path="src/components/Messages/Thread/MessageComposer.tsx" components={["TextField", "ActionButton", "Button", "MessageAttachmentCard", "MessageQuote"]} spectrumComponents={["ActionButton", "Button"]} reactAriaComponents={["TextField"]} api={composerProps} apiNote="Komponen internal modul Messages."><MessageComposerPreview /></ComponentPreview>

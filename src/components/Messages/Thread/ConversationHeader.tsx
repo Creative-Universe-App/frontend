@@ -6,6 +6,7 @@ import ChevronLeft from "@react-spectrum/s2/icons/ChevronLeft";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { MessageActionMenu } from "../MessageActions";
 import type { Conversation, ConversationAction } from "../messages.types";
+import styles from "./ConversationHeader.module.css";
 
 interface ConversationHeaderProps {
   conversation: Conversation;
@@ -16,8 +17,8 @@ interface ConversationHeaderProps {
 }
 
 const headerSurface = style({ backgroundColor: "layer-2", borderColor: "gray-200" });
-const nameText = style({ font: "ui-sm", fontWeight: "medium", margin: 0 });
-const subtitleText = style({ font: "detail", color: "neutral-subdued", margin: 0 });
+const nameText = style({ font: "title", margin: 0 });
+const subtitleText = style({ font: "detail-sm", color: "neutral-subdued", margin: 0 });
 
 export default function ConversationHeader({
   conversation,
@@ -42,13 +43,13 @@ export default function ConversationHeader({
   }
 
   return (
-    <header className={`flex h-14 w-full shrink-0 items-center gap-3 border-0 border-b border-solid px-2 md:px-6 ${headerSurface}`}>
-      <div className="flex min-w-0 flex-1 items-center gap-2">
-        <div className="shrink-0 md:hidden">
-          <ActionButton size="M" isQuiet aria-label="Back to messages" onPress={onBack}>
-            <ChevronLeft />
-          </ActionButton>
-        </div>
+    <header className={`flex min-h-14 w-full shrink-0 items-center gap-2 rounded-t-xl border border-solid px-4 py-1.5 md:rounded-none md:border-0 md:border-b md:px-6 ${headerSurface}`}>
+      <div className="shrink-0 md:hidden">
+        <ActionButton size="M" isQuiet aria-label="Back to messages" onPress={onBack}>
+          <ChevronLeft />
+        </ActionButton>
+      </div>
+      <div className="flex min-w-0 flex-1 items-center gap-3">
         <div className="shrink-0">
           <Avatar src={conversation.avatarSrc} size={32} alt="" />
         </div>
@@ -62,7 +63,7 @@ export default function ConversationHeader({
         </div>
       </div>
       {!isDraft && (
-        <div className="shrink-0">
+        <div className={`shrink-0 ${styles.actionMenu}`}>
           <MessageActionMenu item={conversation} onAction={handleAction} />
         </div>
       )}

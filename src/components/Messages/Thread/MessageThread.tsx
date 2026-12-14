@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type Ref } from "react";
 import { Avatar } from "@react-spectrum/s2/Avatar";
-import { ActionMenu, MenuItem, Text } from "@react-spectrum/s2/ActionMenu";
-import { UserMessage } from "@react-spectrum/ai";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
+import guides from "./MessageThreadGuides.module.css";
+import MessageBubble from "./MessageBubble";
 import MessageComposer from "./MessageComposer";
 import MessageAttachmentCard from "./MessageAttachmentCard";
 import ConversationHeader from "./ConversationHeader";
@@ -26,14 +26,11 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
   year: "numeric",
   timeZone: "Asia/Jakarta",
 });
-
-const incomingMessageStyle = style({ maxWidth: "full", font: "body-sm" });
-const outgoingMessageStyle = style({
-  maxWidth: "full",
-  font: "body-sm",
-  backgroundColor: "transparent",
-  paddingX: 0,
-  paddingY: 0,
+const timeFormatter = new Intl.DateTimeFormat("en-US", {
+  hour: "numeric",
+  minute: "2-digit",
+  hour12: true,
+  timeZone: "Asia/Jakarta",
 });
 
 function groupMessagesByDate(messages: ThreadMessage[]) {
@@ -49,7 +46,7 @@ function groupMessagesByDate(messages: ThreadMessage[]) {
 
 const timelineFocus = style({ outlineColor: "focus-ring", outlineStyle: { default: "none", ":focus-visible": "solid" }, outlineWidth: 2, outlineOffset: -2 });
 const emptyText = style({ font: "body-sm", color: "neutral-subdued" });
-const detailText = style({ font: "ui-xs", color: "neutral-subdued" });
+const detailText = style({ font: "detail-sm", color: "neutral-subdued" });
 
 export default function MessageThread({ conversation, onBack, onSend, headingRef, onAction, isDraft, onEdit }: MessageThreadProps) {
   const messages = useMemo(() => getThreadMessages(conversation), [conversation]);
@@ -75,8 +72,8 @@ export default function MessageThread({ conversation, onBack, onSend, headingRef
         onAction={onAction}
         isDraft={isDraft}
       />
-      <div ref={timeline} tabIndex={0} className={`min-h-0 min-w-0 overflow-x-hidden overflow-y-auto overscroll-contain px-4 py-4 md:px-6 ${timelineFocus}`} role="log" aria-label={`Messages with ${conversation.name}`} aria-live="polite">
-        <div className="mx-auto flex w-full max-w-4xl flex-col gap-6">
+      <div ref={timeline} tabIndex={0} className={`min-h-0 min-w-0 overflow-x-hidden overflow-y-auto overscroll-contain px-4 py-4 md:px-6 ${timelineFocus} ${guides.timeline}`} role="log" aria-label={`Messages with ${conversation.name}`} aria-live="polite">
+        <div className="flex w-full flex-col gap-6">
           {messages.length === 0 ? (
             <p className={`m-0 py-6 text-center ${emptyText}`}>
               {conversation.isGroup ? "Group created. Send the first message." : `Start a conversation with ${conversation.name}.`}
@@ -88,6 +85,7 @@ export default function MessageThread({ conversation, onBack, onSend, headingRef
               </p>
               <div className="flex flex-col">
                 {group.messages.map((message, index) => {
+                  const time = timeFormatter.format(new Date(message.sentAt));
                   const previous = group.messages[index - 1];
                   const sameSender = previous
                     && previous.isOwn === message.isOwn
@@ -96,44 +94,28 @@ export default function MessageThread({ conversation, onBack, onSend, headingRef
 
                   const quoted = message.replyToId ? messagesById.get(message.replyToId) : undefined;
                   return (
-                    <div key={message.id} className={`flex items-start gap-2 ${spacing} ${message.isOwn ? "justify-end" : "justify-start"}`}>
-                      {!message.isOwn && <Avatar src={conversation.avatarSrc} size={32} alt="" />}
-                      <div className={`flex min-w-0 max-w-[85%] flex-col gap-1 md:max-w-[75%] ${message.isOwn ? "items-end" : "items-start"}`}>
-                        <div className="flex min-w-0 max-w-full items-center gap-1">
-                          <span className={detailText}>
-                            {message.isOwn ? "You" : message.sender} · {message.time}{message.editedAt ? " · Edited" : ""}
-                          </span>
-                          <div className="shrink-0">
-                            <ActionMenu isQuiet size="S" aria-label={`Actions for message from ${message.sender}, ${message.time}`}>
-                              <MenuItem id="reply" onAction={() => setComposition({ kind: "reply", message })}>
-                                <Text slot="label">Reply</Text>
-                              </MenuItem>
-                              {message.isOwn && Boolean(message.text) && (
-                                <MenuItem id="edit" onAction={() => setComposition({ kind: "edit", message, text: message.text })}>
-                                  <Text slot="label">Edit message</Text>
-                                </MenuItem>
-                              )}
-                            </ActionMenu>
-                          </div>
-                        </div>
-                        {quoted && <MessageQuote message={quoted} />}
-                        {message.text && (
-                          <div className="min-w-0 max-w-full">
-                            <UserMessage styles={message.isOwn ? outgoingMessageStyle : incomingMessageStyle}>
-                              <span className="whitespace-pre-wrap [overflow-wrap:anywhere]"><MentionText text={message.text} people={mentionPeople} /></span>
-                            </UserMessage>
-                          </div>
-                        )}
-                        {Boolean(message.attachments?.length) && (
+                    <div key={message.id} className={spacing}>
+                      <MessageBubble
+                        id={message.id}
+                        sender={message.sender}
+                        sentDateLabel={group.date}
+                        timestamp={message.editedAt ? `${time} · Edited` : time}
+                        variant={message.isOwn ? "outgoing" : "incoming"}
+                        direction="auto"
+                        leading={conversation.isGroup && !message.isOwn && !sameSender ? <Avatar src={conversation.avatarSrc} size={32} alt="" /> : undefined}
+                        contentLeading={conversation.isGroup && !message.isOwn ? <span className={detailText}>{message.sender}</span> : undefined}
+                        onReply={() => setComposition({ kind: "reply", message })}
+                        addon={message.attachments?.length ? (
                           <ul aria-label="Message attachments" className="m-0 flex w-full max-w-[320px] min-w-0 flex-col gap-2 list-none p-0">
-                            {message.attachments?.map(attachment => (
-                              <li key={attachment.id} className="min-w-0">
-                                <MessageAttachmentCard attachment={attachment} />
-                              </li>
+                            {message.attachments.map(attachment => (
+                              <li key={attachment.id} className="min-w-0"><MessageAttachmentCard attachment={attachment} /></li>
                             ))}
                           </ul>
-                        )}
-                      </div>
+                        ) : undefined}
+                      >
+                        {quoted && <MessageQuote message={quoted} />}
+                        <MentionText text={message.text} people={mentionPeople} />
+                      </MessageBubble>
                     </div>
                   );
                 })}

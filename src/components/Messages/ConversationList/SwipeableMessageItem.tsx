@@ -102,7 +102,7 @@ function SwipeableMessageItem({ item, isSelected, isDesktop, isOpen, onOpenChang
   }
 
   return (
-    <div ref={rowRef} data-swipe-id={item.id} className="group relative overflow-hidden">
+    <div ref={rowRef} data-swipe-id={item.id} data-desktop-actions={isDesktop || undefined} className="group relative overflow-hidden">
       {!isDesktop && (
         <div className={`absolute inset-y-0 right-0 flex md:hidden ${rowSurface}`} inert={!isOpen} aria-hidden={!isOpen}>
           <MessageActions item={item} onAction={activate} />
@@ -133,7 +133,7 @@ function SwipeableMessageItem({ item, isSelected, isDesktop, isOpen, onOpenChang
           }} />
         </div>
         {isDesktop && (
-          <div data-action-menu className="hidden shrink-0 pr-2 md:block md:pointer-fine:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
+          <div data-action-menu className="absolute inset-y-0 end-2 hidden items-center md:flex md:pointer-fine:pointer-events-none md:pointer-fine:opacity-0 md:group-hover:pointer-events-auto md:group-hover:opacity-100 md:group-focus-within:pointer-events-auto md:group-focus-within:opacity-100 md:has-[[aria-expanded=true]]:opacity-100">
             <MessageActionMenu item={item} onAction={activate} />
           </div>
         )}

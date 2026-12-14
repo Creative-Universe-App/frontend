@@ -15,6 +15,7 @@ import styles from "./NotificationItem.module.css";
 interface NotificationItemProps {
   item: Notification;
   useReferenceAssets: boolean;
+  usePageTypography?: boolean;
   isCompact: boolean;
   onToggleRead: (id: string) => void;
   onDismiss: (id: string) => void;
@@ -25,7 +26,7 @@ const rowStyle = style({
 });
 
 const readStyle = style({ backgroundColor: { default: "transparent", ":hover": "gray-100" } });
-const unreadStyle = style({ backgroundColor: { default: "accent-subtle", ":hover": "accent-200" } });
+const unreadStyle = style({ backgroundColor: { default: "gray-50", ":hover": "gray-100" } });
 const unreadText = style({ fontWeight: "bold" });
 const imageStyle = style({width: 40, borderRadius: "default"});
 const headerStyle = style({display: "flex", alignItems: "start", gap: 12});
@@ -33,10 +34,12 @@ const artworkStyle = style({width: 40, flexShrink: 0});
 const bodyStyle = style({flexGrow: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 4});
 const messageStyle = style({font: {default: "ui-xs", md: "ui-sm"}, margin: 0});
 const timeStyle = style({font: "detail-sm", margin: 0});
+const pageMessage = style({ font: "body-sm" });
+const pageTime = style({ font: "detail-sm", color: "neutral-subdued" });
 const actionsStyle = style({display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0});
 const previewStyle = style({marginTop: 12});
 
-function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, onDismiss}: NotificationItemProps) {
+function NotificationItem({item, useReferenceAssets, isCompact, usePageTypography = false, onToggleRead, onDismiss}: NotificationItemProps) {
   const project = item.project;
   const isExpandable = project !== undefined;
   const notificationType = isExpandable ? "expandable" : "standard";
@@ -98,17 +101,17 @@ function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, on
           : bodyStyle}>
           {isCompact ? (
             <>
-              <div className={`content ${styles.content}`} id={`content_${containerId}`}>
+              <div className={`content ${styles.content} ${usePageTypography ? pageMessage : styles.referenceMessage}`} id={`content_${containerId}`}>
                 <div><a href="#" onClick={event => event.preventDefault()}>{displayName}</a>{" "}{displayMessage}</div>
               </div>
-              <div className={`time-string ${styles.time}`}><span>{item.time}</span></div>
+              <div className={`time-string ${styles.time} ${usePageTypography ? pageTime : styles.referenceTime}`}><span>{item.time}</span></div>
             </>
           ) : (
             <>
-              <p className={messageStyle}>
+              <p className={usePageTypography ? pageMessage : messageStyle}>
                 <span className={unreadEmphasis}>{item.name}</span>{" "}{item.message}
               </p>
-              <p className={timeStyle}>{item.time}</p>
+              <p className={usePageTypography ? pageTime : timeStyle}>{item.time}</p>
             </>
           )}
           {!isCompact && <span role="status" className="sr-only">{displayName}: {readStatus}</span>}
@@ -150,7 +153,7 @@ function NotificationItem({item, useReferenceAssets, isCompact, onToggleRead, on
     return (
       <ListItemContainer as="article"
         id={containerId}
-        className={`notification-container ${styles.container}`}
+        className={`notification-container ${styles.container} ${stateStyle}`}
         data-notification-type={notificationType}
         data-read={item.isRead}
         data-expanded={isExpanded}

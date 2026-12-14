@@ -5,17 +5,28 @@
 }
 
 @media (width >= 768px) {
-  .notification-list {
+  .notification-list:not(.notification-list-page) {
     --s2-font-size-base: 14;
   }
 }
 
 /* Non-drawer group headings retain the desktop and full-page styles. */
-.notification-list .segment-heading {
-  font: inherit;
+.notification-list .segment-heading,
+.notification-list .notification-page-group-heading {
   margin: 0;
   padding-block: 16px 8px;
   padding-inline: var(--notification-heading-inset-start, 16px) var(--notification-heading-inset-end, 16px);
+}
+
+.notification-list .segment-heading {
+  font: inherit;
+}
+
+@media (width < 768px) {
+  .notification-list .notification-page-group-heading {
+    padding-block: 9px;
+    padding-inline: 16px;
+  }
 }
 
 @media (width < 768px) {
@@ -31,10 +42,10 @@
 }
 
 
-/* Full-page container already supplies the horizontal content margins. */
+/* Keep row content inset when the list extends to the viewport edges. */
 .notification-list-flush {
-  --notification-item-inset-start: 0px;
-  --notification-item-inset-end: 0px;
+  --notification-item-inset-start: 16px;
+  --notification-item-inset-end: 16px;
   --notification-heading-inset-start: 0px;
   --notification-heading-inset-end: 0px;
 }

@@ -3,7 +3,7 @@ import type { Conversation, MessagePerson, ThreadMessage } from "./messages.type
 // Default avatar image used in the official React Spectrum Avatar example.
 export const defaultAvatarSrc = "https://i.imgur.com/kJOwAdv.png";
 
-export const initialConversations: Conversation[] = [
+const conversationFixtures: Conversation[] = [
   {
     id: "creative-team",
     isGroup: true,
@@ -263,8 +263,13 @@ const personRoles: Record<string, string> = {
   robin: "Project Coordinator",
 };
 
+// Keep the Messages preview focused on one group and one direct conversation.
+export const initialConversations = conversationFixtures.filter(item =>
+  item.id === "creative-team" || item.id === "alex"
+);
+
 export const messagePeople: MessagePerson[] = [
-  ...initialConversations.filter(item => !item.isGroup).map(item => ({
+  ...conversationFixtures.filter(item => !item.isGroup).map(item => ({
     id: item.id,
     name: item.name,
     avatarSrc: item.avatarSrc,
@@ -309,9 +314,31 @@ export function getThreadMessages(conversation: Conversation): ThreadMessage[] {
     sender: conversation.isGroup ? "Alex Morgan" : conversation.name,
     text: conversation.body, time: conversation.time, sentAt: fixtureDates[conversation.time] ?? fixtureDates["5m"], isOwn: false,
   };
-  return conversation.id === "creative-team" ? [
-    { id: "team-1", sender: "Alex Morgan", text: "Morning! The campaign review is scheduled for tomorrow.", time: "10:15", sentAt: "2026-12-07T10:15:00+07:00", isOwn: false },
-    { id: "team-2", sender: "You", text: "Sounds good. I'm finishing the visual direction and preparing the assets.", time: "10:18", sentAt: "2026-12-07T10:18:00+07:00", isOwn: true },
-    initial,
-  ] : [initial];
+  if (conversation.id === "creative-team" || conversation.id === "alex") {
+    const group = conversation.isGroup;
+    const other = group ? "Alex Morgan" : conversation.name;
+    const samples = [
+      [other, "Morning! The campaign review is scheduled for tomorrow."],
+      ["You", "Thanks for the update. I will prepare the latest visual direction."],
+      [other, "Great. Please include the mobile layouts and the revised product images."],
+      ["You", "Sure!"],
+      [group ? "Cameron Reed" : other, "I have uploaded the first set of assets to the shared project folder."],
+      ["You", "I will review them this afternoon and share any feedback here."],
+      [other, "The updated colors look much better. Could we also check the spacing around the headline?"],
+      ["You", "Yes, I will adjust the spacing and update the preview before the review."],
+      [group ? "Skyler Bennett" : other, "The video thumbnails are ready as well."],
+      ["You", "Perfect. Let us include those in the review."],
+      [other, "Here is a longer note for the team: please check how the layout adapts to smaller screens, especially when the content wraps onto several lines."],
+      ["You", "Got it. I will check the desktop and mobile versions."],
+    ];
+    return samples.map(([sender, text], index) => ({
+      id: `${conversation.id}-sample-${index + 1}`,
+      sender,
+      text,
+      time: `${10 + Math.floor(index / 4)}:${String((index % 4) * 12).padStart(2, "0")}`,
+      sentAt: `2026-12-${index < 6 ? "07" : "08"}T${String(10 + Math.floor(index / 4)).padStart(2, "0")}:${String((index % 4) * 12).padStart(2, "0")}:00+07:00`,
+      isOwn: sender === "You",
+    }));
+  }
+  return [initial];
 }

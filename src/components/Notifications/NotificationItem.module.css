@@ -6,6 +6,11 @@
   font-size: 0.875rem;
 }
 
+/* Match the standard notification's neutral unread surface. */
+.container[data-read="false"] {
+  background-color: light-dark(#f8f8f8, #1b1b1b);
+}
+
 .timeline {
   display: flex;
   flex-direction: column;
@@ -39,11 +44,7 @@
 
 .body > .content {
   display: flow-root;
-  font-family: inherit;
-  font-size: 0.8125rem;
-  font-weight: 400;
-  line-height: 1.125rem;
-  max-height: 3.375rem;
+  max-height: 3lh;
   color: light-dark(#4b4b4b, currentColor);
   margin: 0;
   overflow-wrap: break-word;
@@ -51,11 +52,21 @@
   overflow: hidden;
 }
 
+.body > .referenceMessage {
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.125rem;
+}
+
 .body > .content a {
-  font-family: "AdobeClean-Bold", "Adobe Clean", adobe-clean, adobe-clean-spectrum-vf, "Trebuchet MS", sans-serif;
   font-weight: 700;
   color: inherit;
   text-decoration: none;
+}
+
+.body > .referenceMessage a {
+  font-family: "AdobeClean-Bold", "Adobe Clean", adobe-clean, adobe-clean-spectrum-vf, "Trebuchet MS", sans-serif;
   /* The existing static bold face is registered as its own family. */
   font-synthesis: none;
 }
@@ -66,12 +77,15 @@
 }
 
 .time {
+  margin: 0;
+}
+
+.referenceTime {
   font-family: inherit;
   font-size: 0.75rem;
   font-weight: 400;
   line-height: 0.9375rem;
   color: light-dark(#6e6e6e, currentColor);
-  margin: 0;
 }
 
 .container .actions {

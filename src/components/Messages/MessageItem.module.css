@@ -60,3 +60,17 @@
   flex: 0 0 6px;
   padding: 0;
 }
+.compactMetadata {
+  /* The desktop action button occupies the metadata column while visible. */
+  :global([data-desktop-actions]:hover) &,
+  :global([data-desktop-actions]:focus-within) &,
+  :global([data-desktop-actions]:has([data-action-menu] [aria-expanded="true"])) & {
+    opacity: 0;
+  }
+}
+
+@media (pointer: coarse) {
+  :global([data-desktop-actions]) .compactMetadata {
+    opacity: 0;
+  }
+}

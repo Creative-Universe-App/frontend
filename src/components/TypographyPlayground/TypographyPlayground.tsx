@@ -5,9 +5,11 @@ import { Button } from "@react-spectrum/s2/Button";
 import { Link } from "@react-spectrum/s2/Link";
 import { TextField } from "@react-spectrum/s2/TextField";
 import { Picker, PickerItem } from "@react-spectrum/s2/Picker";
+import { Switch } from "@react-spectrum/s2/Switch";
 import { Tabs, TabList, Tab, TabPanel, type Key } from "@react-spectrum/s2/Tabs";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { Container } from "@/components/Layout";
+import styles from "./TypographyPlayground.module.css";
 
 const groups = [
   {
@@ -85,6 +87,7 @@ const groups = [
     sample: "project.status = active",
     specimens: [
       { token: "code-sm", className: style({ font: "code-sm" }) },
+      { token: "code-xs", className: style({ font: "code-xs" }) },
       { token: "code", className: style({ font: "code" }) },
       { token: "code-lg", className: style({ font: "code-lg" }) },
       { token: "code-xl", className: style({ font: "code-xl" }) },
@@ -115,6 +118,17 @@ const foundationSizes = [
 ];
 
 const specimenCount = groups.reduce((total, group) => total + group.specimens.length, 0);
+const recommendedRoles = [
+  { role: "Page heading", token: "heading-xl", sample: "Notifications" },
+  { role: "Section heading", token: "heading-sm", sample: "Recent activity" },
+  { role: "Card or panel title", token: "title", sample: "Creative requests" },
+  { role: "Reading text", token: "body", sample: "Review the latest updates from your team." },
+  { role: "Compact list text", token: "body-sm", sample: "Creative Team assigned you a task." },
+  { role: "Interface label", token: "ui", sample: "View all notifications" },
+  { role: "Timestamp or metadata", token: "detail", sample: "5 minutes ago" },
+  { role: "Code", token: "code", sample: "status = unread" },
+];
+const presetsByToken = new Map(groups.flatMap(group => group.specimens.map(preset => [preset.token, preset.className] as const)));
 
 const metadataStyle = style({ font: "ui-sm", color: "neutral-subdued" });
 const dividerStyle = style({ borderBottomWidth: 1, borderStyle: "solid", borderColor: "gray-300" });
@@ -151,8 +165,10 @@ export default function TypographyPlayground() {
   const [viewport, setViewport] = useState<number | null>(null);
   const [pointerType, setPointerType] = useState<"coarse" | "other" | null>(null);
   const [customText, setCustomText] = useState("");
-  const [tab, setTab] = useState<Key>("presets");
+  const [tab, setTab] = useState<Key>("rules");
   const [category, setCategory] = useState("all");
+  const [previewMobileBase, setPreviewMobileBase] = useState(false);
+  const [scale, setScale] = useState({ fontBase: "", component: "" });
   const visibleGroups = category === "all" ? groups : groups.filter(group => group.name === category);
 
   useEffect(() => {
@@ -176,6 +192,10 @@ export default function TypographyPlayground() {
         });
         setMetrics(previous => JSON.stringify(previous) === JSON.stringify(next) ? previous : next);
         setViewport(window.innerWidth);
+        const computed = window.getComputedStyle(container);
+        const fontBase = computed.getPropertyValue("--s2-font-size-base").trim();
+        const component = computed.getPropertyValue("--s2-scale").trim();
+        setScale(previous => previous.fontBase === fontBase && previous.component === component ? previous : { fontBase, component });
         setPointerType(window.matchMedia("(pointer: coarse)").matches ? "coarse" : "other");
       });
     };
@@ -193,7 +213,7 @@ export default function TypographyPlayground() {
       pointer.removeEventListener("change", measure);
       cancelAnimationFrame(frame);
     };
-  }, [tab, category]);
+  }, [tab, category, previewMobileBase]);
 
   return (
     <Container variant="wide" className="flex-1 py-6 md:py-8">
@@ -209,13 +229,37 @@ export default function TypographyPlayground() {
         </div>
       </header>
 
-      <div ref={containerRef} className="mt-4 min-w-0">
+      <div className="mt-4">
+        <Switch isSelected={previewMobileBase} onChange={setPreviewMobileBase}>Preview Spectrum mobile font base</Switch>
+        <p className={metadataStyle}>Applies base 17 only to the samples below at widths under 768 px. Turn it off to see the app’s current mobile trial at base 14.</p>
+      </div>
+      <div ref={containerRef} className={`mt-4 min-w-0 ${previewMobileBase ? styles.mobileBasePreview : ""}`}>
+        <p className={metadataStyle}>Active sample font base: {scale.fontBase || "…"} · Component scale: {scale.component || "…"}</p>
         <Tabs aria-label="Typography playground views" selectedKey={tab} onSelectionChange={setTab} styles={style({ width: "full" })}>
           <TabList>
+            <Tab id="rules">Usage rules</Tab>
             <Tab id="presets">Presets</Tab>
             <Tab id="article">Article</Tab>
             <Tab id="reference">Sizes</Tab>
           </TabList>
+
+          <TabPanel id="rules">
+            <section className="flex min-w-0 flex-col gap-4 pt-4" aria-labelledby="typography-rules">
+              <h2 id="typography-rules" className={style({ font: "heading-sm" })}>Choose a preset by text role</h2>
+              <p className={style({ font: "body" })}>Start with the same semantic preset across viewports. Let Spectrum resolve the font metrics. If a layout needs a different density, choose the next Spectrum preset and check wrapping at narrow widths.</p>
+              <dl className={`m-0 px-4 ${panelStyle}`}>
+                {recommendedRoles.map(({role, token, sample}) => (
+                  <div key={role} className={`grid min-w-0 gap-2 py-4 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] ${dividerStyle}`}>
+                    <dt className={metadataStyle}>{role} · <code>{token}</code></dt>
+                    <dd className="m-0 min-w-0">
+                      <p data-font-token={token} className={`wrap-anywhere ${presetsByToken.get(token)}`}>{sample}</p>
+                      <p className={metadataStyle}>{metrics[token]?.size ?? "…"} / {metrics[token]?.lineHeight ?? "…"} · weight {metrics[token]?.weight ?? "…"}</p>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          </TabPanel>
 
           <TabPanel id="presets">
             <div className="flex min-w-0 flex-col gap-6 pt-4">

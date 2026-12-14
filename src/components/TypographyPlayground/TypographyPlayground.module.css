@@ -1,0 +1,5 @@
+@media (width < 768px) {
+  .mobileBasePreview {
+    --s2-font-size-base: 17;
+  }
+}

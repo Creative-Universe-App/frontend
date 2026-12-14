@@ -1,0 +1,4 @@
+.trigger :global([role="link"]) {
+  font-weight: 700;
+  text-decoration: none;
+}

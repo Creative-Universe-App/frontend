@@ -34,6 +34,9 @@ Gunakan typography native Spectrum 2 dan semantic font tokens melalui API resmi 
 - Pertahankan font family, weight, line-height, dan scaling bawaan Spectrum; jangan membuat skala ukuran typography independen, global font-size override, atau custom fixed typography tokens.
 - Pertahankan native component sizing, touch target, dan accessibility. Gunakan API resmi untuk penyesuaian yang diperlukan.
 - Gunakan `/playground/typography` untuk menguji native typography tokens dan computed metrics pada perangkat aktual.
+- Gunakan `heading-xl` sebagai titik awal judul halaman, `heading-sm` untuk judul section, `title` untuk kartu atau panel, `body` untuk bacaan, `body-sm` untuk isi daftar ringkas, `ui` untuk label antarmuka kustom, `detail` untuk metadata, dan `code` untuk kode. Komponen Spectrum mengatur tipografi labelnya sendiri lewat API komponen.
+- Mulai dengan preset semantik yang sama untuk desktop dan mobile. Jika perlu menyesuaikan kepadatan, pilih preset Spectrum yang berdekatan dan uji keterbacaan, wrapping, serta zoom. Nilai piksel pada tab Sizes adalah referensi Adobe. Nilai yang dipakai aplikasi dapat dilihat di tab Usage rules dan Presets.
+- Bandingkan trial aplikasi dengan base mobile Spectrum 17 lewat switch di playground. Preview ini berlaku pada sampel di bawah 768px.
 - Uji font-base global 14 pada viewport di bawah 768px sesuai DD-032. Hapus override font-base mobile yang redundan pada Navbar, Notifications dan Messages preview. Pertahankan native adaptive font-base desktop serta pengecualian lokal desktop dan compact NotificationActions menu. Hasil visual trial belum disetujui.
 
 ### 2.2 Component scale

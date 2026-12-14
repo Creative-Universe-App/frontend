@@ -24,8 +24,7 @@ interface ConversationPanelProps {
   headingRef: Ref<HTMLHeadingElement>;
 }
 
-const headerLayout = "flex flex-col gap-3 px-4 pt-3";
-const headingRow = "flex items-center justify-between gap-2";
+const headerLayout = "px-4 pt-3";
 const heading = style({ font: "heading-xl", margin: 0 });
 
 export function useConversationContent({ items, archivedItems, activeId, onOpen, onAction, onStartDirect, onCreateGroup, isDesktop, headingRef }: ConversationPanelProps) {
@@ -92,8 +91,9 @@ export function useConversationContent({ items, archivedItems, activeId, onOpen,
 
   return (
     <>
-      <ConversationFilters query={query} onQueryChange={value => { setQuery(value); setOpenSwipeId(null); }} selectedFilter={selectedFilter} onFilterChange={value => { setSelectedFilter(value); setOpenSwipeId(null); }} header={search => (
-        <PageHeader title="Messages" headingRef={headingRef} headingTabIndex={-1} className={headerLayout} headingRowClassName={headingRow} headingClassName={heading} action={
+      <ConversationFilters query={query} onQueryChange={value => { setQuery(value); setOpenSwipeId(null); }} selectedFilter={selectedFilter} onFilterChange={value => { setSelectedFilter(value); setOpenSwipeId(null); }} searchSize={isDesktop ? "L" : "M"} header={(
+        <PageHeader title="Messages" headingRef={headingRef} headingTabIndex={-1} className={headerLayout} headingClassName={heading} />
+      )} tabAction={
           <MenuTrigger direction="bottom" align="end">
             <ActionButton isQuiet size="M" aria-label="Compose"><Edit /></ActionButton>
             <Menu onAction={key => {
@@ -105,8 +105,7 @@ export function useConversationContent({ items, archivedItems, activeId, onOpen,
               <MenuItem id="group" textValue="New group"><UserGroup /><Text slot="label">New group</Text></MenuItem>
             </Menu>
           </MenuTrigger>
-        }>{search}</PageHeader>
-      )}>
+      }>
         <ConversationList items={ordered} activeId={activeId} isDesktop={isDesktop} openSwipeId={openSwipeId} onOpenChange={changeSwipe} onOpen={openItem} onAction={runAction} emptyMessage={selectedFilter === "archived" && !search ? "No archived conversations." : "No conversations found."} />
       </ConversationFilters>
       <span className="sr-only" role="status">{feedback}</span>

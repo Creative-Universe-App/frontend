@@ -40,7 +40,7 @@ const regularMetaStyle = style({
   display: "flex", flexDirection: "column", alignItems: "end", gap: 4, flexShrink: 0,
 });
 const compactMetaStyle = style({
-  display: "flex", flexDirection: "column", alignItems: "end", gap: 2, flexShrink: 0,
+  display: "flex", flexDirection: "column", alignItems: "end", gap: 2, flexShrink: 0, minWidth: 24,
 });
 
 const idleStyle = style<{ isHovered: boolean; isPressed: boolean }>({
@@ -56,10 +56,11 @@ const selectedStyle = style<{ isHovered: boolean; isPressed: boolean }>({
 
 const selectionIndicator = style({ backgroundColor: "accent", borderRadius: "full" });
 const avatarWrapper = style({ display: "block", width: 40, flexShrink: 0 });
-const compactReadName = style({ font: "ui-sm", fontWeight: "medium" });
-const compactUnreadName = style({ font: "ui-sm", fontWeight: "bold" });
+const compactReadName = style({ font: "ui", fontWeight: "medium" });
+const compactUnreadName = style({ font: "ui", fontWeight: "bold" });
 const regularName = style({ font: "ui" });
-const compactDetail = style({ font: "ui-xs", color: "neutral-subdued" });
+const compactPreview = style({ font: "body-sm", color: "neutral-subdued" });
+const compactDetail = style({ font: "detail-sm", color: "neutral-subdued" });
 const regularDetail = style({ font: "detail" });
 const pinIcon = iconStyle({ size: "S", color: "neutral" });
 
@@ -104,7 +105,7 @@ export default function MessageItem({ item, onOpen, isSelected = false, showPin 
           isHovered: showInteractionFeedback && state.isHovered,
           isPressed: showInteractionFeedback && state.isPressed,
         };
-        return `${rowStyle(state)} ${isCompact ? `${compactRowStyle} gap-2 max-md:rounded-none` : regularRowStyle} ${isSelected ? selectedStyle(interaction) : idleStyle(interaction)} ${showInteractionFeedback ? "" : noTapHighlight} relative w-full cursor-pointer text-left text-inherit`;
+        return `${rowStyle(state)} ${isCompact ? `${compactRowStyle} gap-2` : regularRowStyle} ${isSelected ? selectedStyle(interaction) : idleStyle(interaction)} ${showInteractionFeedback ? "" : noTapHighlight} relative w-full cursor-pointer text-left text-inherit`;
       }}
     >
       {isSelected && (
@@ -119,11 +120,14 @@ export default function MessageItem({ item, onOpen, isSelected = false, showPin 
       )}
       <span className={isCompact ? compactTextStyle : regularTextStyle}>
         <span className={`truncate ${isCompact ? (item.isRead ? compactReadName : compactUnreadName) : `${regularName} ${item.isRead ? "font-normal" : "font-semibold"}`}`}>{item.name}</span>
-        <span className={`truncate ${isCompact ? compactDetail : `${regularDetail} ${item.isRead ? "font-normal" : "font-medium"}`}`}>{item.preview}</span>
+        <span className={isCompact
+          ? `truncate ${compactPreview}`
+          : `truncate ${regularDetail} ${item.isRead ? "font-normal" : "font-medium"}`
+        }>{item.preview}</span>
       </span>
-      <span className={isCompact ? compactMetaStyle : regularMetaStyle}>
-        <span className={isCompact ? compactDetail : regularDetail}>{item.time}</span>
-        <span className={`flex items-center justify-end gap-1 ${isCompact ? "min-h-4" : "min-h-3"}`}>
+      <span className={isCompact ? `${compactMetaStyle} ${styles.compactMetadata}` : regularMetaStyle}>
+        <span className={isCompact ? `min-h-[18px] ${compactDetail}` : regularDetail}>{item.time}</span>
+        <span className={`flex items-center justify-end gap-1 ${isCompact ? "min-h-[21px]" : "min-h-3"}`}>
           {isPinned && <PinOn aria-hidden="true" styles={isCompact ? pinIcon : undefined} />}
           {!item.isRead && <span className="flex h-3 w-3 items-center justify-center"><NotificationBadge /></span>}
           {!item.isRead || isPinned ? null : <span className="h-3 w-3" />}

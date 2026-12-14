@@ -12,7 +12,7 @@ interface NotificationListProps {
 }
 
 const previewList = "notification-list notification-list-preview min-h-0 max-h-[min(400px,calc(100dvh_-_220px))] overflow-y-auto pb-2 md:pb-3";
-const fullList = "notification-list notification-list-flush pb-2 md:pb-3";
+const fullList = "notification-list notification-list-flush notification-list-page pb-2 md:pb-3";
 
 const mobileQuery = "(width < 768px)";
 

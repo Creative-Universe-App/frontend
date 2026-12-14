@@ -1,0 +1,3 @@
+.actionMenu button > [slot="icon"] > svg {
+  transform: rotate(90deg);
+}
