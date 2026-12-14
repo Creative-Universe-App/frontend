@@ -25,7 +25,7 @@ Kategori registry bukan struktur folder wajib.
 | [PromptContext](../../src/components/PromptContext/) | Shared role-based prompt context, native completions, and suggestions. Public helpers: getPromptConfig, commands, contextToken, createSuggestionValue, renderCompletions; public types: PromptContext, PromptSuggestion. | PromptSuggestions |
 | [AttentionDisclosure](../../src/components/AttentionDisclosure/) | Expand-collapse attention section; optional static presentation via `isCollapsible`. | AttentionDisclosure |
 | [ShowcaseCards](../../src/components/ShowcaseCards/) | Reusable showcase cards. | FullImageCard, ApplicationCard, ProfileCard, ScheduleCard, AnnouncementCard, DashboardCard, ModularMetricCard, EditorialMetricCard |
-| [Auth](../../src/components/Auth/) | Shared authentication content composition. AuthContent owns the responsive grid, Artwork, Footer, and a children slot for feature-owned content. Panel owns shared content width, padding and the optional transition wrapper. FormHeader provides the shared logo, heading and description; useAuthViewport supplies responsive form control sizes. | AuthContent, Artwork, Footer, Panel, FormHeader, useAuthViewport |
+| [Auth](../../src/components/Auth/) | Shared authentication content composition. AuthContent owns the responsive grid, Artwork, Footer, and a children slot for feature-owned content. Panel owns shared content width, padding and an optional layout wrapper. FormHeader provides the shared logo, heading and description; useAuthViewport supplies responsive form control sizes. | AuthContent, Artwork, Footer, Panel, FormHeader, useAuthViewport |
 
 ## 3. Navigation
 

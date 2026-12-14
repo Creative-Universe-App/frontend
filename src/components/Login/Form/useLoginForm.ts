@@ -9,8 +9,6 @@ export function useLoginForm() {
   const [notice, setNotice] = useState("");
   const [pending, setPending] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => () => {
     if (timer.current !== null) clearTimeout(timer.current);
@@ -47,5 +45,5 @@ export function useLoginForm() {
     setNotice("");
   }
 
-  return { username, password, visible, usernameError, passwordError, notice, pending, containerRef, sectionRef, updateUsername, updatePassword, setVisible, submit };
+  return { username, password, visible, usernameError, passwordError, notice, pending, updateUsername, updatePassword, setVisible, submit };
 }

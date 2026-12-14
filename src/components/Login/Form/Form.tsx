@@ -19,8 +19,6 @@ export default function Form() {
     passwordError,
     notice,
     pending,
-    containerRef,
-    sectionRef,
     updateUsername,
     updatePassword,
     setVisible,
@@ -28,7 +26,7 @@ export default function Form() {
   } = useLoginForm();
 
   return (
-    <Panel labelledBy="login-heading" transition={{ containerRef, sectionRef }}>
+    <Panel labelledBy="login-heading" wrapped>
       <FormHeader headingId="login-heading" title="Sign in" description="Use your PastiSukses account." spacing="compact" />
 
       <form noValidate onSubmit={submit} className="mt-8 flex flex-col gap-4">
