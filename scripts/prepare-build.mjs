@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, rmSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -42,5 +42,12 @@ if (source.includes(replacement)) {
   throw new Error("Unexpected macro plugin source. Review the workaround before building.");
 }
 
-rmSync(join(root, ".next"), { recursive: true, force: true });
-console.log("[prepare-build] Cleaned generated Next.js output.");
+const nextDir = join(root, ".next");
+if (existsSync(nextDir)) {
+  for (const entry of readdirSync(nextDir)) {
+    // Next.js 16 keeps a running development server in .next/dev.
+    if (entry === "dev") continue;
+    rmSync(join(nextDir, entry), { recursive: true, force: true });
+  }
+}
+console.log("[prepare-build] Cleaned production output; preserved development output.");
