@@ -6,6 +6,7 @@ Status: Approved, 2026-12-08. Prototype only.
 |---|---|
 | `/` | Shared role-based Home and initial role selection |
 | `/login` | Login interface simulation |
+| `/onboarding` and `/onboarding/status` | Prototype profile setup and approval status |
 | `/account` | My Profile, read-only identity and account information |
 | `/account/settings` | Profile editing, division, security, device sessions, and preferences |
 | `/support` | Help guides, issue report, and local ticket preview |
@@ -30,7 +31,7 @@ Status: Approved, 2026-12-08. Prototype only.
 
 The role selection dialog uses Spectrum 2 Dialog and RadioGroup. The active role is stored in sessionStorage; if storage is unavailable, in-memory selection remains usable until reload. Account Menu → Switch Role reopens selection and returns to Home after confirmation. Attention detail return actions restore their fixture role.
 
-No authentication, permissions, role-specific data authorization, or production sessions are introduced. The product route tree specifies login at `/` for guests and Home at `/home` for active accounts; the prototype deliberately differs for UI validation. Existing conversation selection remains a view state at `/messages?conversation=...` to preserve the current interaction behavior. Temporary attention routes will be replaced by the owning module destinations when implemented.
+No authentication, permissions, role-specific data authorization, or production sessions are introduced. The product wireframe proposes login at `/` for guests and Home at `/home` for active accounts. The final product URLs and UI/API states follow [KD-07](https://github.com/Creative-Universe-App/docs/blob/main/OPEN_DECISIONS.md#kd-07--url-produk-dan-kontrak-uiapi). Existing conversation selection remains a view state at `/messages?conversation=...` to preserve the current interaction behavior. Temporary attention routes will be replaced by the owning module destinations when implemented.
 
 Pada mobile (di bawah `md`), global Navbar tetap tampil pada conversation list dan disembunyikan ketika conversation thread aktif. Back action mengembalikan pengguna ke conversation list dan memulihkan Navbar. Pada `md` dan di atasnya, Navbar tetap tampil.
 

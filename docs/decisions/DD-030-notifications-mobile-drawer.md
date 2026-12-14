@@ -93,4 +93,4 @@ Implementation in NotificationPopover and its local CSS. Source changes only; lo
 ## References
 
 - [DD-029: Viewport Scale](DD-029-viewport-scale.md)
-- [NotificationPopover](../../src/components/Notifications/NotificationPopover.tsx)
+- [NotificationPopover pada snapshot historis](https://github.com/Creative-Universe-App/frontend/blob/455040e73578b5235757a44a79fa935071bdb70a/src/components/Notifications/NotificationPopover.tsx) · [NotificationMenu saat ini](../../src/components/Notifications/NotificationMenu.tsx)

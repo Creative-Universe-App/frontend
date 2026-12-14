@@ -21,7 +21,7 @@ Panel list pada full route: sticky PageHeader, compose, search, filters, orderin
 
 ## Implementation
 
-[Source](../src/components/Messages/ConversationList/ConversationPanel.tsx). Filter metadata tetap lokal; tidak perlu config terpisah. Drawer memakai MessageList sendiri, dengan shared MessageItem dan MessagesProvider.
+Nama ConversationPanel merujuk draft. Implementasi aktif berada di [ConversationList](../src/components/Messages/ConversationList/ConversationList.tsx). Filter metadata tetap lokal; tidak perlu config terpisah. Drawer memakai MessageList sendiri, dengan shared MessageItem dan MessagesProvider.
 
 ## References
 

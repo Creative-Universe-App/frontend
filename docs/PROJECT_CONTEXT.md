@@ -7,7 +7,7 @@ Approved: 2026-12-08
 
 Creative Universe merupakan portal internal PT Doran Sukses Indonesia yang mengintegrasikan aktivitas, layanan, dan workflow operasional Creative.
 
-Repository `creative-universe-frontend` bertanggung jawab atas frontend Creative Universe, termasuk perancangan, pengembangan, dan validasi UI/UX. Implementasi saat ini merupakan prototipe frontend fungsional.
+Repository `Creative-Universe-App/frontend` bertanggung jawab atas frontend Creative Universe, termasuk perancangan, pengembangan, dan validasi UI/UX. Implementasi saat ini merupakan prototipe frontend fungsional.
 
 Project Owner: Anjas Kurniawan.
 
@@ -31,26 +31,14 @@ Mock data dan simulasi diperbolehkan untuk kebutuhan validasi UI/UX.
 
 | Repository | Responsibility |
 |---|---|
-| [creative-universe-frontend](https://github.com/anjskurniawan/creative-universe-frontend) | Frontend application, UI/UX, dan design system. |
-| [project-notes/Creative Universe](https://github.com/anjskurniawan/project-notes/tree/main/Creative%20Universe) | Product requirements, business logic, workflow, role, permission, dan data model. |
-| [creative-universe-app](https://github.com/anjskurniawan/creative-universe-app) | Software architecture dan implementasi produk. |
+| [docs](https://github.com/Creative-Universe-App/docs) | Arah, keputusan bisnis dan arsitektur lintas repo, rujukan sumber dan bukti rilis. |
+| [frontend](https://github.com/Creative-Universe-App/frontend) | Aplikasi Next.js, prototipe UI/UX, design system, tipe konsumen dan dokumentasi teknis frontend. |
+| [backend](https://github.com/Creative-Universe-App/backend) | Aplikasi Laravel, kontrak API, otorisasi server, skema dan feature tests. |
+| [production](https://github.com/Creative-Universe-App/production) | Input, skrip dan manifest deployment. |
 
-Setiap repository memiliki otoritas berdasarkan domain masing-masing.
+Otoritas dokumen dan rujukan legacy mengikuti [peta migrasi](https://github.com/Creative-Universe-App/docs/blob/main/KNOWLEDGE_MIGRATION_PLAN.md#source-of-truth-per-jenis-klaim) dan pembagian repo pada [Architecture Baseline](https://github.com/Creative-Universe-App/docs/blob/main/ARCHITECTURE_BASELINE.md#1-keputusan-arsitektur-yang-disetujui). Repository pendukung dibaca sesuai akses dan hanya diubah bila tugas mencakup repo tersebut. Untuk kontrak yang berdampak pada frontend, tautkan bukti backend dan state UI pada revisi yang kompatibel.
 
-Repository utama adalah `creative-universe-frontend`. Repository pendukung bersifat read-only kecuali terdapat instruksi eksplisit pengguna.
-
-Jangan menggunakan repository lain sebagai referensi tanpa persetujuan.
-
-Target repository ecosystem:
-
-| Repository | Responsibility |
-|---|---|
-| `creative-universe-docs` | Master documentation dan product specifications. |
-| `creative-universe-frontend` | Frontend application (repository ini). |
-| `creative-universe-backend` | Laravel backend, API, dan business logic. |
-| `creative-universe-production` | Release assembly dan deployment ke cPanel. |
-
-Nama dan lokasi repository pendukung yang sudah tersedia tetap menjadi referensi aktual sampai migrasi dikonfirmasi. Target production menggunakan Static Export Next.js dan paket Laravel melalui release repository; kesiapan Static Export, CI/CD, serta deployment cPanel belum diverifikasi. Scope implementasi frontend saat ini tetap berlaku.
+Pengembangan frontend dan backend berjalan terpisah. Target rilis memakai static export dalam paket Laravel melalui pipeline eksternal. Status verifikasi dan cakupan produksi mengikuti [gerbang rilis](https://github.com/Creative-Universe-App/docs/blob/main/ARCHITECTURE_BASELINE.md#5-blocker-development-integrasi-dan-produksi).
 
 ## 4. Technology Architecture
 

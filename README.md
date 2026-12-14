@@ -46,14 +46,17 @@ frontend/
 | Document | Description |
 | --- | --- |
 | [Project Context](docs/PROJECT_CONTEXT.md) | Scope, architecture, and repository ecosystem |
-| [System Documentation](docs/system/) | Design and engineering standards |
+| [System Documentation](docs/PROJECT_CONTEXT.md#system-documentation) | Design and engineering standards |
+| [Component Registry](docs/system/COMPONENT_REGISTRY.md) | Component ownership, public API, and reference implementations |
 | [Adobe AI Tooling](docs/system/DESIGN_SYSTEM.md#9-adobe-ai-tooling) | Setup and usage for Spectrum agent skills and MCP servers |
 | [Feature Documentation](docs/features/README.md) | Feature specifications and implementation context |
 | [Decision Records](docs/decisions/README.md) | Approved design decisions and their history |
 | [Agent Instructions](AGENTS.md) | Guidelines for AI-assisted development |
+| [Cloud Preview](CLOUD_PREVIEW.md) | Repository-local preview procedure |
+| [Knowledge Base](https://github.com/Creative-Universe-App/docs) | Product requirements, open decisions, integration evidence, and release gates |
 
-Read the project context and relevant system documentation before contributing.
+Read the project context and relevant system documentation before contributing. For a component task, use the Registry and relevant decision record to find its maintainer, ownership and public entry point. For UI/API changes, link the matching backend contract and tests.
 
 ## Deployment
 
-Preview deployments use Vercel. Production release and deployment planning is documented in [Project Context](docs/PROJECT_CONTEXT.md).
+Preview deployments use Vercel. The unified release and static export gates are tracked in the [Architecture Baseline](https://github.com/Creative-Universe-App/docs/blob/main/ARCHITECTURE_BASELINE.md#5-blocker-development-integrasi-dan-produksi).

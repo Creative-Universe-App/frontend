@@ -1,21 +1,21 @@
 # Home role-based personalization
 
-Status: Home base design approved; three role-specific Home previews implemented, visual review pending.
+Status: the Home design baseline was approved in DD-005. The current four-role composition is a prototype under visual review.
 Date: 2026-12-08.
 
 ## Current temporary review
 
-For all four roles, the left Home area currently renders Greeting and the Crea AI button. Other workspace sections are temporarily omitted from Home while the layout is reviewed; their components and role configuration remain available. On desktop, the shared 12-column grid allocates five columns to the left area and seven to the showcase. The showcase uses the same background as the surrounding Home area, and its role-specific default cards are unchanged. Earlier sections below document the previous approved design, not the current temporary composition.
+For all four roles, the left Home area currently renders Greeting and the Crea AI button. Other workspace sections are temporarily omitted from Home while the layout is reviewed; their components and role configuration remain available. On desktop, the shared 12-column grid allocates five columns to the left area and seven to the showcase. The showcase uses the same background as the surrounding Home area, and its role-specific default cards are unchanged. The button opens `/crea-ai`. Below 1024px, the showcase stays unmounted. The sections after this one retain earlier decisions and explorations for review. [Home source](../../src/components/Home/Home.tsx) · [DD-005](../decisions/DD-005-role-based-home.md)
 
 Greeting typography uses the native Spectrum heading, body, and detail presets demonstrated in the typography playground. Mobile retains its local spacing and wrapping behavior, while the earlier custom font overrides described in DD-036 are no longer applied.
 
-## Principles
+## Design baseline and earlier workspace behavior
 
 - Maintain one Home implementation with shared Spectrum 2 components, responsive grid, typography, spacing, and interaction conventions.
 - Use role-specific configuration for card visibility, card order, default active card, scoped data, and Crea AI context.
 - Distinguish presentation configuration from authorization. Actual data access and actions must be permission- and scope-checked independently.
 - Do not create separate duplicated Home implementations for each role.
-- The current Creative Agent Home is the baseline. All roles use the same 4:8 desktop grid; the exploratory User 6:6 layout has been retired.
+- DD-005 recorded a shared 4:8 desktop grid, with the Creative Agent layout as its starting point. The earlier User 6:6 exploration was retired.
 
 ## Role direction
 
@@ -65,7 +65,7 @@ All role fixtures, app allowlists, and dashboard routes are illustrative UI data
 
 Operational Attention refinement: native Card size M, compact density (12px native padding), title uses the same regular UI font as Need Attention (ui); description uses the same UI extra-small size (ui-xs). Queue counts are not displayed on cards, but remain in the data for visibility and detail pages. Reserve 2px around the vertical stack for native tertiary Card outlines so they do not clip inside Home's scrollable column; use 12px layout gap to retain approximately 8px visible gap between the 2px outlines. Title and description use 2px micro-spacing.
 
-## Attention disclosure
+## Historical attention disclosure
 
 Home section order on all viewports: Greeting, Crea AI, Need Attention, then Operational Attention when available. The order does not change default expansion or role visibility.
 
@@ -76,11 +76,11 @@ Below 768px, all available Home sections render without disclosure triggers or t
 Decision reference: [DD-037 Mobile Home Static Sections](../decisions/DD-037-mobile-home-static-sections.md), superseding DD-007.
 
 
-## Home workspace redesign (review branch)
+## Earlier Home workspace redesign
 
-Status: prototype implemented for visual review; previous approved 4:8 layout and expansion record remain the production baseline until review is complete.
+This section records prior design explorations and approved component treatments. Use the current review section above for the composition in this checkout.
 
-Product reference: [Home and Portal Navigation](https://github.com/anjskurniawan/project-notes/blob/main/Creative%20Universe/Main%20App/Home%20dan%20Navigasi%20Portal.md) and [PRD Creative Universe](https://github.com/anjskurniawan/project-notes/blob/main/Creative%20Universe/PRD%20Creative%20Universe.md).
+Follow product intent and access decisions through the [Main App knowledge note](https://github.com/Creative-Universe-App/docs/blob/main/knowledge/main-app.md).
 
 - Trial desktop 7:5 personal workspace and compact horizontal AppShowcase (5:7 card ratio, existing interaction retained).
 - Internal six-column grid. Sections span six by default; at a 600px workspace container width, related attention/upcoming panels can occupy three columns. The document owns vertical scrolling. Below 1024px, the showcase stays unmounted.
@@ -90,7 +90,7 @@ Product reference: [Home and Portal Navigation](https://github.com/anjskurniawan
 - New workspace rows/actions open clearly labelled preview dialogs until the owning modules exist. No new business state, production permissions, or destination routes are implemented. All examples are mock data. Dashboard details remain outside Home.
 - The Home showcase uses product module names (ODCS Design, ODCS Video & Photo, Creative Space, Retail Store, Form), with existing illustrative artwork and role-default summary cards. Module visibility is a mock preview, not an authorization policy. Existing attention-detail routes remain stable; onboarding and support queue fixtures are added. Final content catalog, artwork, exact priority, spacing, and card sizing require review.
 
-### Shared Home frame review
+### Earlier shared Home frame review
 
 The review frame restores AppShowcase in the five-column desktop region on a Spectrum layer-1 surface. Layer 1 distinguishes the showcase from the base workspace in both color schemes. The workspace occupies seven columns. The document owns vertical scrolling, and the showcase stays in view within its region as space allows. Review starts with User, followed by the other prototype roles using the same frame and role-specific default cards. Below 1024px, Home continues to omit the carousel while its small-screen presentation is under review.
 

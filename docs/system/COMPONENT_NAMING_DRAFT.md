@@ -2,7 +2,7 @@
 
 **Status: Draft | Usulan untuk review**
 
-Baseline audit: [`222d0f5`](https://github.com/anjskurniawan/creative-universe-frontend/commit/222d0f57ff66b8339cae404f3c506f7324a9ce60) pada branch `main`.
+Baseline audit: [`222d0f5`](https://github.com/Creative-Universe-App/frontend/commit/222d0f57ff66b8339cae404f3c506f7324a9ce60) pada branch `main`.
 
 Dokumen ini mencatat tabel inventaris dan usulan penamaan komponen yang telah dibahas bersama Project Owner. Kolom **Nama Terbaru** adalah nama usulan, bukan kondisi implementasi aktual. Nama yang dicetak tebal menandai usulan perubahan; nama lainnya dipertahankan. Total: 173 entri tabel, 57 usulan perubahan nama. Jumlah entri bukan jumlah file TSX atau seluruh deklarasi React.
 

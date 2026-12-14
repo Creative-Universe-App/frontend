@@ -2,7 +2,7 @@
 
 Panduan ini berlaku untuk workspace Codex Cloud dan preview pribadi. Periksa konfigurasi environment pada setiap sesi karena port dan hostname dapat berubah.
 
-1. Gunakan repository `/workspace/creative-universe-frontend`. Periksa perubahan yang sudah ada dengan `git status --short` dan pertahankan pekerjaan pengguna.
+1. Temukan root checkout frontend dengan `git rev-parse --show-toplevel`. Periksa `git remote -v` dan `git status --short`. Jalankan langkah berikut dari root checkout tersebut.
 2. Periksa status environment dan portal HTTP yang aktif melalui `cloud_environment.environment_status`. Catat port dan hostname dari URL portal yang sesuai. Pada environment yang dipakai saat panduan ini dibuat, port-nya adalah `200`. Jangan menganggap hostname atau port tersebut tetap berlaku untuk environment lain.
 3. Periksa proses Next.js dan listener pada port tersebut. Gunakan server development untuk checkout ini. Jika server sudah berjalan dengan port dan `CLOUD_PREVIEW_HOSTNAME` yang benar, gunakan kembali. Jika perlu menjalankan ulang, hentikan hanya server aplikasi yang relevan.
 4. Jalankan perintah berikut dari root repository, dengan mengganti nilai contoh sesuai portal aktif. Hostname tidak menyertakan `https://`, port, atau path.
