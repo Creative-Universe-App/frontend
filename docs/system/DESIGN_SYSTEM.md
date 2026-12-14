@@ -127,7 +127,7 @@ Jangan mengubah global styling atau internal styling native components untuk men
 
 ## 9. Adobe AI Tooling
 
-Gunakan resource Adobe sesuai jenis pertanyaan. Skill memberi panduan kerja dan referensi; MCP menyediakan lookup langsung.
+Gunakan resource Adobe yang sudah tersedia sesuai jenis pertanyaan. Skill memberi panduan kerja dan referensi. MCP menyediakan lookup langsung. Dokumentasi resmi dan source pada versi dependency yang dipakai dapat diperiksa dari sesi tanpa skill atau MCP.
 
 | Kebutuhan | Resource |
 | --- | --- |
@@ -137,6 +137,8 @@ Gunakan resource Adobe sesuai jenis pertanyaan. Skill memberi panduan kerja dan 
 | Mengecek API, contoh, dokumentasi React Spectrum S2 dan React Aria, nilai Style Macros, ikon, atau ilustrasi | React Spectrum S2 MCP (`@react-spectrum/mcp`) |
 
 ### Setup dan cara pakai
+
+Langkah setup ini berlaku untuk pekerjaan konfigurasi tooling yang diotorisasi. Gunakan referensi resmi untuk tugas UI yang berjalan tanpa tooling tersebut.
 
 - Instal skill `react-spectrum-s2` dan `spectrum-audit` dari [React Spectrum: Working with AI](https://react-spectrum.adobe.com/ai), serta `design-data` dari [Spectrum Design Data: AI resources](https://opensource.adobe.com/spectrum-design-data/ai/). Pilih skill tersebut saat instalasi; skill migrasi Spectrum v3 dan Spectrum Web Components bukan bagian dari setup frontend ini.
 - Daftarkan kedua server sebagai MCP lokal (stdio) di klien agent, bukan sebagai dependency aplikasi. Baseline yang sudah dites di Hermes: `npx -y @adobe/design-data-mcp@1.20.8` dan `npx -y @react-spectrum/mcp@1.2.1`. Di Hermes pada Windows, gunakan `npx.cmd` jika diperlukan. Verifikasi dengan lookup skema `button` di Design Data dan halaman `Button` di React Spectrum S2.

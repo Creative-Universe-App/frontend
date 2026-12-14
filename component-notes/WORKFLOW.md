@@ -4,7 +4,7 @@ Gunakan panduan ini ketika diminta membaca, membuat, memperbarui, atau melanjutk
 
 ## 1. Load context
 
-- Baca [AGENTS.md](../AGENTS.md), [Project Context](../docs/PROJECT_CONTEXT.md), [Project README](../README.md), dan [Component Notes Index](README.md) pada branch yang sedang digunakan.
+- Mulai dari [AGENTS.md](../AGENTS.md) dan [Component Notes Index](README.md) pada branch yang sedang digunakan. Buka bagian Project Context atau README bila dibutuhkan oleh tugas.
 - Buka note component yang diminta. Ikuti hanya link yang relevan; jangan memuat seluruh notes atau docs secara default.
 - Verifikasi source code, [Component Registry](../docs/system/COMPONENT_REGISTRY.md), guidelines, dan decision records yang relevan sebelum menyatakan fakta implementasi atau keputusan.
 

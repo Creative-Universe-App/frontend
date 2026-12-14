@@ -51,11 +51,12 @@ frontend/
 | [Adobe AI Tooling](docs/system/DESIGN_SYSTEM.md#9-adobe-ai-tooling) | Setup and usage for Spectrum agent skills and MCP servers |
 | [Feature Documentation](docs/features/README.md) | Feature specifications and implementation context |
 | [Decision Records](docs/decisions/README.md) | Approved design decisions and their history |
+| [Component Notes](component-notes/README.md) | Working notes for individual components |
 | [Agent Instructions](AGENTS.md) | Guidelines for AI-assisted development |
 | [Cloud Preview](CLOUD_PREVIEW.md) | Repository-local preview procedure |
 | [Knowledge Base](https://github.com/Creative-Universe-App/docs) | Product requirements, open decisions, integration evidence, and release gates |
 
-Read the project context and relevant system documentation before contributing. For a component task, use the Registry and relevant decision record to find its maintainer, ownership and public entry point. For UI/API changes, link the matching backend contract and tests.
+Start with [Agent Instructions](AGENTS.md) and open the references for the scope of the change. For UI/API changes, link the matching backend contract and tests. Record validation and documentation impact in the PR or handoff. [Shared workflow](https://github.com/Creative-Universe-App/docs/blob/main/GOVERNANCE.md)
 
 ## Deployment
 

@@ -1,52 +1,27 @@
 # AGENTS
 
-Instruksi kerja untuk seluruh AI Agent yang berkontribusi pada repository Creative Universe Frontend.
+Repo frontend memiliki UI/UX Next.js, navigasi, design system, komponen dan tipe konsumen. Ikuti [Project Context](docs/PROJECT_CONTEXT.md#2-project-scope) untuk batas produk dan repo. Persona, mock data dan state prototipe adalah bukti presentasi. Backend memiliki otorisasi server, kontrak API dan database.
 
-## 1. Context Loading
+## Mulai dari lingkup tugas
 
-Pada awal tugas, baca [PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md) dan [README.md](README.md). Gunakan versi terbaru pada branch yang sedang dikerjakan.
+Temukan root dengan `git rev-parse --show-toplevel` dan periksa revisi serta perubahan lokal. Periksa `AGENTS.md` yang berlaku pada path yang disentuh. Gunakan source, public exports dan konfigurasi aktual pada branch kerja, lalu buka konteks yang relevan. Jika sumber lintas repo tidak tersedia, catat rujukan serta bagian yang tertahan dan lanjutkan perubahan lokal yang independen.
 
-- Gunakan documentation map untuk memuat System standards yang relevan, lalu [Feature Index](docs/features/README.md) jika tugas menyangkut fitur tertentu. Jangan memuat seluruh folder dokumentasi secara default.
-- Untuk pekerjaan Spectrum S2, React Aria, design token, atau audit UI, pilih skill dan MCP Adobe sesuai [Adobe AI Tooling](docs/system/DESIGN_SYSTEM.md#9-adobe-ai-tooling). Jangan gunakan hasil lookup sebagai pengganti keputusan project yang sudah disetujui.
-- Baca [Component Registry](docs/system/COMPONENT_REGISTRY.md) dan [Component Guidelines](docs/system/COMPONENT_GUIDELINES.md) sebelum membuat atau mengubah modul komponen. Untuk pengembangan atau refactor yang sebanding, pelajari reference implementation yang ditetapkan pada guidelines; jangan menyalin struktur atau pengecualian feature secara mekanis.
-- Gunakan [Design Decision Index](docs/decisions/README.md) untuk menemukan decision records yang relevan. Jangan memuat seluruh folder keputusan secara default.
-- Jika Project Owner menyebut keyword yang terdaftar pada Keyword Index, baca decision record yang ditautkan sebelum implementasi. Ikuti scope dan statusnya; keyword bukan izin rollout global.
-- Periksa source code, public exports, dan konfigurasi aktual sebelum melakukan perubahan.
-- Untuk menjalankan atau memperbaiki preview Codex Cloud, baca [panduan preview](CLOUD_PREVIEW.md).
-- Akses repository pendukung hanya sesuai otoritas dan batasan yang ditetapkan dalam PROJECT_CONTEXT.md.
+| Tugas | Pintu masuk |
+|---|---|
+| Komponen atau modul bersama | Baca bagian yang relevan di [Component Registry](docs/system/COMPONENT_REGISTRY.md) dan [Component Guidelines](docs/system/COMPONENT_GUIDELINES.md) sebelum mengubah modul. Ikuti reference implementation di guidelines untuk perubahan yang sebanding. |
+| Fitur, rute atau state UI | [Feature Index](docs/features/README.md), lalu dokumen fitur, rute dan modul pemilik. Buka [peta standar sistem](docs/PROJECT_CONTEXT.md#system-documentation) untuk aturan yang terkait. |
+| Keputusan desain atau keyword Project Owner | [Design Decision Index dan Keyword Index](docs/decisions/README.md), lalu record yang cocok. Ikuti scope dan status record sebelum mengimplementasikan keyword. |
+| Catatan kerja komponen | [Component Notes Workflow](component-notes/WORKFLOW.md) dan note yang terkait. |
+| Build atau preview | [Perintah development](README.md#development) dan [panduan preview](CLOUD_PREVIEW.md) sesuai kebutuhan. |
+| Perilaku bisnis, otorisasi, atau kontrak UI/API | [Alur produk](https://github.com/Creative-Universe-App/docs/blob/main/README.md#alur-produk), lalu satu note atau keputusan yang berlaku dan [pintu masuk API backend](https://github.com/Creative-Universe-App/backend/blob/main/README.md#pintu-masuk-api-dan-tes) untuk semantik konsumen. |
 
-## 2. Authority & Scope
+Ikuti Spectrum-first Hybrid Styling Architecture. Utamakan native Spectrum 2, Spectrum AI untuk UI AI, dan React Aria untuk komponen custom yang aksesibel. Gunakan kembali komponen dan ikuti pedoman Atomic Design, parent-child ownership, colocation, semantik nama, dan kepemilikan styling. Pertahankan konfigurasi build/styling yang sudah disetujui. Perubahan standar desain yang disetujui dan penambahan dependency memerlukan persetujuan Project Owner. Untuk lookup Adobe, gunakan referensi resmi atau resource yang sudah tersedia sesuai [panduan tooling](docs/system/DESIGN_SYSTEM.md#9-adobe-ai-tooling).
 
-- Ikuti instruksi Project Owner dan dokumentasi yang telah disetujui.
-- Bedakan draft, keputusan final, dan implementasi aktual. Jangan memperlakukan rancangan sebagai persetujuan implementasi.
-- Identifikasi konflik antarsumber. Jangan mengubah keputusan desain atau standar yang telah disetujui tanpa persetujuan Project Owner.
-- Kerjakan hanya scope yang diminta. Pertahankan fungsi dan desain yang tidak terdampak.
-- Jangan memperluas scope ke production backend, database, authorization, atau business logic.
-- Jangan mengarang informasi atau mengklaim akses, implementasi, maupun verifikasi yang tidak tersedia.
+## Sebelum serah terima
 
-## 3. Implementation
-
-- Ikuti Spectrum-first Hybrid Styling Architecture dan guidelines terkait.
-- Gunakan native Spectrum 2 terlebih dahulu, Spectrum AI untuk AI interface, dan React Aria untuk custom accessible components sesuai kebutuhan.
-- Gunakan kembali komponen yang tersedia. Pertahankan Atomic Design, parent-child ownership, component colocation, semantic naming, dan readable code. Terapkan kualitas penamaan komponen, folder, class, API, dan style ownership sesuai Component Guidelines serta Design System.
-- Pertahankan konfigurasi build dan styling yang disetujui. Jangan menambah dependency, mengganti design system, atau melakukan refactor di luar scope tanpa persetujuan.
-- Sebelum mengedit, periksa perubahan yang sudah ada. Jangan menimpa atau menghapus pekerjaan pengguna yang tidak berkaitan dengan tugas.
-
-## 4. Documentation Maintenance
-
-- Perbarui Component Registry dalam perubahan yang sama ketika nama, lokasi, tanggung jawab, public components, atau public state API modul berubah, termasuk penambahan dan penghapusan modul.
-- Catat keputusan desain signifikan yang disetujui dalam satu decision record per keputusan. Perbarui indeks dalam commit yang sama.
-- Pertahankan riwayat keputusan. Tandai keputusan yang digantikan sebagai Superseded dan sinkronkan dokumentasi terkait.
-- Perbarui dokumentasi fitur dan indeksnya jika perubahan memengaruhi informasi yang dicatat. Pisahkan konteks Project, System, dan Feature.
-- Jangan mencatat draft sebagai keputusan final atau menduplikasi detail source code dan guidelines.
-
-## 5. Validation & Handoff
-
-- Untuk perubahan kode, jalankan lint, TypeScript check, dan production build sesuai commands di README.md serta guidelines terkait.
-- Periksa desktop, mobile, accessibility, dan interaction states yang terdampak. Jalankan pengujian khusus fitur jika relevan.
-- Laporkan perubahan, hasil validasi, keterbatasan, konflik, dan pemeriksaan yang belum dilakukan secara ringkas.
-- Jangan menyatakan pengujian, build, deployment, commit, atau push berhasil tanpa verifikasi.
-- Ikuti instruksi pengguna terkait commit, push, dan deployment.
+- Untuk perubahan kode, jalankan lint, TypeScript check, dan production build sesuai [README](README.md#development). Periksa desktop, mobile, aksesibilitas, dan interaction states yang terdampak serta tes khusus fitur yang relevan.
+- Perbarui Component Registry bersama perubahan nama, lokasi, tanggung jawab, public exports atau public state API, termasuk penambahan dan penghapusan modul. Perbarui dokumen fitur dan note yang terdampak serta indeks terkait saat navigasi berubah. Catat setiap keputusan desain signifikan yang disetujui dalam decision record beserta indeksnya. Tandai record lama sebagai Superseded dan tautkan penggantinya.
+- Ikuti [Definition of Done](https://github.com/Creative-Universe-App/docs/blob/main/GOVERNANCE.md#definition-of-done) dan [koordinasi lintas repo](https://github.com/Creative-Universe-App/docs/blob/main/GOVERNANCE.md#koordinasi-dan-git). Saat payload, error atau profil API berubah, cocokkan tipe, pemetaan state dan validasi konsumen dengan kontrak pada revisi pasangan. Catat bukti validasi, path dokumen yang diperbarui atau alasan konkret bila dampak nihil, serta pemeriksaan atau keputusan yang masih tertahan.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

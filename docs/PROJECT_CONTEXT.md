@@ -94,7 +94,7 @@ Gunakan tiga level konteks:
 
 [Decision Index](decisions/README.md) mencakup keputusan level System dan Feature. Baca hanya records yang relevan dengan tugas.
 
-Muat konteks Project terlebih dahulu, lalu System dan Feature sesuai kebutuhan. Jangan membaca seluruh folder dokumentasi secara default.
+Mulai dari [instruksi repo](../AGENTS.md). Buka bagian Project, System dan Feature yang menjawab lingkup tugas.
 
 Dokumentasi yang telah disetujui merupakan standar pengembangan. Draft bukan keputusan final. Source code merepresentasikan kondisi implementasi aktual.
 
