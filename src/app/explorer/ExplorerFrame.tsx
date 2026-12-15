@@ -47,7 +47,9 @@ export default function ExplorerFrame() {
             <NavigationItem id="navigation" icon={<Folder />} label="Navigation" />
             <NavigationItem id="features" icon={<Folder />} label="Features" />
           </>
-        ) : null,
+        ) : (
+          <NavigationItem id="login" icon={<File />} label="/login" />
+        ),
       }}
     >
       {null}
