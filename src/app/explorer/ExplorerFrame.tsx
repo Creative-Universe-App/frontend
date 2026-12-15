@@ -56,6 +56,7 @@ export default function ExplorerFrame() {
       contentLayout="single"
       sideNav={{
         label: "Explorer library",
+        defaultExpandedKeys: isComponent ? ["foundation", "shared", "features"] : undefined,
         selectedRoute: isTemplate ? templateHref : selectedComponent ? componentHref(selectedComponent.id) : isLoginRoute ? loginRouteHref : undefined,
         topContent: (
           <div className="flex min-w-0 flex-col gap-2">
