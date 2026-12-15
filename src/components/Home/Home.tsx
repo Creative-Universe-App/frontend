@@ -12,6 +12,7 @@ import type { HomeRole } from "./home.types";
 import styles from "./Home.module.css";
 
 const AppShowcase = dynamic(() => import("./AppShowcase"), { ssr: false });
+const MobileWorkspace = dynamic(() => import("./MobileWorkspace"), { ssr: false });
 const showcaseQuery = "(min-width: 1024px)";
 
 function subscribeShowcase(listener: () => void) {
@@ -42,6 +43,7 @@ export default function Home({ role = "creative" }: { role?: HomeRole } = {}) {
             <div className="self-start">
               <AIButton size="M" onPress={() => router.push("/crea-ai")}>Crea AI</AIButton>
             </div>
+            {!isDesktop && <MobileWorkspace role={role} />}
           </div>
         </div>
         <div className="hidden min-w-0 lg:col-span-7 lg:block">

@@ -1,0 +1,43 @@
+import OperationalAttention from "@/components/OperationalAttention";
+import AttentionPanel from "./AttentionPanel";
+import DashboardAccess from "./DashboardAccess";
+import WorkspaceActions from "./WorkspaceActions";
+import WorkspaceList from "./WorkspaceList";
+import { getHomeConfig } from "./home.config";
+import type { HomeRole } from "./home.types";
+import { workspaceByRole } from "./workspace.data";
+import type { WorkspaceConfig } from "./workspace.types";
+import styles from "./Home.module.css";
+
+export default function MobileWorkspace({ role }: { role: HomeRole }) {
+  const { attention, operational, operationalRole } = getHomeConfig(role);
+  const workspace: WorkspaceConfig = workspaceByRole[role];
+  const isRequestWorkspace = role === "user";
+
+  return (
+    <div className="grid min-w-0 gap-8 lg:hidden">
+      {workspace.dashboard && <DashboardAccess action={workspace.dashboard} />}
+      {isRequestWorkspace && (
+        <WorkspaceActions id="home-quick-actions" title="Create a request" actions={workspace.actions} variant="compact" />
+      )}
+      {workspace.primary && (
+        <WorkspaceList id="home-primary" {...workspace.primary} compact={isRequestWorkspace} previewLimit={isRequestWorkspace ? 3 : undefined} />
+      )}
+      {operationalRole && <OperationalAttention role={operationalRole} items={operational} isCollapsible={false} />}
+      <AttentionPanel items={attention} role={role} isCollapsible={false} />
+      {workspace.upcoming && (
+        <div className={styles.upcoming}>
+          <WorkspaceList id="home-upcoming" title="Upcoming" items={workspace.upcoming} />
+        </div>
+      )}
+      {isRequestWorkspace ? (
+        <WorkspaceList id="home-quick-access" title="Quick Access" items={workspace.access} />
+      ) : (
+        <>
+          <WorkspaceActions id="home-quick-actions" title="Quick Actions" actions={workspace.actions} />
+          <WorkspaceActions id="home-quick-access" title="Quick Access" actions={workspace.access} />
+        </>
+      )}
+    </div>
+  );
+}
