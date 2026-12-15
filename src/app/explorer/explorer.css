@@ -1,0 +1,14 @@
+/* Keep the separator outside the interactive row without adding a tree item. */
+[aria-label="Explorer navigation"] [role="row"][data-key="route"] {
+  position: relative;
+  margin-block-end: 12px;
+}
+
+[aria-label="Explorer navigation"] [role="row"][data-key="route"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -6px;
+  border-block-end: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  pointer-events: none;
+}
