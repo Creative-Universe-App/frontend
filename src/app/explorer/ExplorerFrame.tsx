@@ -76,7 +76,7 @@ export default function ExplorerFrame() {
         ),
       }}
     >
-        <div className="flex w-full flex-col gap-6 px-4 pt-4 md:px-6">
+        <div className="flex w-full min-w-0 max-w-full flex-col gap-6 px-4 pt-4 md:px-6">
           {isTemplate ? (
             <ComponentDetail
               title="TemplateComponent"
