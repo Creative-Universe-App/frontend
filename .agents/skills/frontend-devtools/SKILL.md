@@ -1,6 +1,6 @@
 ---
 name: frontend-devtools
-description: Inspect, debug, and validate Creative Universe frontend routes and UI using Chrome DevTools MCP. Use for DOM, CSS, responsive layout, screenshots, interaction states, accessibility, console, network, hydration, and performance checks. Do not use for source-only changes that require no browser evidence.
+description: Inspect, debug, and validate Creative Universe frontend routes and UI using Chrome DevTools MCP. Use for DOM, CSS, responsive layout, screenshots, interaction states, accessibility, console, network, hydration, performance checks, and temporary colored component guides (margin, padding, child boundaries). Do not use for source-only changes that require no browser evidence.
 ---
 
 # Frontend DevTools
@@ -34,11 +34,19 @@ description: Inspect, debug, and validate Creative Universe frontend routes and 
 
 References: [Chrome auto-connect](https://developer.chrome.com/docs/devtools/agents/use-cases/auto-connect), [MCP configuration](https://developer.chrome.com/docs/devtools/agents/get-started/configuration/).
 
+## Modules
+
+| Intent | Reference |
+| --- | --- |
+| Show, add, refresh or clear a live component guide; colored dashed margin, padding or child boundaries | [Component Guide](references/component-guide.md) |
+
+Recognize semantic requests in Indonesian or English (for example "guide warna", "tampilkan guide", "garis padding", "hilangkan guide") in the context of live component inspection. Load only the applicable reference and execute the requested operation. Documentation-only guideline requests are not overlay triggers. Use the canonical script; do not edit application source.
+
 ## Workflow
 
 1. **Prepare.** Follow the repo development commands. Reuse a verified development server for this checkout; otherwise start one on an available port. In the same runtime, prefer the loopback URL. For cloud preview, follow `CLOUD_PREVIEW.md` and use the authorized preview origin. Check the URL and role before testing.
 2. **Inspect.** List pages, open or navigate to the authorized route, wait for relevant UI readiness, and obtain a fresh accessibility snapshot. Inspect the DOM and computed CSS using `get_css_styles` when available, or narrowly scoped read-only `evaluate_script` queries. Check layout geometry, spacing, typography, overflow, color, and component states against the source and Spectrum guidance. Use current element UIDs/page IDs from the tool output rather than guessed coordinates.
-3. **Exercise.** Use semantic DevTools interaction tools for clicks, hover, keyboard navigation, and test form inputs when the task requires them. Refresh the snapshot after changes. Check only the relevant roles and states, including focus, disabled, loading, empty, and error states when applicable. Do not submit real data, mutate production state, or read secrets. Use script evaluation for bounded inspection only, not arbitrary page mutation or network calls.
+3. **Exercise.** Use semantic DevTools interaction tools for clicks, hover, keyboard navigation, and test form inputs when the task requires them. Refresh the snapshot after changes. Check only the relevant roles and states, including focus, disabled, loading, empty, and error states when applicable. Do not submit real data, mutate production state, or read secrets. Use script evaluation for bounded inspection only, not arbitrary page mutation or network calls. The sole exception is the temporary, reversible diagnostic overlay defined by Component Guide; it must not mutate existing application elements, source, state or data.
 4. **Validate.** Use viewport resizing or emulation to check affected desktop/mobile breakpoints; record the actual viewport, route, role, theme and state. Capture DevTools screenshots when visual evidence is useful. Check console and relevant network failures (redact tokens, cookies, personal data and sensitive payloads); investigate hydration and runtime errors. Use traces or accessibility audits only when relevant. An automated audit does not replace manual keyboard and focus checks.
 5. **Iterate.** Map findings to the owning component, edit only within the requested scope, and use existing Spectrum primitives and shared styles. Reload or wait for HMR, then repeat the same checks. Do not treat a screenshot or source inspection alone as proof of runtime correctness.
 6. **Finish.** For code changes, run the repository's required lint, TypeScript and build checks. Report the revision, route/role, viewport and states tested, evidence, confirmed findings, changes, and remaining gaps. Close only task-owned pages and stop only task-owned processes as appropriate; do not terminate another session's browser or dev server. Keep temporary evidence out of Git unless requested and safe to publish.
@@ -48,7 +56,7 @@ References: [Chrome auto-connect](https://developer.chrome.com/docs/devtools/age
 Use the live tool schemas as authoritative; names and arguments may differ by version. Typical operations:
 
 - Navigation and readiness: `list_pages`, `new_page`, `navigate_page`, `wait_for`.
-- DOM and styles: `take_snapshot`, `get_css_styles`, `evaluate_script` (read-only inspection).
+- DOM and styles: `take_snapshot`, `get_css_styles`, `evaluate_script` (read-only inspection, except the scoped Component Guide overlay).
 - Visual and responsive evidence: `take_screenshot`, `resize_page`, `emulate`.
 - Interaction and accessibility: `click`, `hover`, `press_key`, `fill`, `fill_form`, `lighthouse_audit`.
 - Diagnostics: `list_console_messages`, `get_console_message`, `list_network_requests`, `get_network_request`.
