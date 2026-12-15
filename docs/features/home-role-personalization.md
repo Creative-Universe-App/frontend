@@ -1,13 +1,15 @@
 # Home role-based personalization
 
-Status: the Home design baseline was approved in DD-005. The current four-role composition is a prototype under visual review.
+Status: the Home design baseline was approved in DD-005. The four-role workspace uses prototype data.
 Date: 2026-12-08.
 
-## Current temporary review
+## Current Home Workspace
 
-On desktop, Home uses a 4:8 width ratio for the workspace and the role-specific showcase, with a 64px gap between them. Below 1024px, Home displays the role-specific workspace below the Crea AI button. Available sections include Need Attention, work or request lists, Upcoming, and Shortcuts. Leadership also has dashboard access and Operational Attention. For QA, Admin sees separate Creative Agent, User, SPV / Manager, and Admin workspace previews at every viewport size. These use the existing prototype data for each role. Admin retains its active role and desktop showcase. The sections stack in a single column, and the showcase stays unmounted. The Crea AI button opens `/crea-ai`. [Home source](../../src/components/Home/Home.tsx) · [DD-005](../decisions/DD-005-role-based-home.md)
+Home at `/` renders one workspace below the Crea AI button, using the active role's sections, order, and prototype data. Account Menu → Switch Role updates the workspace in place. On desktop, Home uses a 4:8 width ratio for the workspace and the role-specific showcase, with a 64px gap between them. Below 1024px, the workspace stacks in a single column and the showcase is unmounted. The Crea AI button opens `/crea-ai`. [Home source](../../src/components/Home/Home.tsx) · [DD-005](../decisions/DD-005-role-based-home.md)
 
 Greeting typography uses the native Spectrum heading, body, and detail presets demonstrated in the typography playground. Mobile retains its local spacing and wrapping behavior, while the earlier custom font overrides described in DD-036 are no longer applied.
+
+Home Workspace sections with a visible, static heading use `CompactSection` for the semantic section, Spectrum title, and 8px spacing above the content. Each section supplies its existing heading ID and owns its content, visibility, and interactions. SPV / Manager and Admin see a Dashboard button beside Crea AI, linked to their respective dashboard. Collapsible attention views retain their Spectrum Disclosure.
 
 ## Design baseline and earlier workspace behavior
 
@@ -49,7 +51,7 @@ The Workflow variants are reusable, with role-appropriate metrics and data scope
 
 Use a neutral Need Attention list for personal/actionable items across roles. Each linked item has icon, text, and trailing action slots. The user requested a separate operational section for leaders and administrators, inspired by the previous native Spectrum Card variant of Need Attention (commit d04187e500). That variant used a vertical stack of compact S tertiary Cards with title, description, href and 8px spacing.
 
-Section name: Operational Attention. Use actionable cards for operational exception/queue summaries within the active role's authorization, distinct from showcase metrics and individual task notifications. Layout decision: retain the original vertical stack (one card per row), not a 2×2 grid. The initial size S baseline was refined to size M, compact density; see the refinement below. A standalone /playground/operational-attention preview is implemented for Leader and Admin, with native linked cards, title/description and trailing chevron. Queue counts and detail routes are mock previews. Operational Attention is integrated into the Leader and Admin Home previews; final design review is pending.
+Operational Attention shows actionable queue summaries within the active role’s authorization. Leader and Admin Home previews and `/playground/operational-attention` share the same linked metric cards. Queue counts and detail routes use mock data.
 
 Visibility rule: Operational Attention is an exception-driven attention feed, not a permanent operational navigation menu. Render a card only for a pending, actionable queue with count greater than zero within the selected role's scope. Hide the entire section when no items require action. The playground includes mixed pending/zero fixtures and an All resolved switch to demonstrate the hidden state. Do not reserve space for absent cards or impose a fixed number of visible cards. Ordering follows the supplied queue order; final urgency rules and real data remain pending.
 
@@ -63,13 +65,13 @@ Visibility rule: Operational Attention is an exception-driven attention feed, no
 
 All role fixtures, app allowlists, and dashboard routes are illustrative UI data, not authorization policy or implemented backend features. See [Prototype navigation](prototype-navigation.md).
 
-Operational Attention refinement: native Card size M, compact density (12px native padding), title uses the same regular UI font as Need Attention (ui); description uses the same UI extra-small size (ui-xs). Queue counts are not displayed on cards, but remain in the data for visibility and detail pages. Reserve 2px around the vertical stack for native tertiary Card outlines so they do not clip inside Home's scrollable column; use 12px layout gap to retain approximately 8px visible gap between the 2px outlines. Title and description use 2px micro-spacing.
+Operational Attention uses three equal columns with an 8px gap, including when only one or two queues are visible. Each linked card uses a borderless Spectrum layer-1 surface, large corner radius, 12px padding and a minimum height of 104px. The heading XL count and chevron sit at the top, with the medium UI title at the bottom. The supporting description remains available to assistive technology and on the detail page.
 
 ## Historical attention disclosure
 
 Home section order on all viewports: Greeting, Crea AI, Need Attention, then Operational Attention when available. The order does not change default expansion or role visibility.
 
-Need Attention and Operational Attention use the shared native Spectrum 2 quiet Disclosure (size M, compact density). In Home at viewport widths of 768px and above, Need Attention, Operational Attention, and Crea AI use mutually exclusive expansion; Need Attention opens by default when available. If no personal attention exists, all sections initially remain collapsed. Crea AI uses Spectrum AIButton when collapsed and reveals the section heading and prompt when opened. Home expansion is controlled by `useHomeExpansion`, not persisted in local storage. Standalone uncontrolled AttentionDisclosure can still persist preferences. Collapsed attention sections display the active item or category count. Zero actionable items hide their attention section. Native disclosure keyboard behavior, chevron, focus, and animation are retained.
+Home shows Need Attention and Operational Attention as static sections in the role workspace. Both hide when there are no actionable items. Standalone collapsible attention views still use Spectrum 2 Disclosure and retain keyboard behavior, focus, animation, and collapsed counts. The Crea AI button opens the dedicated route.
 
 Below 768px, all available Home sections render without disclosure triggers or the collapsed AIButton. Attention sections have static headings; Crea AI displays its prompt directly without a visible section heading. The mobile prompt does not receive automatic focus. When empty, unfocused, and without a submitted status, it uses the native single input area without the toolbar. Focus or a non-empty draft restores the full prompt with its submit toolbar; a submitted status also retains the full presentation. Home suggestions are displayed above the prompt after its active resize animation completes, with a heading-first staggered reveal (550ms between elements; 450ms reveal duration). The suggestions region expands progressively to the bottom of each revealed element (or wrapped row), instead of reserving the full list height at the beginning; elements slide upward and fade in, and reduced-motion preferences bypass animation. Desktop keeps its disclosure behavior and uses the same staggered suggestions without waiting for a mobile prompt resize. While the mobile editor is focused, its viewport position is followed during prompt and suggestion growth using ResizeObserver and VisualViewport. Local scroll clearance accounts for the virtual keyboard (padding is updated only when its computed value changes), manual scrolling pauses follow, and blur cleans up the listeners and clearance. Existing role and zero-item visibility rules remain unchanged; standalone attention disclosures retain their existing behavior.
 
@@ -98,7 +100,7 @@ The review frame restores AppShowcase in the five-column desktop region on a Spe
 
 Create a request uses three equal-width interactive cards with Spectrum layer-1 surfaces, an icon at the upper start and text at the lower start. The short labels are Design, Video, and Photo. Each button retains its complete accessible name and opens the corresponding prototype dialog.
 
-The five variants remain available at `/playground/quick-actions`, including Centered Tiles. The playground and Home share the same actions and preview dialog. The tile and list alternatives use React Aria Button for full-surface activation and keyboard focus.
+The five comparison variants are owned by QuickActionsPlayground at `/playground/quick-actions`. The playground and Home share the request fixtures and preview dialog. The tile and list alternatives use React Aria Button for full-surface activation and keyboard focus.
 
 My Requests follows Create a request in the User workspace. Active Work and My Requests share the same work item layout with title, source module, status, and preview interaction. Each shows up to three items. When more are available, View all work or View all requests opens the complete fixture list in a dialog.
 

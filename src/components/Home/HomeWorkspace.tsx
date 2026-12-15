@@ -1,9 +1,8 @@
 import OperationalAttention from "@/components/OperationalAttention";
 import AttentionPanel from "./AttentionPanel";
-import DashboardAccess from "./DashboardAccess";
 import WorkspaceShortcuts from "./WorkspaceShortcuts";
 import RequestCards from "./RequestCards";
-import WorkspaceList from "./WorkspaceList";
+import WorkList from "./WorkList";
 import Upcoming from "./Upcoming/index";
 import { getHomeConfig } from "./home.config";
 import type { HomeRole } from "./home.types";
@@ -19,12 +18,11 @@ export default function HomeWorkspace({ role }: { role: HomeRole }) {
 
   return (
     <div className="grid min-w-0 gap-8">
-      {workspace.dashboard && <DashboardAccess action={workspace.dashboard} />}
       {isRequestWorkspace && (
         <RequestCards id={`${sectionId}-quick-actions`} actions={workspace.actions} />
       )}
       {workspace.primary && (
-        <WorkspaceList id={`${sectionId}-primary`} {...workspace.primary} workItems previewLimit={3} viewAllLabel={isRequestWorkspace ? "View all requests" : "View all work"} />
+        <WorkList id={`${sectionId}-primary`} {...workspace.primary} previewLimit={3} viewAllLabel={isRequestWorkspace ? "View all requests" : "View all work"} />
       )}
       {operationalRole && <OperationalAttention role={operationalRole} items={operational} isCollapsible={false} />}
       <AttentionPanel headingId={`${sectionId}-attention`} items={attention} role={role} isCollapsible={false} />

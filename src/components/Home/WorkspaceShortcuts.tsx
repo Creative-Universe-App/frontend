@@ -13,6 +13,7 @@ import UserSettings from "@react-spectrum/s2/icons/UserSettings";
 import UsersLock from "@react-spectrum/s2/icons/UsersLock";
 import History from "@react-spectrum/s2/icons/History";
 import Settings from "@react-spectrum/s2/icons/Settings";
+import { CompactSection } from "@/components/SectionHeader";
 import { iconStyle, style } from "@react-spectrum/s2/style" with { type: "macro" };
 import WorkspacePreview from "./WorkspacePreview";
 import type { WorkspaceAction } from "./workspace.types";
@@ -25,7 +26,6 @@ const icons = {
   "support-queue": HelpCircle, permissions: UsersLock, activity: History,
   operations: Settings,
 };
-const headingStyle = style({ font: "title", fontWeight: "medium", color: "heading" });
 const labelStyle = style({ font: "ui-xs", color: "neutral" });
 const buttonStyle = style<{ isFocusVisible: boolean }>({
   borderRadius: "default",
@@ -43,8 +43,7 @@ const shortcutIcon = iconStyle({ size: "L", color: "accent" });
 export default function WorkspaceShortcuts({ id, title, actions }: { id: string; title: string; actions: readonly WorkspaceAction[] }) {
   if (!actions.length) return null;
   return (
-    <section aria-labelledby={id} className="flex min-w-0 flex-col gap-2">
-      <h2 id={id} className={headingStyle}>{title}</h2>
+    <CompactSection headingId={id} title={title}>
       <ul className="m-0 flex list-none flex-wrap justify-start gap-1 p-0">
         {actions.map(action => {
           const Icon = icons[action.id as keyof typeof icons] ?? Project;
@@ -62,6 +61,6 @@ export default function WorkspaceShortcuts({ id, title, actions }: { id: string;
           );
         })}
       </ul>
-    </section>
+    </CompactSection>
   );
 }

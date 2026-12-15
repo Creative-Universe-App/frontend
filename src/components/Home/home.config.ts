@@ -5,7 +5,7 @@ import { attentionItems, roleAttentionItems } from "./AttentionPanel";
 import { getUserAttentionPreview } from "./AttentionPanel/attention.data";
 import { operationalItems } from "@/components/OperationalAttention";
 
-export const homeConfig = {
+const homeConfig = {
   creative: { greeting: greetingData, attention: attentionItems, operationalRole: null, defaultCard: "workflow" },
   user: { greeting: { ...greetingData, division: getPrototypeIdentity("user").division }, attention: getUserAttentionPreview(roleAttentionItems.user), operationalRole: null, defaultCard: "requests" },
   leader: { greeting: { ...greetingData, division: getPrototypeIdentity("leader").division }, attention: roleAttentionItems.leader, operationalRole: "leader", defaultCard: "team-workflow" },

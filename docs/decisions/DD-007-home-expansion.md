@@ -18,4 +18,3 @@ Independent disclosure expansion pada [home-role-personalization.md](../features
 ## References
 
 - [Home](../../src/components/Home/)
-- [useHomeExpansion.ts](../../src/components/Home/useHomeExpansion.ts)

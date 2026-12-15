@@ -4,24 +4,19 @@ import { useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { AIButton } from "@react-spectrum/ai";
-import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 
 import { Container } from "@/components/Layout";
+import DashboardAccess from "./DashboardAccess";
 import Greeting from "./Greeting";
 import { getHomeConfig } from "./home.config";
 import type { HomeRole } from "./home.types";
+import { workspaceByRole } from "./workspace.data";
+import type { WorkspaceConfig } from "./workspace.types";
 import styles from "./Home.module.css";
 
 const AppShowcase = dynamic(() => import("./AppShowcase"), { ssr: false });
 const HomeWorkspace = dynamic(() => import("./HomeWorkspace"), { ssr: false });
 const showcaseQuery = "(min-width: 1024px)";
-const workspacePreviews = [
-  { role: "creative", title: "Creative Agent" },
-  { role: "user", title: "User" },
-  { role: "leader", title: "SPV / Manager" },
-  { role: "admin", title: "Admin" },
-] as const;
-const previewTitle = style({ font: "heading-lg" });
 
 function subscribeShowcase(listener: () => void) {
   const media = window.matchMedia(showcaseQuery);
@@ -41,6 +36,7 @@ export default function Home({ role = "creative" }: { role?: HomeRole } = {}) {
   const router = useRouter();
   const isDesktop = useSyncExternalStore(subscribeShowcase, getShowcaseSnapshot, getServerShowcaseSnapshot);
   const config = getHomeConfig(role);
+  const { dashboardHref }: WorkspaceConfig = workspaceByRole[role];
 
   return (
     <Container variant="full" className="flex flex-1 flex-col px-4 py-8 md:px-6 lg:pl-32 lg:pr-0 lg:py-10">
@@ -48,19 +44,11 @@ export default function Home({ role = "creative" }: { role?: HomeRole } = {}) {
         <div className={`${styles.workspace} min-w-0 lg:flex lg:items-center`}>
           <div className="flex w-full min-w-0 flex-col gap-4">
             <Greeting {...config.greeting} />
-            <div className="self-start">
+            <div className="flex flex-wrap items-center gap-2 self-start">
               <AIButton size="M" onPress={() => router.push("/crea-ai")}>Crea AI</AIButton>
+              {dashboardHref && <DashboardAccess href={dashboardHref} />}
             </div>
-            {role === "admin" ? (
-              <div className="grid min-w-0 gap-10">
-                {workspacePreviews.map(({ role: previewRole, title }) => (
-                  <section key={previewRole} aria-labelledby={`home-workspace-${previewRole}`} className="grid min-w-0 gap-4 pt-4">
-                    <h2 id={`home-workspace-${previewRole}`} className={previewTitle}>{title}</h2>
-                    <HomeWorkspace role={previewRole} />
-                  </section>
-                ))}
-              </div>
-            ) : !isDesktop && <HomeWorkspace role={role} />}
+            <HomeWorkspace role={role} />
           </div>
         </div>
         {isDesktop && (

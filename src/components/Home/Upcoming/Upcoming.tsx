@@ -1,8 +1,8 @@
+import { CompactSection } from "@/components/SectionHeader";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { UpcomingEntry } from "../workspace.types";
 import UpcomingItem from "./UpcomingItem";
 
-const headingStyle = style({ font: "title", fontWeight: "medium", color: "heading" });
 const listStyle = style({
   backgroundColor: "base",
   borderWidth: 1,
@@ -15,11 +15,10 @@ export default function Upcoming({ id, items }: { id: string; items: readonly Up
   if (!items.length) return null;
 
   return (
-    <section aria-labelledby={id} className="flex min-w-0 flex-col gap-2">
-      <h2 id={id} className={headingStyle}>Upcoming</h2>
+    <CompactSection headingId={id} title="Upcoming">
       <ul className={`m-0 list-none p-2 ${listStyle}`}>
         {items.map(item => <UpcomingItem key={item.id} item={item} />)}
       </ul>
-    </section>
+    </CompactSection>
   );
 }

@@ -2,12 +2,12 @@ import { Button } from "react-aria-components";
 import VectorDraw from "@react-spectrum/s2/icons/VectorDraw";
 import Filmstrip from "@react-spectrum/s2/icons/Filmstrip";
 import Camera from "@react-spectrum/s2/icons/Camera";
+import { CompactSection } from "@/components/SectionHeader";
 import { iconStyle, style } from "@react-spectrum/s2/style" with { type: "macro" };
 import WorkspacePreview from "./WorkspacePreview";
 import type { WorkspaceAction } from "./workspace.types";
 
 const icons = { design: VectorDraw, video: Filmstrip, photo: Camera };
-const headingStyle = style({ font: "title", fontWeight: "medium", color: "heading" });
 const descriptionStyle = style({ font: "ui-xs", color: "neutral-subdued" });
 const requestIcon = iconStyle({ size: "L", color: "neutral" });
 const cardStyle = style<{ isHovered: boolean; isPressed: boolean; isFocusVisible: boolean }>({
@@ -25,8 +25,7 @@ const cardStyle = style<{ isHovered: boolean; isPressed: boolean; isFocusVisible
 export default function RequestCards({ id, actions }: { id: string; actions: readonly WorkspaceAction[] }) {
   if (!actions.length) return null;
   return (
-    <section aria-labelledby={id} className="flex min-w-0 flex-col gap-2">
-      <h2 id={id} className={headingStyle}>Create a request</h2>
+    <CompactSection headingId={id} title="Create a request">
       <ul className="m-0 grid list-none grid-cols-3 gap-2 p-0">
         {actions.map(action => {
           const Icon = action.icon ? icons[action.icon] : null;
@@ -45,6 +44,6 @@ export default function RequestCards({ id, actions }: { id: string; actions: rea
           );
         })}
       </ul>
-    </section>
+    </CompactSection>
   );
 }

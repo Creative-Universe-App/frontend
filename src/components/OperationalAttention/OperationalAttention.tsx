@@ -25,10 +25,9 @@ export default function OperationalAttention({ role, items, isCollapsible = true
       isExpanded={isExpanded}
       onExpandedChange={onExpandedChange}
     >
-      {/* Reserve room for the native tertiary Card outlines. */}
-      <div className="flex min-w-0 flex-col gap-3 p-0.5">
+      <ul className="m-0 grid min-w-0 list-none grid-cols-3 gap-2 p-0">
         {pendingItems.map(item => <OperationalAttentionCard key={item.id} item={item} />)}
-      </div>
+      </ul>
     </AttentionDisclosure>
   );
 }

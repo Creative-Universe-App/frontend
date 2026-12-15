@@ -53,7 +53,7 @@ export const workspaceByRole = {
     ],
   },
   leader: {
-    dashboard: { id: "leadership", title: "Leadership Dashboard", description: "Decision queues, Creative members and work records within your scope." },
+    dashboardHref: "/dashboard/management",
     upcoming: [
       { id: "assessment", title: "Monthly assessment", description: "Creative Space", schedule: { day: "This month" }, detail: "Open the assessment period and complete the authorized evaluation." },
       { id: "store-opening", title: "Store opening", description: "Retail Store", schedule: { day: "Tomorrow" }, detail: "Review the authorized store opening timeline." },
@@ -71,7 +71,7 @@ export const workspaceByRole = {
     ],
   },
   admin: {
-    dashboard: { id: "admin-dashboard", title: "Admin Dashboard", description: "Accounts, access, support and system operations." },
+    dashboardHref: "/dashboard/admin",
     actions: [
       { id: "manage-accounts", title: "Manage accounts", description: "Open the account directory and authorized account actions." },
       { id: "support-queue", title: "Support queue", description: "Review incoming support tickets, including login issues." },

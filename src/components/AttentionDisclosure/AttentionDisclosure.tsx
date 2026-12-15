@@ -3,6 +3,7 @@
 import { useCallback, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Disclosure, DisclosureTitle, DisclosurePanel } from "@react-spectrum/s2/Disclosure";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
+import { CompactSection } from "@/components/SectionHeader";
 import styles from "./AttentionDisclosure.module.css";
 
 interface AttentionDisclosureProps {
@@ -62,12 +63,9 @@ export default function AttentionDisclosure({ headingId, title, count, countLabe
 
   if (!isCollapsible) {
     return (
-      <section aria-labelledby={headingId} className="flex min-w-0 flex-col gap-2">
-        <h2 id={headingId} className={style({ font: "title", fontWeight: "medium", color: "heading" })}>
-          {title}
-        </h2>
+      <CompactSection headingId={headingId} title={title}>
         {children}
-      </section>
+      </CompactSection>
     );
   }
 

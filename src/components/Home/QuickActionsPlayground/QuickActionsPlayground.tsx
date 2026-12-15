@@ -5,11 +5,11 @@ import { Link } from "@react-spectrum/s2/Link";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { Switch } from "@react-spectrum/s2/Switch";
 import { useTheme } from "@/providers/ThemeProvider";
-import { WorkspaceActionList, type WorkspaceActionVariant } from "./WorkspaceActions";
-import { workspaceByRole } from "./workspace.data";
-import styles from "./Home.module.css";
+import ActionVariants, { type ActionVariant } from "./ActionVariants";
+import { workspaceByRole } from "../workspace.data";
+import styles from "../Home.module.css";
 
-const variants: { id: Exclude<WorkspaceActionVariant, "list">; label: string }[] = [
+const variants: { id: ActionVariant; label: string }[] = [
   { id: "tiles", label: "Vertical tiles" },
   { id: "horizontal", label: "Horizontal tiles" },
   { id: "centered", label: "Centered tiles" },
@@ -33,7 +33,7 @@ export default function QuickActionsPlayground() {
           {variants.map(variant => (
             <section key={variant.id} aria-labelledby={`preview-${variant.id}`} className="flex min-w-0 flex-col gap-3">
               <h2 id={`preview-${variant.id}`} className={style({ font: "title", fontWeight: "medium", color: "heading" })}>{variant.label}</h2>
-              <WorkspaceActionList actions={workspaceByRole.user.actions} variant={variant.id} />
+              <ActionVariants actions={workspaceByRole.user.actions} variant={variant.id} />
             </section>
           ))}
         </div>

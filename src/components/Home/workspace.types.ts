@@ -5,7 +5,6 @@ export interface WorkspaceItem {
   title: string;
   description: string;
   status?: string;
-  schedule?: { day: string; time: string };
   detail?: string;
 }
 
@@ -29,7 +28,7 @@ export interface WorkspaceAction {
 export interface WorkspaceConfig {
   primary?: { title: string; items: readonly WorkspaceItem[] };
   upcoming?: readonly UpcomingEntry[];
-  dashboard?: WorkspaceAction;
+  dashboardHref?: string;
   actions: readonly WorkspaceAction[];
   access: readonly WorkspaceAction[];
 }

@@ -146,9 +146,9 @@ Acuan: [Component Guidelines](COMPONENT_GUIDELINES.md#4-naming-convention), [Com
 | 14 | `CreaPrompt` | **`PromptComposer`** | CreaAI |
 | 15 | `HomePromptSuggestions` | **`PromptSuggestions`** | CreaAI |
 | 16 | `DashboardAccess` | `DashboardAccess` | Home |
-| 17 | `WorkspaceActions` | `WorkspaceActions` | Home |
-| 18 | `WorkspaceActionList` | `WorkspaceActionList` | WorkspaceActions |
-| 19 | `WorkspaceList` | `WorkspaceList` | Home |
+| 17 | `ActionVariants` | `ActionVariants` | QuickActionsPlayground |
+| 18 | `WorkItem` | `WorkItem` | WorkList |
+| 19 | `WorkList` | `WorkList` | Home |
 | 20 | `WorkspacePreview` | **`WorkspaceDialog`** | Home |
 
 ## 9. Operational Attention
