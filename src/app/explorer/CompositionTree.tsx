@@ -30,16 +30,18 @@ function renderNode(node: CompositionNode) {
   );
 }
 
-export default function CompositionTree({ items, defaultExpandedKeys }: {
+export default function CompositionTree({ items, defaultExpandedKeys, title = "Component structure", description = "Rendering hierarchy and internal composition." }: {
   items: readonly CompositionNode[];
   defaultExpandedKeys?: readonly string[];
+  title?: string;
+  description?: string;
 }) {
   return (
     <section aria-labelledby="composition-heading" className="flex min-w-0 flex-col gap-3">
       <SectionHeader
-        title="Component structure"
+        title={title}
         headingId="composition-heading"
-        description="Rendering hierarchy and internal composition."
+        description={description}
       />
       <div className={surface}>
         <TreeView
