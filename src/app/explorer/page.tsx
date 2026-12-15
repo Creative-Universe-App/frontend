@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { Layout } from "@/components/Layout";
 import { NavigationItem, SideNavSectionDivider } from "@/components/AppSideNav";
-import { SideNavSection } from "@react-spectrum/s2/SideNav";
+import { SideNav, SideNavSection } from "@react-spectrum/s2/SideNavPanel";
+import { SearchField } from "@react-spectrum/s2/SearchField";
+import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import Apps from "@react-spectrum/s2/icons/Apps";
 import File from "@react-spectrum/s2/icons/File";
+import css from "./Explorer.module.css";
 
 export const metadata: Metadata = { title: "Explorer | Creative Universe" };
 
@@ -13,15 +16,20 @@ export default function Page() {
       variant="header-side"
       contentLayout="single"
       sideNav={{
-        label: "Explorer navigation",
-        children: (
-          <>
-            <NavigationItem id="component" icon={<Apps />} label="Component" />
-            <NavigationItem id="route" icon={<File />} label="Route" />
-            <SideNavSection>
-              <SideNavSectionDivider label="Library" />
-            </SideNavSection>
-          </>
+        label: "Explorer library",
+        topContent: (
+          <div className="flex min-w-0 flex-col gap-2">
+            <SideNav aria-label="Explorer navigation" styles={style({ width: "full" })}>
+              <NavigationItem id="component" icon={<Apps />} label="Component" />
+              <NavigationItem id="route" icon={<File />} label="Route" />
+              <SideNavSection>
+                <SideNavSectionDivider label="Library" />
+              </SideNavSection>
+            </SideNav>
+            <div className={css.search}>
+              <SearchField aria-label="Search library" placeholder="Search..." styles={style({ width: "full" })} />
+            </div>
+          </div>
         ),
       }}
     >
