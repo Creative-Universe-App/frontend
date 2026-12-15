@@ -11,12 +11,15 @@ import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import Apps from "@react-spectrum/s2/icons/Apps";
 import File from "@react-spectrum/s2/icons/File";
 import Folder from "@react-spectrum/s2/icons/Folder";
+import MetricCards from "./MetricCards";
 import css from "./Explorer.module.css";
 
 const views = {
   component: "/explorer?view=component",
   route: "/explorer?view=route",
 } as const;
+
+const categories = ["Foundation", "Shared", "Navigation", "Features"] as const;
 
 export default function ExplorerFrame() {
   const searchParams = useSearchParams();
@@ -55,7 +58,7 @@ export default function ExplorerFrame() {
       }}
     >
       {view === "component" && (
-        <div className="w-full px-4 pt-4 md:px-6">
+        <div className="flex w-full flex-col gap-6 px-4 pt-4 md:px-6">
           <PageHeader
             title="Components"
             breadcrumb={
@@ -65,6 +68,7 @@ export default function ExplorerFrame() {
               </Breadcrumbs>
             }
           />
+          <MetricCards items={categories.map(label => ({ label, value: 0, icon: <Folder /> }))} />
         </div>
       )}
     </Layout>
