@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Layout } from "@/components/Layout";
-import { NavigationItem } from "@/components/AppSideNav";
+import { NavigationItem, SideNavSectionDivider } from "@/components/AppSideNav";
+import { SideNavSection } from "@react-spectrum/s2/SideNav";
 import Apps from "@react-spectrum/s2/icons/Apps";
 import File from "@react-spectrum/s2/icons/File";
-import "./explorer.css";
 
 export const metadata: Metadata = { title: "Explorer | Creative Universe" };
 
@@ -18,6 +18,9 @@ export default function Page() {
           <>
             <NavigationItem id="component" icon={<Apps />} label="Component" />
             <NavigationItem id="route" icon={<File />} label="Route" />
+            <SideNavSection>
+              <SideNavSectionDivider label="Library" />
+            </SideNavSection>
           </>
         ),
       }}
