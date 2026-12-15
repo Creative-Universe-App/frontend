@@ -9,11 +9,12 @@ export const workspaceByRole = {
         { id: "design-campaign", title: "JETE product campaign", description: "ODCS Design · Campaign artwork", status: "In progress", detail: "Continue the assigned artwork and prepare the next version for internal review." },
         { id: "design-packaging", title: "Product packaging update", description: "ODCS Design · Assigned task", status: "Queued", detail: "Review the accepted brief and start when the task becomes eligible." },
         { id: "retail-kv", title: "Store opening key visual", description: "Retail Store · KV task", status: "Design", detail: "Continue the assigned KV work and follow the task's authorized review workflow." },
+        { id: "design-social", title: "Social campaign artwork", description: "ODCS Design · Social campaign", status: "Queued", detail: "Review the brief and prepare the assigned social campaign artwork." },
       ],
     },
     upcoming: [
-      { id: "campaign-due", title: "Campaign artwork", description: "ODCS Design · Today, 16:00", detail: "Target deadline from the source task. Open the owning module when connected." },
-      { id: "kv-due", title: "Retail KV delivery", description: "Retail Store · Tomorrow", detail: "Target delivery date from the assigned KV task." },
+      { id: "campaign-due", title: "Campaign artwork", description: "ODCS Design", schedule: { day: "Today", time: "16:00" }, detail: "Target deadline from the source task. Open the owning module when connected." },
+      { id: "kv-due", title: "Retail KV delivery", description: "Retail Store", schedule: { day: "Tomorrow" }, detail: "Target delivery date from the assigned KV task." },
     ],
     actions: [
       { id: "open-work", title: "Open my work", description: "Open assigned ODCS work." },
@@ -54,8 +55,8 @@ export const workspaceByRole = {
   leader: {
     dashboard: { id: "leadership", title: "Leadership Dashboard", description: "Decision queues, Creative members and work records within your scope." },
     upcoming: [
-      { id: "assessment", title: "Monthly assessment", description: "Creative Space · This month", detail: "Open the assessment period and complete the authorized evaluation." },
-      { id: "store-opening", title: "Store opening", description: "Retail Store · Tomorrow", detail: "Review the authorized store opening timeline." },
+      { id: "assessment", title: "Monthly assessment", description: "Creative Space", schedule: { day: "This month" }, detail: "Open the assessment period and complete the authorized evaluation." },
+      { id: "store-opening", title: "Store opening", description: "Retail Store", schedule: { day: "Tomorrow" }, detail: "Review the authorized store opening timeline." },
     ],
     actions: [
       { id: "big-project", title: "New Big Project", description: "Create a CEO-directed Big Project in ODCS within leadership authority." },

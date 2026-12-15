@@ -145,14 +145,3 @@ export function WorkspaceActionList({ actions, variant = "list" }: Pick<Workspac
     </ul>
   );
 }
-
-export default function WorkspaceActions({ id, title, actions, variant }: WorkspaceActionsProps) {
-  if (!actions.length) return null;
-
-  return (
-    <section aria-labelledby={id} className="flex min-w-0 flex-col gap-2">
-      <h2 id={id} className={style({ font: "title", fontWeight: "medium", color: "heading" })}>{title}</h2>
-      <WorkspaceActionList actions={actions} variant={variant} />
-    </section>
-  );
-}

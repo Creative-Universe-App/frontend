@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { AIButton } from "@react-spectrum/ai";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 
-import { Container, Grid } from "@/components/Layout";
+import { Container } from "@/components/Layout";
 import Greeting from "./Greeting";
 import { getHomeConfig } from "./home.config";
 import type { HomeRole } from "./home.types";
@@ -44,9 +44,9 @@ export default function Home({ role = "creative" }: { role?: HomeRole } = {}) {
 
   return (
     <Container variant="full" className="flex flex-1 flex-col px-4 py-8 md:px-6 lg:pl-32 lg:pr-0 lg:py-10">
-      <Grid className={`flex-1 ${styles.grid}`}>
-        <div className={`${styles.workspace} col-span-4 min-w-0 md:col-span-8 lg:col-span-5 lg:flex lg:items-center`}>
-          <div className="flex min-w-0 flex-col gap-4">
+      <div className={`flex-1 ${styles.layout}`}>
+        <div className={`${styles.workspace} min-w-0 lg:flex lg:items-center`}>
+          <div className="flex w-full min-w-0 flex-col gap-4">
             <Greeting {...config.greeting} />
             <div className="self-start">
               <AIButton size="M" onPress={() => router.push("/crea-ai")}>Crea AI</AIButton>
@@ -63,14 +63,14 @@ export default function Home({ role = "creative" }: { role?: HomeRole } = {}) {
             ) : !isDesktop && <HomeWorkspace role={role} />}
           </div>
         </div>
-        <div className="hidden min-w-0 lg:col-span-7 lg:block">
-          {isDesktop && (
+        {isDesktop && (
+          <div className="hidden min-w-0 lg:block">
             <div className={styles.showcase}>
               <AppShowcase role={role} defaultCard={config.defaultCard} />
             </div>
-          )}
-        </div>
-      </Grid>
+          </div>
+        )}
+      </div>
     </Container>
   );
 }

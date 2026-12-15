@@ -1,7 +1,6 @@
 import OperationalAttention from "@/components/OperationalAttention";
 import AttentionPanel from "./AttentionPanel";
 import DashboardAccess from "./DashboardAccess";
-import WorkspaceActions from "./WorkspaceActions";
 import WorkspaceShortcuts from "./WorkspaceShortcuts";
 import RequestCards from "./RequestCards";
 import WorkspaceList from "./WorkspaceList";
@@ -25,33 +24,16 @@ export default function HomeWorkspace({ role }: { role: HomeRole }) {
         <RequestCards id={`${sectionId}-quick-actions`} actions={workspace.actions} />
       )}
       {workspace.primary && (
-        <WorkspaceList id={`${sectionId}-primary`} {...workspace.primary} compact={isRequestWorkspace} activeWork={role === "creative"} previewLimit={isRequestWorkspace ? 3 : undefined} />
+        <WorkspaceList id={`${sectionId}-primary`} {...workspace.primary} workItems previewLimit={3} viewAllLabel={isRequestWorkspace ? "View all requests" : "View all work"} />
       )}
       {operationalRole && <OperationalAttention role={operationalRole} items={operational} isCollapsible={false} />}
       <AttentionPanel headingId={`${sectionId}-attention`} items={attention} role={role} isCollapsible={false} />
       {workspace.upcoming && (
         <div className={styles.upcoming}>
-          {role === "creative" ? (
-            <Upcoming id={`${sectionId}-upcoming`} items={workspace.upcoming} />
-          ) : (
-            <WorkspaceList id={`${sectionId}-upcoming`} title="Upcoming" items={workspace.upcoming} />
-          )}
+          <Upcoming id={`${sectionId}-upcoming`} items={workspace.upcoming} />
         </div>
       )}
-      {isRequestWorkspace ? (
-        <WorkspaceList id={`${sectionId}-quick-access`} title="Quick Access" items={workspace.access} />
-      ) : (
-        <>
-          {role === "creative" ? (
-            <WorkspaceShortcuts id={`${sectionId}-shortcuts`} title="Shortcuts" actions={[...workspace.actions, ...workspace.access]} />
-          ) : (
-            <>
-              <WorkspaceActions id={`${sectionId}-quick-actions`} title="Quick Actions" actions={workspace.actions} />
-              <WorkspaceActions id={`${sectionId}-quick-access`} title="Quick Access" actions={workspace.access} />
-            </>
-          )}
-        </>
-      )}
+      <WorkspaceShortcuts id={`${sectionId}-shortcuts`} title="Shortcuts" actions={isRequestWorkspace ? workspace.access : [...workspace.actions, ...workspace.access]} />
     </div>
   );
 }

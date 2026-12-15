@@ -7,7 +7,7 @@ import type { WorkspaceItem } from "./workspace.types";
 import { workspaceRowStyle } from "./workspace.styles";
 import { getWorkspacePreviewDescription } from "./workspace.utils";
 
-export default function ActiveWorkItem({ item }: { item: WorkspaceItem }) {
+export default function WorkItem({ item }: { item: WorkspaceItem }) {
   return (
     <li>
       <WorkspacePreview

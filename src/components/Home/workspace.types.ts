@@ -9,6 +9,14 @@ export interface WorkspaceItem {
   detail?: string;
 }
 
+export interface UpcomingEntry {
+  id: string;
+  title: string;
+  description: string;
+  schedule?: { day?: string; time?: string };
+  detail?: string;
+}
+
 export interface WorkspaceAction {
   icon?: "design" | "video" | "photo";
   id: string;
@@ -20,7 +28,7 @@ export interface WorkspaceAction {
 
 export interface WorkspaceConfig {
   primary?: { title: string; items: readonly WorkspaceItem[] };
-  upcoming?: readonly WorkspaceItem[];
+  upcoming?: readonly UpcomingEntry[];
   dashboard?: WorkspaceAction;
   actions: readonly WorkspaceAction[];
   access: readonly WorkspaceAction[];

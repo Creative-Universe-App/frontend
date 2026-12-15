@@ -5,7 +5,7 @@ Date: 2026-12-08.
 
 ## Current temporary review
 
-On desktop, the shared 12-column grid allocates five columns to Greeting and the Crea AI button and seven to the role-specific showcase. Below 1024px, Home displays the role-specific workspace below the Crea AI button. Available sections include Need Attention, actions, work or request lists, Upcoming, and Quick Access. Leadership also has dashboard access and Operational Attention. For QA, Admin sees separate Creative Agent, User, SPV / Manager, and Admin workspace previews at every viewport size. These use the existing prototype data for each role. Admin retains its active role and desktop showcase. The sections stack in a single column, and the showcase stays unmounted. The Crea AI button opens `/crea-ai`. [Home source](../../src/components/Home/Home.tsx) · [DD-005](../decisions/DD-005-role-based-home.md)
+On desktop, Home uses a 4:8 width ratio for the workspace and the role-specific showcase, with a 64px gap between them. Below 1024px, Home displays the role-specific workspace below the Crea AI button. Available sections include Need Attention, work or request lists, Upcoming, and Shortcuts. Leadership also has dashboard access and Operational Attention. For QA, Admin sees separate Creative Agent, User, SPV / Manager, and Admin workspace previews at every viewport size. These use the existing prototype data for each role. Admin retains its active role and desktop showcase. The sections stack in a single column, and the showcase stays unmounted. The Crea AI button opens `/crea-ai`. [Home source](../../src/components/Home/Home.tsx) · [DD-005](../decisions/DD-005-role-based-home.md)
 
 Greeting typography uses the native Spectrum heading, body, and detail presets demonstrated in the typography playground. Mobile retains its local spacing and wrapping behavior, while the earlier custom font overrides described in DD-036 are no longer applied.
 
@@ -84,7 +84,7 @@ Follow product intent and access decisions through the [Main App knowledge note]
 
 - Trial desktop 7:5 personal workspace and compact horizontal AppShowcase (5:7 card ratio, existing interaction retained).
 - Internal six-column grid. Sections span six by default; at a 600px workspace container width, related attention/upcoming panels can occupy three columns. The document owns vertical scrolling. Below 1024px, the showcase stays unmounted.
-- Creative Agent: Active Work, Need Attention, Upcoming and Shortcuts. Upcoming is a non-interactive schedule list with source and available schedule details. Shortcuts combines work actions and access links as compact icons that open their existing previews. User: Quick Actions, My Requests, Need Attention, Upcoming and Quick Access. Leader/Admin: dashboard access, operational queues, individual actions, quick actions and access; Leader also gets Upcoming.
+- Creative Agent: Active Work, Need Attention, Upcoming and Shortcuts. Upcoming is a non-interactive schedule list with source and available schedule details. Shortcuts combines work actions and access links as compact icons that open their existing previews. User: Create a request, My Requests, Need Attention, Upcoming and Shortcuts. Leader/Admin: dashboard access, operational queues, individual actions and Shortcuts; Leader also gets Upcoming. Shortcuts uses the same compact icon layout for every role and preserves each role’s action order.
 - Trial independent desktop disclosures with attention and operational queues initially expanded; Crea AI remains initially collapsed. Mobile retains static sections and prompt viewport behavior.
 - Current prototype has four selectable Home roles. Creative uses Designer example fixtures; Leader uses shared Design-safe scope. Actual SPV/Manager and production specialist content remains dependent on expanded role fixtures and permission contracts.
 - New workspace rows/actions open clearly labelled preview dialogs until the owning modules exist. No new business state, production permissions, or destination routes are implemented. All examples are mock data. Dashboard details remain outside Home.
@@ -94,13 +94,13 @@ Follow product intent and access decisions through the [Main App knowledge note]
 
 The review frame restores AppShowcase in the five-column desktop region on a Spectrum layer-1 surface. Layer 1 distinguishes the showcase from the base workspace in both color schemes. The workspace occupies seven columns. The document owns vertical scrolling, and the showcase stays in view within its region as space allows. Review starts with User, followed by the other prototype roles using the same frame and role-specific default cards. Below 1024px, Home continues to omit the carousel while its small-screen presentation is under review.
 
-### User Quick Actions review
+### User request actions
 
-The Project Owner approved the Quick Actions presentation. Below 1024px, Home User uses a native quiet Spectrum ActionButtonGroup. At desktop widths, three equal-width tiles use Spectrum layer-1 surfaces with an icon at the upper start and a label at the lower start. React Aria Toolbar and Button provide keyboard navigation and full-surface activation. The short labels are Design, Video, and Photo. Each button retains its complete accessible name and opens the corresponding prototype dialog.
+Create a request uses three equal-width interactive cards with Spectrum layer-1 surfaces, an icon at the upper start and text at the lower start. The short labels are Design, Video, and Photo. Each button retains its complete accessible name and opens the corresponding prototype dialog.
 
 The five variants remain available at `/playground/quick-actions`, including Centered Tiles. The playground and Home share the same actions and preview dialog. The tile and list alternatives use React Aria Button for full-surface activation and keyboard focus.
 
-The approved request layout pairs Quick Actions with My Requests below Greeting. The two request sections sit side by side when the workspace is at least 640px wide, with at least 352px for Quick Actions and a 24px gutter. Below that width, My Requests follows Quick Actions in one column. My Requests shows up to three compact rows with title, source module, and status. If more requests are available, View all requests opens the full fixture list in a dialog. On desktop, each Quick Actions tile includes one short description of the work. When the panels sit side by side, the tiles can grow from 112px up to 132px. The compact toolbar retains icon and label only. AppShowcase remains in the right-hand region on desktop. The other prototype roles retain their regular workspace sections.
+My Requests follows Create a request in the User workspace. Active Work and My Requests share the same work item layout with title, source module, status, and preview interaction. Each shows up to three items. When more are available, View all work or View all requests opens the complete fixture list in a dialog.
 
 ### User request shortcuts
 
@@ -108,13 +108,13 @@ Create a request uses three equal-width interactive cards in one row, including 
 
 ### User Need Attention review
 
-Need Attention occupies its own full-width row below Quick Actions and My Requests inside the left workspace. The review uses a neutral list with action-first labels and the related request name as context. Existing linked detail pages and the desktop disclosure remain in use. Hide the section when there are no actionable items.
+Need Attention occupies its own full-width row below Create a request and My Requests inside the left workspace. The review uses a neutral list with action-first labels and the related request name as context. Existing linked detail pages and the desktop disclosure remain in use. Hide the section when there are no actionable items.
 
 Home User shows at most four actionable items. Higher priority comes first. At the same priority, the earliest scheduled action appears first, followed by unscheduled items. The prototype uses fixture metadata for this ordering.
 
 ### User Upcoming review
 
-Upcoming and Quick Access share a review row below Need Attention. They sit side by side when the workspace is at least 640px wide and stack at narrower widths. The two columns align with Quick Actions and My Requests above, with both lists using their full column when paired. Upcoming uses the available width on mobile and is capped at 352px when stacked on medium or larger viewports. Three fixture rows show scheduled work across three days, with the request and module at the start and the time and day aligned at the end. Scheduled rows omit the chevron, and selecting one opens its preview dialog. Quick Access stacks Help & Support and My tickets as two descriptive rows using the same row height as Upcoming. Request history is represented by View all requests in My Requests. When there are no upcoming items, Quick Access uses the row on its own.
+Upcoming follows Need Attention and precedes Shortcuts. Upcoming uses the available workspace width up to 352px on viewports 768px and wider. The shared, non-interactive schedule list shows the title and source module, with available time and day labels aligned at the end. The section is hidden when there are no entries. User Shortcuts contains Help & Support and My tickets.
 
 ### Crea AI entry point
 

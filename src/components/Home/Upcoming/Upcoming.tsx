@@ -1,5 +1,5 @@
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
-import type { WorkspaceItem } from "../workspace.types";
+import type { UpcomingEntry } from "../workspace.types";
 import UpcomingItem from "./UpcomingItem";
 
 const headingStyle = style({ font: "title", fontWeight: "medium", color: "heading" });
@@ -11,7 +11,7 @@ const listStyle = style({
   borderRadius: "default",
 });
 
-export default function Upcoming({ id, items }: { id: string; items: readonly WorkspaceItem[] }) {
+export default function Upcoming({ id, items }: { id: string; items: readonly UpcomingEntry[] }) {
   if (!items.length) return null;
 
   return (

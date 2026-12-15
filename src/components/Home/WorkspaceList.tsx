@@ -5,7 +5,7 @@ import WorkspacePreview from "./WorkspacePreview";
 import ChevronRight from "@react-spectrum/s2/icons/ChevronRight";
 import { iconStyle, style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { WorkspaceItem } from "./workspace.types";
-import ActiveWorkItem from "./ActiveWorkItem";
+import WorkItem from "./WorkItem";
 import { workspaceRowStyle } from "./workspace.styles";
 import { getWorkspacePreviewDescription } from "./workspace.utils";
 
@@ -18,14 +18,15 @@ interface WorkspaceListProps {
   items: readonly WorkspaceItem[];
   compact?: boolean;
   previewLimit?: number;
-  activeWork?: boolean;
+  workItems?: boolean;
+  viewAllLabel?: string;
 }
 
-function WorkspaceRows({ items, compact, activeWork }: Pick<WorkspaceListProps, "items" | "compact" | "activeWork">) {
+function WorkspaceRows({ items, compact, workItems }: Pick<WorkspaceListProps, "items" | "compact" | "workItems">) {
   return (
     <ul className="m-0 list-none p-0">
       {items.map(item => (
-        activeWork ? <ActiveWorkItem key={item.id} item={item} /> : <li key={item.id}>
+        workItems ? <WorkItem key={item.id} item={item} /> : <li key={item.id}>
           <WorkspacePreview
             title={item.title}
             description={getWorkspacePreviewDescription(item)}
@@ -54,21 +55,21 @@ function WorkspaceRows({ items, compact, activeWork }: Pick<WorkspaceListProps, 
   );
 }
 
-export default function WorkspaceList({ id, title, items, compact = false, previewLimit, activeWork = false }: WorkspaceListProps) {
+export default function WorkspaceList({ id, title, items, compact = false, previewLimit, workItems = false, viewAllLabel }: WorkspaceListProps) {
   if (!items.length) return null;
   const hasMore = previewLimit !== undefined && items.length > previewLimit;
 
   return (
     <section aria-labelledby={id} className="flex min-w-0 flex-col gap-2">
       <h2 id={id} className={titleStyle}>{title}</h2>
-      <WorkspaceRows items={items.slice(0, previewLimit)} compact={compact} activeWork={activeWork} />
-      {hasMore && (
+      <WorkspaceRows items={items.slice(0, previewLimit)} compact={compact} workItems={workItems} />
+      {hasMore && viewAllLabel && (
         <div className="self-end">
           <DialogTrigger>
-            <Button variant="secondary">View all requests</Button>
+            <Button variant="secondary">{viewAllLabel}</Button>
             <Dialog size="M" isDismissible>
               <Heading slot="title">{title}</Heading>
-              <Content><WorkspaceRows items={items} compact={compact} activeWork={activeWork} /></Content>
+              <Content><WorkspaceRows items={items} compact={compact} workItems={workItems} /></Content>
             </Dialog>
           </DialogTrigger>
         </div>
