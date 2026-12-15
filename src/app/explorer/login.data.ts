@@ -170,7 +170,7 @@ export function componentTables(record: ComponentRecord): Record<"public-api" | 
     emptyMessage,
   });
   return {
-    "public-api": table("api", "Props", record.visibility === "Private" ? "Internal props contract; not a public module export." : "Component props contract.", ["Prop", "Type", "Required", "Default"], record.props, "No declared props"),
+    "public-api": table("api", "Props", (record.visibility === "Private" ? "Internal props contract; not a public module export. " : "Component props contract. ") + "Source: " + record.source + ".", ["Prop", "Type", "Required", "Default"], record.props, "No declared props"),
     dependencies: table("dependencies", "Dependencies", "Direct component, hook and asset dependencies relevant to /login.", ["Dependency", "Source", "Type"], record.dependencies, "No component dependencies"),
     "used-by": table("used-by", "Component references", "Verified consumers in the inspected scope; not a repository-wide reverse index.", ["Component", "Category"], record.usedBy, "No component consumer in inspected scope; see route references"),
     "used-in-routes": table("routes", "Route references", "Verified route references from this audit; not exhaustive.", ["Route", "Through"], record.routes, "No verified route references"),
