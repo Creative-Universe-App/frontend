@@ -12,7 +12,7 @@ import Apps from "@react-spectrum/s2/icons/Apps";
 import File from "@react-spectrum/s2/icons/File";
 import Folder from "@react-spectrum/s2/icons/Folder";
 import MetricCards from "./MetricCards";
-import ComponentInventory from "./ComponentInventory";
+import InventoryTable, { type InventoryEntry } from "./InventoryTable";
 import css from "./Explorer.module.css";
 
 const views = {
@@ -21,10 +21,19 @@ const views = {
 } as const;
 
 const categories = ["Foundation", "Shared", "Navigation", "Features"] as const;
+const statuses = ["Organized", "In progress", "Needs improvement", "Not reviewed"] as const;
+const componentEntries: readonly InventoryEntry[] = [];
+const routeEntries: readonly InventoryEntry[] = [{ id: "login", name: "/login", classification: "Not reviewed" }];
 
 export default function ExplorerFrame() {
   const searchParams = useSearchParams();
   const view = searchParams.get("view") === "route" ? "route" : "component";
+
+  const isComponent = view === "component";
+  const items = isComponent ? componentEntries : routeEntries;
+  const labels = isComponent ? categories : statuses;
+  const nameLabel = isComponent ? "Component" : "Route";
+  const title = isComponent ? "Components" : "Routes";
 
   return (
     <Layout
@@ -58,21 +67,19 @@ export default function ExplorerFrame() {
         ),
       }}
     >
-      {view === "component" && (
         <div className="flex w-full flex-col gap-6 px-4 pt-4 md:px-6">
           <PageHeader
-            title="Components"
+            title={title}
             breadcrumb={
               <Breadcrumbs aria-label="Breadcrumb">
                 <Breadcrumb href="/explorer">Explorer</Breadcrumb>
-                <Breadcrumb>Component</Breadcrumb>
+                <Breadcrumb>{nameLabel}</Breadcrumb>
               </Breadcrumbs>
             }
           />
-          <MetricCards items={categories.map(label => ({ label, value: 0, icon: <Folder /> }))} />
-          <ComponentInventory items={[]} />
+          <MetricCards items={labels.map(label => ({ label, value: items.filter(item => item.classification === label).length, icon: isComponent ? <Folder /> : <File /> }))} />
+          <InventoryTable title={`All ${title}`} nameLabel={nameLabel} classificationLabel={isComponent ? "Category" : "Status"} emptyMessage={isComponent ? "No components indexed" : "No routes indexed"} items={items} />
         </div>
-      )}
     </Layout>
   );
 }
