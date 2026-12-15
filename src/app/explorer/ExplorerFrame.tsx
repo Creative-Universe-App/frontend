@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { Layout } from "@/components/Layout";
+import { PageHeader } from "@/components/PageHeader";
 import { NavigationItem, SideNavSectionDivider } from "@/components/AppSideNav";
 import { SideNav, SideNavSection } from "@react-spectrum/s2/SideNavPanel";
 import { SearchField } from "@react-spectrum/s2/SearchField";
@@ -55,10 +56,15 @@ export default function ExplorerFrame() {
     >
       {view === "component" && (
         <div className="w-full px-4 pt-4 md:px-6">
-          <Breadcrumbs aria-label="Breadcrumb">
-            <Breadcrumb href="/explorer">Explorer</Breadcrumb>
-            <Breadcrumb>Component</Breadcrumb>
-          </Breadcrumbs>
+          <PageHeader
+            title="Components"
+            breadcrumb={
+              <Breadcrumbs aria-label="Breadcrumb">
+                <Breadcrumb href="/explorer">Explorer</Breadcrumb>
+                <Breadcrumb>Component</Breadcrumb>
+              </Breadcrumbs>
+            }
+          />
         </div>
       )}
     </Layout>
