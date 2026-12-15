@@ -5,7 +5,7 @@ Date: 2026-12-08.
 
 ## Current temporary review
 
-On desktop, the shared 12-column grid allocates five columns to Greeting and the Crea AI button and seven to the role-specific showcase. Below 1024px, Home displays the role-specific workspace below the Crea AI button. Available sections include Need Attention, actions, work or request lists, Upcoming, and Quick Access. Leadership and Admin also have dashboard access and Operational Attention. The sections stack in a single column, and the showcase stays unmounted. The Crea AI button opens `/crea-ai`. [Home source](../../src/components/Home/Home.tsx) · [DD-005](../decisions/DD-005-role-based-home.md)
+On desktop, the shared 12-column grid allocates five columns to Greeting and the Crea AI button and seven to the role-specific showcase. Below 1024px, Home displays the role-specific workspace below the Crea AI button. Available sections include Need Attention, actions, work or request lists, Upcoming, and Quick Access. Leadership also has dashboard access and Operational Attention. For QA, Admin sees separate Creative Agent, User, SPV / Manager, and Admin workspace previews at every viewport size. These use the existing prototype data for each role. Admin retains its active role and desktop showcase. The sections stack in a single column, and the showcase stays unmounted. The Crea AI button opens `/crea-ai`. [Home source](../../src/components/Home/Home.tsx) · [DD-005](../decisions/DD-005-role-based-home.md)
 
 Greeting typography uses the native Spectrum heading, body, and detail presets demonstrated in the typography playground. Mobile retains its local spacing and wrapping behavior, while the earlier custom font overrides described in DD-036 are no longer applied.
 
