@@ -17,7 +17,7 @@ Status: Approved, 2026-12-08. Prototype only.
 | `/notifications` | Notifications |
 | `/attention/[id]` | Temporary personal attention detail |
 | `/operational-attention/[id]` | Temporary operational queue detail |
-| `/explorer` | Development-only intended architecture explorer; current checkpoint renders the existing header-side App Frame with Component and Route navigation items and an empty single Content Area. The items have no destinations yet. No inventory, review, or production exposure guard is implemented yet. |
+| `/explorer` | Development-only intended architecture explorer; current checkpoint renders the existing header-side App Frame with Component and Route navigation items, a visual divider below Route, and an empty single Content Area. The items have no destinations yet. No inventory, review, or production exposure guard is implemented yet. |
 | `/playground` | Development preview index |
 | `/playground/navbar` | Global navigation preview |
 | `/playground/sidenav` | Expandable sidebar and reusable desktop fixed rail comparison (icon-label and icon-only) with optional color guides |
