@@ -159,6 +159,8 @@
   padding: 10px 22px;
   border: 1px solid #141412;
   box-shadow: 4px 5px 0 #141412;
+  font-family: var(--s2-font-family-sans, adobe-clean-spectrum-vf), adobe-clean-variable,
+    adobe-clean, ui-sans-serif, system-ui, sans-serif;
   font-size: 18px;
   font-weight: 600;
   letter-spacing: -0.04em;

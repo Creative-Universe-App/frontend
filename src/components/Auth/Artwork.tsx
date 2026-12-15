@@ -1,21 +1,51 @@
 "use client";
 
-import type { PointerEvent } from "react";
+import { useEffect, useRef, type PointerEvent } from "react";
 import Image from "next/image";
 import imageTemplate from "../../../public/login/image-template.jpg";
 
 import styles from "./Artwork.module.css";
 
+const motionProperties = ["--art-x", "--art-y", "--art-tilt-x", "--art-tilt-y"];
+
 export default function Artwork() {
+  const pendingFrame = useRef(0);
+  const pointer = useRef({ x: 0, y: 0 });
+  const reducedMotion = useRef<MediaQueryList | null>(null);
+
+  useEffect(() => () => cancelAnimationFrame(pendingFrame.current), []);
+
   function moveArtwork(event: PointerEvent<HTMLDivElement>) {
     if (event.pointerType !== "mouse") return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-    event.currentTarget.style.setProperty("--art-x", `${x * 18}px`);
-    event.currentTarget.style.setProperty("--art-y", `${y * 14}px`);
-    event.currentTarget.style.setProperty("--art-tilt-x", `${-y * 5}deg`);
-    event.currentTarget.style.setProperty("--art-tilt-y", `${x * 5}deg`);
+    const motionPreference = reducedMotion.current ??=
+      window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motionPreference.matches) return;
+
+    pointer.current.x = event.clientX;
+    pointer.current.y = event.clientY;
+    if (pendingFrame.current) return;
+
+    const artwork = event.currentTarget;
+    pendingFrame.current = requestAnimationFrame(() => {
+      pendingFrame.current = 0;
+      const bounds = artwork.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+
+      const x = (pointer.current.x - bounds.left) / bounds.width - 0.5;
+      const y = (pointer.current.y - bounds.top) / bounds.height - 0.5;
+      artwork.style.setProperty("--art-x", `${x * 18}px`);
+      artwork.style.setProperty("--art-y", `${y * 14}px`);
+      artwork.style.setProperty("--art-tilt-x", `${-y * 5}deg`);
+      artwork.style.setProperty("--art-tilt-y", `${x * 5}deg`);
+    });
+  }
+
+  function resetArtwork(event: PointerEvent<HTMLDivElement>) {
+    cancelAnimationFrame(pendingFrame.current);
+    pendingFrame.current = 0;
+    for (const property of motionProperties) {
+      event.currentTarget.style.removeProperty(property);
+    }
   }
   return (
     <div
@@ -23,15 +53,7 @@ export default function Artwork() {
       data-login-artwork
       aria-hidden="true"
       onPointerMove={moveArtwork}
-      onPointerLeave={(event) => {
-        for (const token of [
-          "--art-x",
-          "--art-y",
-          "--art-tilt-x",
-          "--art-tilt-y",
-        ])
-          event.currentTarget.style.removeProperty(token);
-      }}
+      onPointerLeave={resetArtwork}
     >
       <span className={`${styles.backing} ${styles.backingLime}`} />
       <span className={`${styles.backing} ${styles.backingPink}`} />
