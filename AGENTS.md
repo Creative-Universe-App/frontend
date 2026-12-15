@@ -18,6 +18,10 @@ Temukan root dengan `git rev-parse --show-toplevel` dan ikuti [Git Synchronizati
 
 Ikuti Spectrum-first Hybrid Styling Architecture. Utamakan native Spectrum 2, Spectrum AI untuk UI AI, dan React Aria untuk komponen custom yang aksesibel. Gunakan kembali komponen dan ikuti pedoman Atomic Design, parent-child ownership, colocation, semantik nama, dan kepemilikan styling. Pertahankan konfigurasi build/styling yang sudah disetujui. Perubahan standar desain yang disetujui dan penambahan dependency memerlukan persetujuan Project Owner. Untuk lookup Adobe, gunakan referensi resmi atau resource yang sudah tersedia sesuai [panduan tooling](docs/system/DESIGN_SYSTEM.md#9-adobe-ai-tooling).
 
+## Browser inspection
+
+Gunakan [frontend-devtools](.agents/skills/frontend-devtools/SKILL.md) untuk inspeksi browser, debugging UI, dan validasi runtime melalui Chrome DevTools MCP, bukan Computer Use. Prioritaskan Chrome dan profile yang sudah aktif; gunakan Chrome baru hanya jika tidak ada instance yang berjalan. Gunakan kembali izin sesi yang masih berlaku sesuai kebijakan client dan Chrome.
+
 ## Sebelum serah terima
 
 - Untuk perubahan kode, jalankan lint, TypeScript check, dan production build sesuai [README](README.md#development). Periksa desktop, mobile, aksesibilitas, dan interaction states yang terdampak serta tes khusus fitur yang relevan.
