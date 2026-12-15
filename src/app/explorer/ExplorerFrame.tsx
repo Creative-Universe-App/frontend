@@ -14,7 +14,8 @@ import Folder from "@react-spectrum/s2/icons/Folder";
 import MetricCards from "./MetricCards";
 import ComponentDetail from "./ComponentDetail";
 import CompositionTree from "./CompositionTree";
-import { templateComposition, templateExpandedKeys } from "./template.data";
+import { templateComposition, templateExpandedKeys, templateTables } from "./template.data";
+import ExplorerTable from "./ExplorerTable";
 import InventoryTable, { type InventoryEntry } from "./InventoryTable";
 import css from "./Explorer.module.css";
 
@@ -82,6 +83,10 @@ export default function ExplorerFrame() {
               description="Component template description"
               tabContent={{
                 composition: <CompositionTree items={templateComposition} defaultExpandedKeys={templateExpandedKeys} />,
+                "public-api": <ExplorerTable {...templateTables["public-api"]} />,
+                dependencies: <ExplorerTable {...templateTables.dependencies} />,
+                "used-by": <ExplorerTable {...templateTables["used-by"]} />,
+                "used-in-routes": <ExplorerTable {...templateTables["used-in-routes"]} />,
               }}
               breadcrumb={
                 <Breadcrumbs aria-label="Breadcrumb">
