@@ -6,6 +6,7 @@ import { SearchField } from "@react-spectrum/s2/SearchField";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import Apps from "@react-spectrum/s2/icons/Apps";
 import File from "@react-spectrum/s2/icons/File";
+import Folder from "@react-spectrum/s2/icons/Folder";
 import css from "./Explorer.module.css";
 
 export const metadata: Metadata = { title: "Explorer | Creative Universe" };
@@ -30,6 +31,14 @@ export default function Page() {
               <SearchField aria-label="Search library" placeholder="Search..." styles={style({ width: "full" })} />
             </div>
           </div>
+        ),
+        children: (
+          <>
+            <NavigationItem id="foundation" icon={<Folder />} label="Foundation" />
+            <NavigationItem id="shared" icon={<Folder />} label="Shared" />
+            <NavigationItem id="navigation" icon={<Folder />} label="Navigation" />
+            <NavigationItem id="features" icon={<Folder />} label="Features" />
+          </>
         ),
       }}
     >
