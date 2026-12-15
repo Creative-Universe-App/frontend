@@ -12,6 +12,7 @@ import Apps from "@react-spectrum/s2/icons/Apps";
 import File from "@react-spectrum/s2/icons/File";
 import Folder from "@react-spectrum/s2/icons/Folder";
 import MetricCards from "./MetricCards";
+import ComponentInventory from "./ComponentInventory";
 import css from "./Explorer.module.css";
 
 const views = {
@@ -69,6 +70,7 @@ export default function ExplorerFrame() {
             }
           />
           <MetricCards items={categories.map(label => ({ label, value: 0, icon: <Folder /> }))} />
+          <ComponentInventory items={[]} />
         </div>
       )}
     </Layout>
