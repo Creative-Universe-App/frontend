@@ -20,7 +20,7 @@ Ikuti Spectrum-first Hybrid Styling Architecture. Utamakan native Spectrum 2, Sp
 
 ## Browser inspection
 
-Gunakan [frontend-devtools](.agents/skills/frontend-devtools/SKILL.md) untuk inspeksi browser, debugging UI, dan validasi runtime melalui Chrome DevTools MCP, bukan Computer Use. Prioritaskan Chrome dan profile yang sudah aktif; gunakan Chrome baru hanya jika tidak ada instance yang berjalan. Gunakan kembali izin sesi yang masih berlaku sesuai kebijakan client dan Chrome.
+Gunakan [frontend-devtools](.agents/skills/frontend-devtools/SKILL.md) untuk inspeksi browser, debugging UI, dan validasi runtime melalui Chrome DevTools MCP, bukan Computer Use. Prioritaskan Chrome dan profile yang sudah aktif; gunakan Chrome baru hanya jika tidak ada instance yang berjalan. Gunakan kembali izin sesi yang masih berlaku sesuai kebijakan client dan Chrome. Untuk permintaan guide warna, garis dashed, margin, padding, child boundary, atau menghapus guide visual pada komponen yang sedang diinspeksi, jalankan modul [Component Guide](.agents/skills/frontend-devtools/references/component-guide.md) melalui MCP. Jangan mengubah source atau CSS aplikasi.
 
 ## Sebelum serah terima
 

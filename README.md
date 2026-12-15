@@ -75,7 +75,7 @@ frontend/
 | [Decision Records](docs/decisions/README.md) | Approved design decisions and their history |
 | [Component Notes](component-notes/README.md) | Working notes for individual components |
 | [Agent Instructions](AGENTS.md) | Guidelines for AI-assisted development |
-| [Frontend DevTools](.agents/skills/frontend-devtools/SKILL.md) | Browser inspection, debugging, and runtime validation using Chrome DevTools MCP |
+| [Frontend DevTools](.agents/skills/frontend-devtools/SKILL.md) | Browser inspection, debugging, runtime validation, and [temporary component guides](.agents/skills/frontend-devtools/references/component-guide.md) using Chrome DevTools MCP |
 | [Cloud Preview](CLOUD_PREVIEW.md) | Repository-local preview procedure |
 | [Knowledge Base](https://github.com/Creative-Universe-App/docs) | Product requirements, open decisions, integration evidence, and release gates |
 
