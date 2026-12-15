@@ -12,6 +12,7 @@ import Apps from "@react-spectrum/s2/icons/Apps";
 import File from "@react-spectrum/s2/icons/File";
 import Folder from "@react-spectrum/s2/icons/Folder";
 import MetricCards from "./MetricCards";
+import ComponentDetail from "./ComponentDetail";
 import InventoryTable, { type InventoryEntry } from "./InventoryTable";
 import css from "./Explorer.module.css";
 
@@ -19,6 +20,8 @@ const views = {
   component: "/explorer?view=component",
   route: "/explorer?view=route",
 } as const;
+
+const templateHref = "/explorer?view=component&item=template";
 
 const categories = ["Foundation", "Shared", "Navigation", "Features"] as const;
 const statuses = ["Organized", "In progress", "Needs improvement", "Not reviewed"] as const;
@@ -30,6 +33,7 @@ export default function ExplorerFrame() {
   const view = searchParams.get("view") === "route" ? "route" : "component";
 
   const isComponent = view === "component";
+  const isTemplate = isComponent && searchParams.get("item") === "template";
   const items = isComponent ? componentEntries : routeEntries;
   const labels = isComponent ? categories : statuses;
   const nameLabel = isComponent ? "Component" : "Route";
@@ -41,6 +45,7 @@ export default function ExplorerFrame() {
       contentLayout="single"
       sideNav={{
         label: "Explorer library",
+        selectedRoute: isTemplate ? templateHref : undefined,
         topContent: (
           <div className="flex min-w-0 flex-col gap-2">
             <SideNav aria-label="Explorer navigation" selectedRoute={views[view]} styles={style({ width: "full" })}>
@@ -61,6 +66,7 @@ export default function ExplorerFrame() {
             <NavigationItem id="shared" icon={<Folder />} label="Shared" />
             <NavigationItem id="navigation" icon={<Folder />} label="Navigation" />
             <NavigationItem id="features" icon={<Folder />} label="Features" />
+            <NavigationItem id="template" href={templateHref} icon={<File />} label="TemplateComponent" />
           </>
         ) : (
           <NavigationItem id="login" icon={<File />} label="/login" />
@@ -68,17 +74,32 @@ export default function ExplorerFrame() {
       }}
     >
         <div className="flex w-full flex-col gap-6 px-4 pt-4 md:px-6">
-          <PageHeader
-            title={title}
-            breadcrumb={
-              <Breadcrumbs aria-label="Breadcrumb">
-                <Breadcrumb href="/explorer">Explorer</Breadcrumb>
-                <Breadcrumb>{nameLabel}</Breadcrumb>
-              </Breadcrumbs>
-            }
-          />
-          <MetricCards items={labels.map(label => ({ label, value: items.filter(item => item.classification === label).length, icon: isComponent ? <Folder /> : <File /> }))} />
-          <InventoryTable title={`All ${title}`} nameLabel={nameLabel} classificationLabel={isComponent ? "Category" : "Status"} emptyMessage={isComponent ? "No components indexed" : "No routes indexed"} items={items} />
+          {isTemplate ? (
+            <ComponentDetail
+              title="TemplateComponent"
+              description="Component template description"
+              breadcrumb={
+                <Breadcrumbs aria-label="Breadcrumb">
+                  <Breadcrumb href={views.component}>Component</Breadcrumb>
+                  <Breadcrumb>Template</Breadcrumb>
+                </Breadcrumbs>
+              }
+            />
+          ) : (
+            <>
+              <PageHeader
+                title={title}
+                breadcrumb={
+                  <Breadcrumbs aria-label="Breadcrumb">
+                    <Breadcrumb href="/explorer">Explorer</Breadcrumb>
+                    <Breadcrumb>{nameLabel}</Breadcrumb>
+                  </Breadcrumbs>
+                }
+              />
+              <MetricCards items={labels.map(label => ({ label, value: items.filter(item => item.classification === label).length, icon: isComponent ? <Folder /> : <File /> }))} />
+              <InventoryTable title={`All ${title}`} nameLabel={nameLabel} classificationLabel={isComponent ? "Category" : "Status"} emptyMessage={isComponent ? "No components indexed" : "No routes indexed"} items={items} />
+            </>
+          )}
         </div>
     </Layout>
   );
