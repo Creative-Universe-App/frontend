@@ -40,7 +40,7 @@ export default function ComponentDetail({ title, description, breadcrumb, previe
           {preview}
         </div>
       </section>
-      <Tabs aria-label="Component documentation" defaultSelectedKey="composition" styles={style({ width: "full" })}>
+      <Tabs aria-label="Component documentation" defaultSelectedKey="composition" styles={style({ width: "full", maxWidth: "full", minWidth: 0 })}>
         <div className="min-w-0 overflow-x-auto">
           <TabList>
             {tabs.map(tab => <Tab key={tab.id} id={tab.id}>{tab.label}</Tab>)}
@@ -48,7 +48,7 @@ export default function ComponentDetail({ title, description, breadcrumb, previe
         </div>
         {tabs.map(tab => (
           <TabPanel key={tab.id} id={tab.id}>
-            <div className="min-h-32 pt-4">{tabContent?.[tab.id]}</div>
+            <div className="min-h-32 w-full min-w-0 max-w-full pt-4">{tabContent?.[tab.id]}</div>
           </TabPanel>
         ))}
       </Tabs>
