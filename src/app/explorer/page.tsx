@@ -3,6 +3,7 @@ import { Layout } from "@/components/Layout";
 import { NavigationItem } from "@/components/AppSideNav";
 import Apps from "@react-spectrum/s2/icons/Apps";
 import File from "@react-spectrum/s2/icons/File";
+import "./explorer.css";
 
 export const metadata: Metadata = { title: "Explorer | Creative Universe" };
 
