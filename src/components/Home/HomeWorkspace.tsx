@@ -22,7 +22,7 @@ export default function HomeWorkspace({ role }: { role: HomeRole }) {
         <WorkspaceActions id={`${sectionId}-quick-actions`} title="Create a request" actions={workspace.actions} variant="compact" />
       )}
       {workspace.primary && (
-        <WorkspaceList id={`${sectionId}-primary`} {...workspace.primary} compact={isRequestWorkspace} previewLimit={isRequestWorkspace ? 3 : undefined} />
+        <WorkspaceList id={`${sectionId}-primary`} {...workspace.primary} compact={isRequestWorkspace} activeWork={role === "creative"} previewLimit={isRequestWorkspace ? 3 : undefined} />
       )}
       {operationalRole && <OperationalAttention role={operationalRole} items={operational} isCollapsible={false} />}
       <AttentionPanel headingId={`${sectionId}-attention`} items={attention} role={role} isCollapsible={false} />

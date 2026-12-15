@@ -21,7 +21,6 @@ const workspacePreviews = [
   { role: "leader", title: "SPV / Manager" },
   { role: "admin", title: "Admin" },
 ] as const;
-const previewStyle = style({ borderTopWidth: 1, borderStyle: "solid", borderColor: "gray-300" });
 const previewTitle = style({ font: "heading-lg" });
 
 function subscribeShowcase(listener: () => void) {
@@ -55,7 +54,7 @@ export default function Home({ role = "creative" }: { role?: HomeRole } = {}) {
             {role === "admin" ? (
               <div className="grid min-w-0 gap-10">
                 {workspacePreviews.map(({ role: previewRole, title }) => (
-                  <section key={previewRole} aria-labelledby={`home-workspace-${previewRole}`} className={`grid min-w-0 gap-4 pt-4 ${previewStyle}`}>
+                  <section key={previewRole} aria-labelledby={`home-workspace-${previewRole}`} className="grid min-w-0 gap-4 pt-4">
                     <h2 id={`home-workspace-${previewRole}`} className={previewTitle}>{title}</h2>
                     <HomeWorkspace role={previewRole} />
                   </section>
