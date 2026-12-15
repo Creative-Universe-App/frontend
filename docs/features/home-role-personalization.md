@@ -47,7 +47,7 @@ The Workflow variants are reusable, with role-appropriate metrics and data scope
 
 ## New requirement: operational attention
 
-Retain the approved Need Attention ListView for personal/actionable items. The user requested a separate operational section for leaders and administrators, inspired by the previous native Spectrum Card variant of Need Attention (commit d04187e500). That variant used a vertical stack of compact S tertiary Cards with title, description, href and 8px spacing.
+Use a neutral Need Attention list for personal/actionable items across roles. Each linked item has icon, text, and trailing action slots. The user requested a separate operational section for leaders and administrators, inspired by the previous native Spectrum Card variant of Need Attention (commit d04187e500). That variant used a vertical stack of compact S tertiary Cards with title, description, href and 8px spacing.
 
 Section name: Operational Attention. Use actionable cards for operational exception/queue summaries within the active role's authorization, distinct from showcase metrics and individual task notifications. Layout decision: retain the original vertical stack (one card per row), not a 2×2 grid. The initial size S baseline was refined to size M, compact density; see the refinement below. A standalone /playground/operational-attention preview is implemented for Leader and Admin, with native linked cards, title/description and trailing chevron. Queue counts and detail routes are mock previews. Operational Attention is integrated into the Leader and Admin Home previews; final design review is pending.
 
@@ -84,7 +84,7 @@ Follow product intent and access decisions through the [Main App knowledge note]
 
 - Trial desktop 7:5 personal workspace and compact horizontal AppShowcase (5:7 card ratio, existing interaction retained).
 - Internal six-column grid. Sections span six by default; at a 600px workspace container width, related attention/upcoming panels can occupy three columns. The document owns vertical scrolling. Below 1024px, the showcase stays unmounted.
-- Creative Agent: Active Work, Need Attention, Upcoming, Quick Actions and Quick Access. User: Quick Actions, My Requests, Need Attention, Upcoming and Quick Access. Leader/Admin: dashboard access, operational queues, individual actions, quick actions and access; Leader also gets Upcoming.
+- Creative Agent: Active Work, Need Attention, Upcoming and Shortcuts. Upcoming is a non-interactive schedule list with source and available schedule details. Shortcuts combines work actions and access links as compact icons that open their existing previews. User: Quick Actions, My Requests, Need Attention, Upcoming and Quick Access. Leader/Admin: dashboard access, operational queues, individual actions, quick actions and access; Leader also gets Upcoming.
 - Trial independent desktop disclosures with attention and operational queues initially expanded; Crea AI remains initially collapsed. Mobile retains static sections and prompt viewport behavior.
 - Current prototype has four selectable Home roles. Creative uses Designer example fixtures; Leader uses shared Design-safe scope. Actual SPV/Manager and production specialist content remains dependent on expanded role fixtures and permission contracts.
 - New workspace rows/actions open clearly labelled preview dialogs until the owning modules exist. No new business state, production permissions, or destination routes are implemented. All examples are mock data. Dashboard details remain outside Home.
@@ -102,9 +102,13 @@ The five variants remain available at `/playground/quick-actions`, including Cen
 
 The approved request layout pairs Quick Actions with My Requests below Greeting. The two request sections sit side by side when the workspace is at least 640px wide, with at least 352px for Quick Actions and a 24px gutter. Below that width, My Requests follows Quick Actions in one column. My Requests shows up to three compact rows with title, source module, and status. If more requests are available, View all requests opens the full fixture list in a dialog. On desktop, each Quick Actions tile includes one short description of the work. When the panels sit side by side, the tiles can grow from 112px up to 132px. The compact toolbar retains icon and label only. AppShowcase remains in the right-hand region on desktop. The other prototype roles retain their regular workspace sections.
 
+### User request shortcuts
+
+Create a request uses three equal-width interactive cards in one row, including on mobile. Each card shows a Spectrum icon, title, and supporting text and opens the existing request preview.
+
 ### User Need Attention review
 
-Need Attention occupies its own full-width row below Quick Actions and My Requests inside the left workspace. The review uses a neutral native Spectrum ListView with action-first labels and the related request name as context. Existing linked detail pages and the desktop disclosure remain in use. Hide the section when there are no actionable items.
+Need Attention occupies its own full-width row below Quick Actions and My Requests inside the left workspace. The review uses a neutral list with action-first labels and the related request name as context. Existing linked detail pages and the desktop disclosure remain in use. Hide the section when there are no actionable items.
 
 Home User shows at most four actionable items. Higher priority comes first. At the same priority, the earliest scheduled action appears first, followed by unscheduled items. The prototype uses fixture metadata for this ordering.
 

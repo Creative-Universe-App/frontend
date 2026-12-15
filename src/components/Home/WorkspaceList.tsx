@@ -6,19 +6,12 @@ import ChevronRight from "@react-spectrum/s2/icons/ChevronRight";
 import { iconStyle, style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { WorkspaceItem } from "./workspace.types";
 import ActiveWorkItem from "./ActiveWorkItem";
+import { workspaceRowStyle } from "./workspace.styles";
+import { getWorkspacePreviewDescription } from "./workspace.utils";
 
 const titleStyle = style({ font: "title", fontWeight: "medium", color: "heading" });
 const detailStyle = style({ font: "ui-sm", color: "gray-700" });
 const timeStyle = style({ font: "ui", fontWeight: "medium", color: "neutral" });
-const rowStyle = style<{ isHovered: boolean; isPressed: boolean; isFocusVisible: boolean }>({
-  backgroundColor: { default: "transparent", isHovered: "gray-100", isPressed: "gray-200" },
-  borderRadius: "default",
-  outlineColor: "focus-ring",
-  outlineWidth: 2,
-  outlineOffset: -2,
-  outlineStyle: { default: "none", isFocusVisible: "solid" },
-});
-
 interface WorkspaceListProps {
   id: string;
   title: string;
@@ -35,10 +28,10 @@ function WorkspaceRows({ items, compact, activeWork }: Pick<WorkspaceListProps, 
         activeWork ? <ActiveWorkItem key={item.id} item={item} /> : <li key={item.id}>
           <WorkspacePreview
             title={item.title}
-            description={[item.description, item.status, item.schedule && `${item.schedule.day}, ${item.schedule.time}`].filter(Boolean).join(" · ")}
+            description={getWorkspacePreviewDescription(item)}
             detail={item.detail}
           >
-            <AriaButton className={state => `flex w-full min-w-0 items-center gap-2 text-left ${compact ? "min-h-11 px-2 py-1" : "min-h-14 px-2 py-2"} ${rowStyle(state)}`}>
+            <AriaButton className={state => `flex w-full min-w-0 items-center gap-2 text-left ${compact ? "min-h-11 px-2 py-1" : "min-h-14 px-2 py-2"} ${workspaceRowStyle(state)}`}>
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <span className={style({ font: "ui", fontWeight: "medium" })}>{item.title}</span>
                 <span className={detailStyle}>

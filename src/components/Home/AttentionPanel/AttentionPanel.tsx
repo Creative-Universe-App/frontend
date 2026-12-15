@@ -26,7 +26,7 @@ export default function AttentionPanel({ items = attentionItems, role = "creativ
       isExpanded={isExpanded}
       onExpandedChange={onExpandedChange}
     >
-      <AttentionList items={items} isNeutral={role === "user"} />
+      <AttentionList items={items} headingId={headingId} />
     </AttentionDisclosure>
   );
 }
