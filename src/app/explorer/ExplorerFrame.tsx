@@ -5,6 +5,7 @@ import { Layout } from "@/components/Layout";
 import { NavigationItem, SideNavSectionDivider } from "@/components/AppSideNav";
 import { SideNav, SideNavSection } from "@react-spectrum/s2/SideNavPanel";
 import { SearchField } from "@react-spectrum/s2/SearchField";
+import { Breadcrumbs, Breadcrumb } from "@react-spectrum/s2/Breadcrumbs";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import Apps from "@react-spectrum/s2/icons/Apps";
 import File from "@react-spectrum/s2/icons/File";
@@ -52,7 +53,14 @@ export default function ExplorerFrame() {
         ),
       }}
     >
-      {null}
+      {view === "component" && (
+        <div className="w-full px-4 pt-4 md:px-6">
+          <Breadcrumbs aria-label="Breadcrumb">
+            <Breadcrumb href="/explorer">Explorer</Breadcrumb>
+            <Breadcrumb>Component</Breadcrumb>
+          </Breadcrumbs>
+        </div>
+      )}
     </Layout>
   );
 }
