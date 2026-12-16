@@ -31,14 +31,14 @@ Mock data dan simulasi diperbolehkan untuk kebutuhan validasi UI/UX.
 
 | Repository | Responsibility |
 |---|---|
-| [docs](https://github.com/Creative-Universe-App/docs) | Arah, keputusan bisnis dan arsitektur lintas repo, rujukan sumber dan bukti rilis. |
-| [frontend](https://github.com/Creative-Universe-App/frontend) | Aplikasi Next.js, prototipe UI/UX, design system, tipe konsumen dan dokumentasi teknis frontend. |
-| [backend](https://github.com/Creative-Universe-App/backend) | Aplikasi Laravel, kontrak API, otorisasi server, skema dan feature tests. |
-| [production](https://github.com/Creative-Universe-App/production) | Input, skrip dan manifest deployment. |
+| [docs](../../docs/) | Arah, keputusan bisnis dan arsitektur lintas repo, rujukan sumber dan bukti rilis. |
+| [frontend](../) | Aplikasi Next.js, prototipe UI/UX, design system, tipe konsumen dan dokumentasi teknis frontend. |
+| [backend](../../backend/) | Aplikasi Laravel, kontrak API, otorisasi server, skema dan feature tests. |
+| [production](../../production/) | Input, skrip dan manifest deployment. |
 
-Otoritas dokumen dan rujukan legacy mengikuti [peta migrasi](https://github.com/Creative-Universe-App/docs/blob/main/KNOWLEDGE_MIGRATION_PLAN.md#source-of-truth-per-jenis-klaim) dan pembagian repo pada [Architecture Baseline](https://github.com/Creative-Universe-App/docs/blob/main/ARCHITECTURE_BASELINE.md#1-keputusan-arsitektur-yang-disetujui). Repository pendukung dibaca sesuai akses dan hanya diubah bila tugas mencakup repo tersebut. Untuk kontrak yang berdampak pada frontend, tautkan bukti backend dan state UI pada revisi yang kompatibel.
+Otoritas dokumen dan rujukan legacy mengikuti [peta migrasi](../../docs/KNOWLEDGE_MIGRATION_PLAN.md#source-of-truth-per-jenis-klaim) dan pembagian repo pada [Architecture Baseline](../../docs/ARCHITECTURE_BASELINE.md#1-keputusan-arsitektur-yang-disetujui). Repository pendukung dibaca sesuai akses dan hanya diubah bila tugas mencakup repo tersebut. Untuk kontrak yang berdampak pada frontend, tautkan bukti backend dan state UI pada revisi yang kompatibel.
 
-Pengembangan frontend dan backend berjalan terpisah. Target rilis memakai static export dalam paket Laravel melalui pipeline eksternal. Status verifikasi dan cakupan produksi mengikuti [gerbang rilis](https://github.com/Creative-Universe-App/docs/blob/main/ARCHITECTURE_BASELINE.md#5-blocker-development-integrasi-dan-produksi).
+Pengembangan frontend dan backend berjalan terpisah. Target rilis memakai static export dalam paket Laravel melalui pipeline eksternal. Status verifikasi dan cakupan produksi mengikuti [gerbang rilis](../../docs/ARCHITECTURE_BASELINE.md#5-blocker-development-integrasi-dan-produksi).
 
 ## 4. Technology Architecture
 

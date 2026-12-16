@@ -32,7 +32,7 @@ Status: Approved, 2026-12-08. Prototype only.
 
 Home uses the role returned by the Laravel Portal session. Attention detail return actions return to Home for the signed-in account.
 
-The local Portal redirects guests from `/` to `/login`. Home uses prototype data for its role-specific views. The final product URLs and UI/API states follow [KD-07](https://github.com/Creative-Universe-App/docs/blob/main/OPEN_DECISIONS.md#kd-07--url-produk-dan-kontrak-uiapi). Existing conversation selection remains a view state at `/messages?conversation=...` to preserve the current interaction behavior. Temporary attention routes will be replaced by the owning module destinations when implemented.
+The local Portal redirects guests from `/` to `/login`. Home uses prototype data for its role-specific views. The final product URLs and UI/API states follow [KD-07](../../../docs/OPEN_DECISIONS.md#kd-07--url-produk-dan-kontrak-uiapi). Existing conversation selection remains a view state at `/messages?conversation=...` to preserve the current interaction behavior. Temporary attention routes will be replaced by the owning module destinations when implemented.
 
 Pada mobile (di bawah `md`), global Navbar tetap tampil pada conversation list dan disembunyikan ketika conversation thread aktif. Back action mengembalikan pengguna ke conversation list dan memulihkan Navbar. Pada `md` dan di atasnya, Navbar tetap tampil.
 

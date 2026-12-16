@@ -2,7 +2,7 @@
 
 Gunakan [setup frontend](README.md#development) dari root Git checkout frontend.
 Untuk environment bersama `docs`, `frontend`, dan `backend`, ikuti [checklist pilot
-Cloud](https://github.com/Creative-Universe-App/docs/blob/main/feasibility/CLOUD_ENVIRONMENT.md#checklist-pilot-codex-cloud).
+Cloud](../docs/feasibility/CLOUD_ENVIRONMENT.md#checklist-pilot-codex-cloud).
 Preview prototype berjalan mandiri dengan data sintetis.
 
 1. Periksa remote, SHA, status Git, dan proses Next dari checkout ini. Gunakan port
@@ -31,6 +31,6 @@ Preview prototype berjalan mandiri dengan data sintetis.
    ulangi langkah restart. Catat apakah pengujian melalui loopback atau gateway.
 5. Hapus port dari HTTP Previews dan hentikan server milik task setelah selesai.
 
-Laporan hasil pilot Cloud berada di [Cloud Environment](https://github.com/Creative-Universe-App/docs/blob/main/feasibility/CLOUD_ENVIRONMENT.md).
+Laporan hasil pilot Cloud berada di [Cloud Environment](../docs/feasibility/CLOUD_ENVIRONMENT.md).
 [OpenAI HTTP Previews](https://learn.chatgpt.com/docs/environments/cloud-environments#preview-an-app-or-connect-over-ssh) ·
 [Next.js allowedDevOrigins](https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins)

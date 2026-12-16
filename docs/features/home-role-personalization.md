@@ -82,7 +82,7 @@ Decision reference: [DD-037 Mobile Home Static Sections](../decisions/DD-037-mob
 
 This section records prior design explorations and approved component treatments. Use the current review section above for the composition in this checkout.
 
-Follow product intent and access decisions through the [Main App knowledge note](https://github.com/Creative-Universe-App/docs/blob/main/knowledge/main-app.md).
+Follow product intent and access decisions through the [Main App knowledge note](../../../docs/knowledge/main-app.md).
 
 - Trial desktop 7:5 personal workspace and compact horizontal AppShowcase (5:7 card ratio, existing interaction retained).
 - Internal six-column grid. Sections span six by default; at a 600px workspace container width, related attention/upcoming panels can occupy three columns. The document owns vertical scrolling. Below 1024px, the showcase stays unmounted.
