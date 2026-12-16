@@ -1,5 +1,5 @@
-# Onboarding prototype
+# Portal onboarding
 
-`/onboarding` presents a welcome step followed by name, division, and WhatsApp. The Creative selection opens `/onboarding/status`; other prototype divisions open the existing prototype Home at `/`. The waiting view contains no cancellation or division change action and offers a return to login.
+`/onboarding` loads the current state, reference name, and active department catalog from `GET /api/portal/onboarding`. The form posts the name, department code, and international WhatsApp number with the Portal CSRF token. Field validation errors return the user to the relevant step.
 
-This is a frontend-only prototype. Login, identity prefill, profile persistence, authorization, real approval status, and live approval or rejection updates are not connected. The division list uses existing prototype fixtures and is not an authoritative company catalogue. The project-notes onboarding documents include a draft view and differing historical accounts of Doran name prefill; the standalone prototype starts with an empty name.
+Laravel persists the submission and determines the destination. `completed` goes to Home (`/`). `pending` opens `/onboarding/status`, which refreshes the status every 15 seconds while pending and responds to approval, rejection, and expired sessions. The component playground uses local preview data.

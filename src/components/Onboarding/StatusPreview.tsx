@@ -3,5 +3,5 @@
 import Status from "./Status";
 
 export default function StatusPreview() {
-  return <Status />;
+  return <Status preview />;
 }

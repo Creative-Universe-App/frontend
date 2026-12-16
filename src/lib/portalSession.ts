@@ -10,3 +10,20 @@ export async function portalCsrfToken(): Promise<string> {
   }
   return decodeURIComponent(cookie.slice(prefix.length));
 }
+
+export type OnboardingDepartment = { code: string; name: string };
+
+type OnboardingStatus =
+  | { state: "onboarding_required"; name: string | null; departments: OnboardingDepartment[] }
+  | { state: "pending" | "completed" | "rejected" | "sign_in" };
+
+export async function getOnboardingStatus(signal: AbortSignal): Promise<OnboardingStatus> {
+  const response = await fetch("/api/portal/onboarding", {
+    headers: { Accept: "application/json" },
+    cache: "no-store",
+    signal,
+  });
+  if (response.status === 401 || response.status === 403) return { state: "sign_in" };
+  if (!response.ok) throw new Error("Could not load onboarding.");
+  return response.json();
+}

@@ -7,8 +7,8 @@ port with the Portal login development profile enabled.
 `/login` bootstraps Laravel CSRF, submits the username and password, and uses
 the session cookie issued by Laravel. An account with completed onboarding
 goes to `/`. An account that needs onboarding goes to `/onboarding`, and an
-account awaiting approval goes to `/onboarding/status`. Those pages still use
-their existing frontend data. The component playground does not submit credentials.
+account awaiting approval goes to `/onboarding/status`. Both pages use the
+[Laravel onboarding API](onboarding.md). The component playground does not submit credentials.
 
 **Sign out** in the navbar Account menu revokes the current Laravel device
 session and returns to `/login`. An expired session also returns to `/login`.
