@@ -77,10 +77,10 @@ frontend/
 | [Agent Instructions](AGENTS.md) | Guidelines for AI-assisted development |
 | [Frontend DevTools](.agents/skills/frontend-devtools/SKILL.md) | Browser inspection, debugging, and runtime validation using Chrome DevTools MCP |
 | [Cloud Preview](CLOUD_PREVIEW.md) | Repository-local preview procedure |
-| [Knowledge Base](https://github.com/Creative-Universe-App/docs) | Product requirements, open decisions, integration evidence, and release gates |
+| [Knowledge Base](../docs/README.md) | Product requirements, open decisions, integration evidence, and release gates |
 
-Start with [Agent Instructions](AGENTS.md) and open the references for the scope of the change. For UI/API changes, link the matching backend contract and tests. Record validation and documentation impact in the PR or handoff. [Shared workflow](https://github.com/Creative-Universe-App/docs/blob/main/GOVERNANCE.md)
+Start with [Agent Instructions](AGENTS.md) and open the references for the scope of the change. For UI/API changes, link the matching backend contract and tests. Record validation and documentation impact in the PR or handoff. [Shared workflow](../docs/GOVERNANCE.md)
 
 ## Deployment
 
-Preview deployments use Vercel. The unified release and static export gates are tracked in the [Architecture Baseline](https://github.com/Creative-Universe-App/docs/blob/main/ARCHITECTURE_BASELINE.md#5-blocker-development-integrasi-dan-produksi).
+Preview deployments use Vercel. The unified release and static export gates are tracked in the [Architecture Baseline](../docs/ARCHITECTURE_BASELINE.md#5-blocker-development-integrasi-dan-produksi).

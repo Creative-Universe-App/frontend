@@ -4,7 +4,7 @@ Repo frontend memiliki UI/UX Next.js, navigasi, design system, komponen dan tipe
 
 ## Pintu masuk tugas
 
-Ikuti [tata kelola bersama](https://github.com/Creative-Universe-App/docs/blob/main/GOVERNANCE.md) untuk discovery, sinkronisasi Git, Definition of Done, dan koordinasi lintas repo. Gunakan source, public exports, dan konfigurasi aktual pada branch kerja.
+Ikuti [tata kelola bersama](../docs/GOVERNANCE.md) untuk discovery, sinkronisasi Git, Definition of Done, dan koordinasi lintas repo. Gunakan source, public exports, dan konfigurasi aktual pada checkout lokal.
 
 | Tugas | Pintu masuk |
 |---|---|
@@ -14,7 +14,7 @@ Ikuti [tata kelola bersama](https://github.com/Creative-Universe-App/docs/blob/m
 | Catatan kerja komponen | [Component Notes Workflow](component-notes/WORKFLOW.md) dan note yang terkait. |
 | Build atau preview | [Perintah development](README.md#development) dan [panduan preview](CLOUD_PREVIEW.md) sesuai kebutuhan. |
 | Audit Spectrum atau lookup API Adobe | [Adobe AI Tooling](docs/system/DESIGN_SYSTEM.md#9-adobe-ai-tooling), setelah Registry dan Guidelines yang relevan. |
-| Perilaku bisnis, otorisasi, atau kontrak UI/API | [Alur produk](https://github.com/Creative-Universe-App/docs/blob/main/README.md#alur-produk), lalu satu note atau keputusan yang berlaku dan [pintu masuk API backend](https://github.com/Creative-Universe-App/backend/blob/main/README.md#pintu-masuk-api-dan-tes) untuk semantik konsumen. |
+| Perilaku bisnis, otorisasi, atau kontrak UI/API | [Alur produk](../docs/README.md#alur-produk), lalu satu note atau keputusan yang berlaku dan [pintu masuk API backend](../backend/README.md#pintu-masuk-api-dan-tes) untuk semantik konsumen. |
 
 Ikuti Spectrum-first Hybrid Styling Architecture. Utamakan native Spectrum 2, Spectrum AI untuk UI AI, dan React Aria untuk komponen custom yang aksesibel. Gunakan kembali komponen dan ikuti pedoman Atomic Design, parent-child ownership, colocation, semantik nama, dan kepemilikan styling. Pertahankan konfigurasi build/styling yang sudah disetujui. Perubahan standar desain yang disetujui dan penambahan dependency memerlukan persetujuan Project Owner. Untuk lookup Adobe, gunakan referensi resmi atau resource yang sudah tersedia sesuai [panduan tooling](docs/system/DESIGN_SYSTEM.md#9-adobe-ai-tooling).
 
