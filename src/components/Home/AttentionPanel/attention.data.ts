@@ -1,4 +1,3 @@
-import type { HomeRole } from "../home.types";
 import type { AttentionItemData } from "./attention.types";
 
 export const attentionItems = [
@@ -34,21 +33,9 @@ export function getUserAttentionPreview(items: readonly AttentionItemData[]) {
     .slice(0, 4);
 }
 
-const attentionRoleGroups = [
-  { items: attentionItems, role: "creative" },
-  { items: roleAttentionItems.user, role: "user" },
-  { items: roleAttentionItems.leader, role: "leader" },
-  { items: roleAttentionItems.admin, role: "admin" },
-] as const satisfies readonly { items: readonly AttentionItemData[]; role: HomeRole }[];
-
-type AttentionFixture = (typeof attentionRoleGroups)[number]["items"][number];
-
-export const allAttentionItems = attentionRoleGroups.flatMap<AttentionFixture>(
-  ({ items }) => items
-);
-
-export function getAttentionRole(id: string) {
-  return attentionRoleGroups.find(({ items }) =>
-    items.some(item => item.id === id)
-  )?.role ?? "creative";
-}
+export const allAttentionItems = [
+  ...attentionItems,
+  ...roleAttentionItems.user,
+  ...roleAttentionItems.leader,
+  ...roleAttentionItems.admin,
+];

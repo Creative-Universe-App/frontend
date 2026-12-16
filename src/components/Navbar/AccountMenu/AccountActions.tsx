@@ -2,7 +2,6 @@ import { Menu, MenuItem, MenuSection, Text } from "@react-spectrum/s2/Menu";
 import User from "@react-spectrum/s2/icons/User";
 import Settings from "@react-spectrum/s2/icons/Settings";
 import type { AccountAction } from "./account.types";
-import ChevronRight from "@react-spectrum/s2/icons/ChevronRight";
 import { Divider } from "@react-spectrum/s2/Divider";
 import ThemeSwitch from "./ThemeSwitch";
 import AccountActionItem from "./AccountActionItem";
@@ -20,7 +19,6 @@ type AccountActionsProps =
 const actions = [
   { key: "profile", label: "My profile" },
   { key: "settings", label: "Settings" },
-  { key: "switch-role", label: "Switch Role" },
   { key: "help", label: "Help & support" },
 ] as const satisfies readonly { key: AccountAction; label: string }[];
 
@@ -40,7 +38,6 @@ export default function AccountActions(props: AccountActionsProps) {
                   variant="action"
                   action={key}
                   label={label}
-                  trailing={key === "switch-role" ? <ChevronRight aria-hidden="true" /> : undefined}
                   onAction={onAction}
                 />
               </li>
@@ -76,7 +73,6 @@ export default function AccountActions(props: AccountActionsProps) {
       </MenuSection>
 
       <MenuSection aria-label="Other actions">
-        <MenuItem id={"switch-role" satisfies AccountAction}>Switch Role</MenuItem>
         <MenuItem id={"help" satisfies AccountAction}>Help &amp; support</MenuItem>
 
         <MenuItem id={"sign-out" satisfies AccountAction}>Sign out</MenuItem>

@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
       throw new Error("CU_LOCAL_LOGIN_ORIGIN must be an HTTP loopback origin with a port.");
     }
 
-    return ["csrf", "login", "logout"].map((action) => ({
+    return ["csrf", "login", "logout", "session"].map((action) => ({
       source: `/api/portal/${action}`,
       destination: `${origin}/api/portal/${action}`,
     }));

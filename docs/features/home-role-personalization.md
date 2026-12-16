@@ -5,7 +5,7 @@ Date: 2026-12-08.
 
 ## Current Home Workspace
 
-Home at `/` renders one workspace below the Crea AI button, using the active role's sections, order, and prototype data. Account Menu → Switch Role updates the workspace in place. On desktop, Home uses a 4:8 width ratio for the workspace and the role-specific showcase, with a 64px gap between them. Below 1024px, the workspace stacks in a single column and the showcase is unmounted. The Crea AI button opens `/crea-ai`. [Home source](../../src/components/Home/Home.tsx) · [DD-005](../decisions/DD-005-role-based-home.md)
+Home at `/` renders one workspace below the Crea AI button, using the role from the Laravel session to choose its prototype content. On desktop, Home uses a 4:8 width ratio for the workspace and the role-specific showcase, with a 64px gap between them. Below 1024px, the workspace stacks in a single column and the showcase is unmounted. The Crea AI button opens `/crea-ai`. [Home source](../../src/components/Home/Home.tsx) · [DD-005](../decisions/DD-005-role-based-home.md)
 
 Greeting uses native Spectrum heading, body, and detail presets. The date, greeting title, and identity use 2px gaps on all viewports, with title wrapping on mobile. The Crea AI action row sits 32px above the first workspace section.
 
@@ -58,7 +58,7 @@ Visibility rule: Operational Attention is an exception-driven attention feed, no
 ## Role-specific Home and prototype navigation
 
 - `/` is the single Home route for all four roles: Creative Agent, User, SPV/Manager (Leader), and Admin.
-- First access to Home requires a native Spectrum 2 role selection dialog. The selected role is stored in sessionStorage for the current tab; Account Menu → Switch Role reopens the dialog.
+- Home uses the signed-in account's role. Sign in with a different local account to preview another workspace.
 - Home retains the existing role-specific configuration and shared composition. User sees Work Requests first; Leader sees Team Workflow first; Admin sees Admin Dashboard first; Creative Agent keeps the baseline workflow.
 - Personal attention details live at `/attention/[id]`; operational queue details remain at `/operational-attention/[id]`. Back to Home restores the fixture's originating role, including for direct links. These destinations are temporary until their owning product modules exist.
 - Component-only previews live under `/playground`. Login, Messages, and Notifications retain their application routes.

@@ -4,7 +4,7 @@ Status: Approved, 2026-12-08. Prototype only.
 
 | Route | Responsibility |
 |---|---|
-| `/` | Shared role-based Home and initial role selection |
+| `/` | Shared Home based on the signed-in Portal account's role |
 | `/login` | Login interface simulation |
 | `/onboarding` and `/onboarding/status` | Prototype profile setup and approval status |
 | `/account` | My Profile, read-only identity and account information |
@@ -30,9 +30,9 @@ Status: Approved, 2026-12-08. Prototype only.
 | `/playground/showcase-card` | Showcase card preview |
 | `/playground/operational-attention` | Operational attention preview |
 
-The role selection dialog uses Spectrum 2 Dialog and RadioGroup. The active role is stored in sessionStorage; if storage is unavailable, in-memory selection remains usable until reload. Account Menu → Switch Role reopens selection and returns to Home after confirmation. Attention detail return actions restore their fixture role.
+Home uses the role returned by the Laravel Portal session. Attention detail return actions return to Home for the signed-in account.
 
-No authentication, permissions, role-specific data authorization, or production sessions are introduced. The product wireframe proposes login at `/` for guests and Home at `/home` for active accounts. The final product URLs and UI/API states follow [KD-07](https://github.com/Creative-Universe-App/docs/blob/main/OPEN_DECISIONS.md#kd-07--url-produk-dan-kontrak-uiapi). Existing conversation selection remains a view state at `/messages?conversation=...` to preserve the current interaction behavior. Temporary attention routes will be replaced by the owning module destinations when implemented.
+The local Portal redirects guests from `/` to `/login`. Home uses prototype data for its role-specific views. The final product URLs and UI/API states follow [KD-07](https://github.com/Creative-Universe-App/docs/blob/main/OPEN_DECISIONS.md#kd-07--url-produk-dan-kontrak-uiapi). Existing conversation selection remains a view state at `/messages?conversation=...` to preserve the current interaction behavior. Temporary attention routes will be replaced by the owning module destinations when implemented.
 
 Pada mobile (di bawah `md`), global Navbar tetap tampil pada conversation list dan disembunyikan ketika conversation thread aktif. Back action mengembalikan pengguna ke conversation list dan memulihkan Navbar. Pada `md` dan di atasnya, Navbar tetap tampil.
 

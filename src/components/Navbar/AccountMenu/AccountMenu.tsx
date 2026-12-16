@@ -59,7 +59,7 @@ export default function AccountMenu({
   const name = nameOverride ?? account.name;
   const email = emailOverride ?? account.email ?? account.username;
   const avatarSrc = avatarOverride ?? getAccountAvatar(name, account.avatarSrc);
-  const { role, openRoleSelection } = usePrototypeRole();
+  const { role } = usePrototypeRole();
 
   async function signOut() {
     if (signingOut.current) return;
@@ -81,10 +81,6 @@ export default function AccountMenu({
   }
 
   function handleAccountAction(key: AccountAction) {
-    if (key === "switch-role") {
-      openRoleSelection();
-      return;
-    }
     if (onAccountAction) {
       onAccountAction(key);
       return;
