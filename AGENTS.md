@@ -6,6 +6,8 @@ Repo frontend memiliki UI/UX Next.js, navigasi, design system, komponen dan tipe
 
 Ikuti [tata kelola bersama](../docs/GOVERNANCE.md) untuk discovery, sinkronisasi Git, Definition of Done, dan koordinasi lintas repo. Gunakan source, public exports, dan konfigurasi aktual pada checkout lokal.
 
+Untuk tugas lintas repo, baca instruksi repo lokal yang terkait. [Instruksi backend](../backend/AGENTS.md) · [Instruksi docs](../docs/AGENTS.md)
+
 | Tugas | Pintu masuk |
 |---|---|
 | Komponen atau modul bersama | Baca bagian yang relevan di [Component Registry](docs/system/COMPONENT_REGISTRY.md) dan [Component Guidelines](docs/system/COMPONENT_GUIDELINES.md) sebelum mengubah modul. Ikuti reference implementation di guidelines untuk perubahan yang sebanding. |
