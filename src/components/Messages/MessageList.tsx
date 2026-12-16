@@ -11,7 +11,7 @@ interface MessageListProps {
 }
 
 export default function MessageList({ items, onOpen, isPreview = false, isGroupedPreview = false }: MessageListProps) {
-  if (!items.length) return <MessageEmptyState />;
+  if (!items.length) return <MessageEmptyState message={isGroupedPreview ? "No unread messages." : undefined} />;
 
   if (isGroupedPreview) {
     // Prototype conversation ages are display labels, not calendar timestamps.

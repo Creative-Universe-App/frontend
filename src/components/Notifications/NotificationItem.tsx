@@ -16,6 +16,7 @@ interface NotificationItemProps {
   item: Notification;
   useReferenceAssets: boolean;
   usePageTypography?: boolean;
+  showReadStatus?: boolean;
   isCompact: boolean;
   onToggleRead: (id: string) => void;
   onDismiss: (id: string) => void;
@@ -39,7 +40,7 @@ const pageTime = style({ font: "detail-sm", color: "neutral-subdued" });
 const actionsStyle = style({display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0});
 const previewStyle = style({marginTop: 12});
 
-function NotificationItem({item, useReferenceAssets, isCompact, usePageTypography = false, onToggleRead, onDismiss}: NotificationItemProps) {
+function NotificationItem({item, useReferenceAssets, isCompact, usePageTypography = false, showReadStatus = true, onToggleRead, onDismiss}: NotificationItemProps) {
   const project = item.project;
   const isExpandable = project !== undefined;
   const notificationType = isExpandable ? "expandable" : "standard";
@@ -49,10 +50,10 @@ function NotificationItem({item, useReferenceAssets, isCompact, usePageTypograph
   const containerId = `notificationContainer_${item.id}_${previewId}`;
   const actionSize = isCompact ? "S" : "M";
   const readStatus = item.isRead ? "Read" : "Unread";
-  const stateStyle = item.isRead
+  const stateStyle = !showReadStatus || item.isRead
     ? readStyle
     : unreadStyle;
-  const unreadEmphasis = item.isRead ? undefined : unreadText;
+  const unreadEmphasis = showReadStatus && !item.isRead ? unreadText : undefined;
   const reference = isCompact && useReferenceAssets ? item.mobileReference : undefined;
   const displayName = reference?.name ?? item.name;
   const displayMessage = reference?.message ?? item.message;
@@ -114,7 +115,7 @@ function NotificationItem({item, useReferenceAssets, isCompact, usePageTypograph
               <p className={usePageTypography ? pageTime : timeStyle}>{item.time}</p>
             </>
           )}
-          {!isCompact && <span role="status" className="sr-only">{displayName}: {readStatus}</span>}
+          {!isCompact && showReadStatus && <span role="status" className="sr-only">{displayName}: {readStatus}</span>}
         </div>
         <div className={isCompact ? `morediv ${styles.actions}` : actionsStyle}>
           {isCompact ? <div role="none"><div>{actions}</div></div> : actions}
@@ -155,10 +156,10 @@ function NotificationItem({item, useReferenceAssets, isCompact, usePageTypograph
         id={containerId}
         className={`notification-container ${styles.container} ${stateStyle}`}
         data-notification-type={notificationType}
-        data-read={item.isRead}
+        data-read={showReadStatus ? item.isRead : undefined}
         data-expanded={isExpanded}
         tabIndex={0}
-        aria-label={`${displayName} ${displayMessage} ${item.time}, ${readStatus}`}>
+        aria-label={`${displayName} ${displayMessage} ${item.time}${showReadStatus ? `, ${readStatus}` : ""}`}>
         <div className={`${isExpandable ? "multiple-icons-timeline multiple-icons-timeline-on-mobile" : "notification-timeline"} ${styles.timeline}`}>
           {content}
         </div>

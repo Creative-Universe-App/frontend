@@ -39,7 +39,7 @@ export default function NotificationList({items, onToggleRead, onDismiss, isPrev
 
   return (
     <div className={isPreview ? previewList : fullList}>
-      {groups.length === 0 ? <NotificationEmptyState /> : groups.map(group => (
+      {groups.length === 0 ? <NotificationEmptyState message={isPreview ? "No unread notifications." : undefined} /> : groups.map(group => (
         <NotificationGroup key={group.title} title={group.title}
           items={group.items} isPreview={isPreview} isCompact={isCompact}
           onToggleRead={onToggleRead} onDismiss={onDismiss} />

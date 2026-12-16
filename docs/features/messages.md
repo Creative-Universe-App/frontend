@@ -8,6 +8,8 @@ Status: Existing design decisions approved; route organization refactor implemen
 
 MessagesPage owns the full Container (one main landmark), the desktop conversation list with a responsive width of 320–380px, and the fluid thread workspace. It also controls responsive visibility and the empty state. ConversationList and Thread private subfolders follow feature ownership. The conversation content uses shared PageHeader, ConversationFilters, ConversationList and ComposeDialog. MessageMenu uses its own preview MessageList; both surfaces share MessageItem and MessagesProvider.
 
+The navbar popover and drawer show up to 15 unread conversations without per-conversation unread styling or dots. Opening a conversation marks it as read and opens it on the Messages page, where the full conversation list remains available.
+
 Static Spectrum declarations are named in owning components, and composer button overrides are colocated in a CSS Module. VisualViewport dimensions, swipe offsets and textarea sizing remain runtime measurements. No state contract, feature behavior, route URLs or dependency changes are intended.
 
 ## Image messages

@@ -24,12 +24,6 @@
   font-weight: 400;
 }
 
-.container[data-read="false"] .sender,
-.container[data-read="false"] .preview {
-  font-family: "AdobeClean-Bold", "Adobe Clean", adobe-clean, adobe-clean-spectrum-vf, sans-serif;
-  font-weight: 700;
-}
-
 .meta {
   display: flex;
   flex: 0 0 auto;
@@ -46,20 +40,6 @@
   color: light-dark(#6e6e6e, currentColor);
 }
 
-.unreadIndicator {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  min-height: 18px;
-}
-
-.container .unreadIndicator .unreadDot {
-  box-sizing: border-box;
-  width: 6px;
-  height: 6px;
-  flex: 0 0 6px;
-  padding: 0;
-}
 .compactMetadata {
   /* The desktop action button occupies the metadata column while visible. */
   :global([data-desktop-actions]:hover) &,

@@ -52,7 +52,7 @@
     height: 1.25rem;
   }
 
-  /* Anchor the native numeric badge's center 2px inside the icon's
+  /* Anchor the native badge's center 2px inside the icon's
      upper end corner, rather than offsetting by the badge's own width.
      Reset the native absolute grid placement to use the button box. */
   .root :global(.navbar-utilities) > button > :global(.navbar-badge) {

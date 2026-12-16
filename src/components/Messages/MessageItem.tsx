@@ -72,10 +72,9 @@ export default function MessageItem({ item, onOpen, isSelected = false, showPin 
     return (
       <ListItemContainer as="button"
         className={`message-container ${styles.container}`}
-        aria-label={`${item.name}, ${item.isRead ? "Read" : "Unread"}, ${item.time}, ${item.preview}`}
+        aria-label={`${item.name}, ${item.time}, ${item.preview}`}
         onPress={onOpen}
         data-conversation-id={item.id}
-        data-read={item.isRead}
       >
         <ListItemAvatar variant="default" src={item.avatarSrc} />
         <span className={`message-body ${styles.body}`}>
@@ -84,11 +83,6 @@ export default function MessageItem({ item, onOpen, isSelected = false, showPin 
         </span>
         <span className={`message-meta ${styles.meta}`}>
           <span className={`message-time ${styles.time}`}>{item.time}</span>
-          {!item.isRead && (
-            <span className={`message-unread-indicator ${styles.unreadIndicator}`} aria-hidden="true">
-              <NotificationBadge UNSAFE_className={`message-unread-dot ${styles.unreadDot}`} />
-            </span>
-          )}
         </span>
       </ListItemContainer>
     );

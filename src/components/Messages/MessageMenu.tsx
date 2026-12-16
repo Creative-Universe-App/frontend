@@ -28,7 +28,8 @@ export default function MessageMenu({ onPress }: MessageMenuProps) {
   const router = useRouter();
   const { conversations, markRead } = useMessages();
   const [isOpen, setOpen] = useState(false);
-  const unreadCount = conversations.filter(item => !item.isRead).length;
+  const unreadConversations = conversations.filter(item => !item.isRead);
+  const unreadCount = unreadConversations.length;
 
   function openConversation(id: string) {
     markRead(id);
@@ -44,7 +45,7 @@ export default function MessageMenu({ onPress }: MessageMenuProps) {
       <TooltipTrigger placement="bottom">
         <ActionButton size="M" isQuiet aria-label={`Messages, ${unreadCount} unread`}>
           <Email />
-          {unreadCount > 0 && <NotificationBadge value={unreadCount} UNSAFE_className="navbar-badge" />}
+          {unreadCount > 0 && <NotificationBadge UNSAFE_className="navbar-badge" />}
         </ActionButton>
         <Tooltip>Messages</Tooltip>
       </TooltipTrigger>
@@ -57,7 +58,7 @@ export default function MessageMenu({ onPress }: MessageMenuProps) {
         modalClassName="message-drawer"
         dialogClassName="message-menu message-content"
       >
-        <MessageList items={conversations.slice(0, PREVIEW_LIMIT)} onOpen={openConversation} isGroupedPreview />
+        <MessageList items={unreadConversations.slice(0, PREVIEW_LIMIT)} onOpen={openConversation} isGroupedPreview />
       </ResponsiveDrawer>
     </DialogTrigger>
   );

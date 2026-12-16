@@ -18,7 +18,7 @@ const pageHeading = style({ font: "heading-sm" });
 export default function NotificationGroup({title, items, isPreview, isCompact, onToggleRead, onDismiss}: NotificationGroupProps) {
   if (!items.length) return null;
   const content = items.map(item => (
-    <NotificationItem key={item.id} item={item} useReferenceAssets={isPreview} isCompact={isCompact} usePageTypography={!isPreview} onToggleRead={onToggleRead} onDismiss={onDismiss} />
+    <NotificationItem key={item.id} item={item} useReferenceAssets={isPreview} isCompact={isCompact} usePageTypography={!isPreview} showReadStatus={!isPreview} onToggleRead={onToggleRead} onDismiss={onDismiss} />
   ));
 
   if (isPreview && isCompact) {
