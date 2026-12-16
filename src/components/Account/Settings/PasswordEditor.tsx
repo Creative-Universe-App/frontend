@@ -3,30 +3,38 @@ import { Button, ButtonGroup, Content, Dialog, DialogTrigger, Heading } from "@r
 import { Form } from "@react-spectrum/s2/Form";
 import { TextField } from "@react-spectrum/s2/TextField";
 import { ToastQueue } from "@react-spectrum/s2/Toast";
-import { demoPassword } from "@/providers/prototypeAccount";
 import { fieldWidth, mutedText } from "../account.styles";
 import css from "./PasswordEditor.module.css";
 
 const description = `mb-4 ${mutedText}`;
 
-function PasswordForm({ close, onChange }: { close: () => void; onChange: (current: string, replacement: string) => boolean }) {
+function PasswordForm({ close, onChange }: { close: () => void; onChange: (current: string, replacement: string) => Promise<void> }) {
   const [current, setCurrent] = useState("");
   const [replacement, setReplacement] = useState("");
   const [confirmation, setConfirmation] = useState("");
   const [error, setError] = useState<{ field: "current" | "replacement" | "confirmation"; message: string }>();
 
-  function save(event: FormEvent<HTMLFormElement>) {
+  const [pending, setPending] = useState(false);
+
+  async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (replacement.length < 6 || replacement === current) {
-      setError({ field: "replacement", message: "Use a different password with at least 6 characters." });
+    if (pending) return;
+    if (new TextEncoder().encode(replacement).length < 12 || replacement === current) {
+      setError({ field: "replacement", message: "Use a different password with at least 12 bytes." });
     } else if (replacement !== confirmation) {
       setError({ field: "confirmation", message: "Confirmation must match the new password." });
-    } else if (!onChange(current, replacement)) {
-      setError({ field: "current", message: "The current password is incorrect." });
     } else {
-      close();
-      ToastQueue.positive("Password changed. Other device sessions have been ended.");
+      setPending(true);
+      try {
+        await onChange(current, replacement);
+        close();
+        ToastQueue.positive("Password changed. Sign in again to continue.");
+      } catch (error) {
+        setError({ field: "current", message: error instanceof Error ? error.message : "Password could not be changed." });
+      } finally {
+        setPending(false);
+      }
     }
   }
 
@@ -34,7 +42,7 @@ function PasswordForm({ close, onChange }: { close: () => void; onChange: (curre
     <>
       <Heading slot="title">Change password</Heading>
       <Content>
-        <p className={description}>The demo account initial password is <code>{demoPassword}</code>. Other device sessions will end after the change.</p>
+        <p className={description}>All sessions will end after you change your password.</p>
         <Form id="change-account-password" validationBehavior="aria" onSubmit={save}>
           <TextField label="Current password" type="password" autoComplete="current-password" value={current} autoFocus isRequired styles={fieldWidth}
             onChange={value => { setCurrent(value); setError(undefined); }} isInvalid={error?.field === "current"} errorMessage={error?.field === "current" ? error.message : undefined} />
@@ -46,13 +54,13 @@ function PasswordForm({ close, onChange }: { close: () => void; onChange: (curre
       </Content>
       <ButtonGroup>
         <Button variant="secondary" onPress={close}>Cancel</Button>
-        <Button type="submit" form="change-account-password" variant="accent">Save password</Button>
+        <Button type="submit" form="change-account-password" variant="accent" isPending={pending}>Save password</Button>
       </ButtonGroup>
     </>
   );
 }
 
-export default function PasswordEditor({ onChange }: { onChange: (current: string, replacement: string) => boolean }) {
+export default function PasswordEditor({ onChange }: { onChange: (current: string, replacement: string) => Promise<void> }) {
   return (
     <DialogTrigger>
       <Button variant="secondary" fillStyle="outline" UNSAFE_className={css.outlineButton} aria-label="Change password">Change</Button>

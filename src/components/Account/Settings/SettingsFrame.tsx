@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { NavigationItem } from "@/components/AppSideNav";
 import { Layout } from "@/components/Layout";
+import AccountData from "../AccountData";
 import Settings from "./Settings";
 import { getSettingsSection, getSettingsSectionHref, settingsSections } from "./settings.config";
 
@@ -25,7 +26,7 @@ export default function SettingsFrame() {
       </>,
     }}>
       <div lang="en" className={content}>
-        <Settings section={section} />
+        <AccountData section={section}><Settings section={section} /></AccountData>
       </div>
     </Layout>
   );

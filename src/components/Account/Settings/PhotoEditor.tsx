@@ -27,11 +27,11 @@ function readPhoto(file: File) {
 interface PhotoEditorProps {
   name: string;
   source: string | null;
-  onSave: (source: string | null) => void;
+  onSave: (file: File | null) => Promise<void>;
 }
 
 export default function PhotoEditor({ name, source, onSave }: PhotoEditorProps) {
-  const [preview, setPreview] = useState<string | null>(null);
+  const [preview, setPreview] = useState<{ file: File; url: string } | null>(null);
   const [error, setError] = useState("");
   const [isReading, setReading] = useState(false);
 
@@ -51,7 +51,7 @@ export default function PhotoEditor({ name, source, onSave }: PhotoEditorProps) 
       const image = new Image();
       image.src = data;
       await image.decode();
-      setPreview(data);
+      setPreview({ file, url: data });
     } catch {
       setError("This photo could not be opened. Try another file.");
     } finally {
@@ -59,16 +59,24 @@ export default function PhotoEditor({ name, source, onSave }: PhotoEditorProps) 
     }
   }
 
-  function savePhoto(value: string | null) {
-    onSave(value);
-    setPreview(null);
+  async function savePhoto(file: File | null) {
+    if (isReading) return;
+    setReading(true);
     setError("");
-    ToastQueue.positive(value ? "Profile photo saved." : "Profile photo removed.");
+    try {
+      await onSave(file);
+      setPreview(null);
+      ToastQueue.positive(file ? "Profile photo saved." : "Profile photo removed.");
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "Profile photo could not be saved.");
+    } finally {
+      setReading(false);
+    }
   }
 
   return (
     <InformationListRow label="Profile photo" value={<>
-        <Avatar src={getAccountAvatar(name, preview ?? source)} size={64} alt={preview ? "Profile photo preview" : ""} />
+        <Avatar src={getAccountAvatar(name, preview?.url ?? source)} size={64} alt={preview ? "Profile photo preview" : ""} />
           {preview && <p className={mutedText}>New photo preview</p>}
       {error && <div className={errorSpacing}><InlineAlert variant="negative"><Heading>Photo could not be used</Heading><Content>{error}</Content></InlineAlert></div>}
     </>} action={<div className={css.photoActions}>
@@ -86,7 +94,7 @@ export default function PhotoEditor({ name, source, onSave }: PhotoEditorProps) 
             {preview && (
               <>
                 <Button variant="secondary" fillStyle="outline" UNSAFE_className={css.photoButton} isDisabled={isReading} onPress={() => { setPreview(null); setError(""); }}>Cancel</Button>
-                <Button variant="accent" isDisabled={isReading} onPress={() => savePhoto(preview)}>Save photo</Button>
+                <Button variant="accent" isDisabled={isReading} onPress={() => savePhoto(preview.file)}>Save photo</Button>
               </>
             )}
           </div>} />

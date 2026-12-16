@@ -1,13 +1,13 @@
 "use client";
 
-import { usePrototypeAccount } from "@/providers/PrototypeAccountProvider";
+import { useAccountData } from "../AccountData";
 import Welcome from "./Welcome";
 import Summary from "./Summary";
 import Overview from "./Overview";
 import styles from "./Profile.module.css";
 
 export default function Profile() {
-  const { account } = usePrototypeAccount();
+  const { account } = useAccountData();
 
   return (
     <div lang="id" className={`w-full flex-1 ${styles.overview}`}>

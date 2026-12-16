@@ -10,7 +10,8 @@ import { ToastQueue } from "@react-spectrum/s2/Toast";
 import { InformationTable } from "@/components/InformationTable";
 import { InformationList } from "@/components/InformationList";
 import SettingsSection from "./SettingsSection";
-import { usePrototypeAccount } from "@/providers/PrototypeAccountProvider";
+import { useAccountData } from "../AccountData";
+import { useRef, useState } from "react";
 import type { DeviceSession } from "@/providers/prototypeAccount";
 import PasswordEditor from "./PasswordEditor";
 import { mutedText } from "../account.styles";
@@ -25,12 +26,6 @@ const dateTime = new Intl.DateTimeFormat("en-US", {
   timeZone: "Asia/Jakarta",
 });
 const sessionDate = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "Asia/Jakarta" });
-
-const loginHistory = [
-  { at: "2026-12-10T02:10:00Z", device: "MacBook Pro", success: true },
-  { at: "2026-12-09T12:15:00Z", device: "iPhone", success: true },
-  { at: "2026-12-08T04:05:00Z", device: null, success: false },
-];
 
 function DateStamp({ value }: { value: string }) {
   return <time dateTime={value}>{dateTime.format(new Date(value))} WIB</time>;
@@ -55,8 +50,37 @@ function DeviceAction({ device, onEnd }: { device: DeviceSession; onEnd: () => v
 }
 
 export default function Security() {
-  const { account, updateAccount, changePassword } = usePrototypeAccount();
+  const { account, profile, history, request, refresh } = useAccountData();
   const router = useRouter();
+  const busy = useRef(false);
+  const [pending, setPending] = useState(false);
+
+  async function endSessions(device?: DeviceSession) {
+    if (busy.current) return;
+    busy.current = true;
+    setPending(true);
+    try {
+      if (device) {
+        await request(`/devices/${device.id}`, { method: "DELETE" });
+        await refresh();
+        ToastQueue.positive("Device session ended.");
+      } else {
+        await request("/logout-all", { method: "POST", body: JSON.stringify({ confirm: true }) });
+        router.replace("/login");
+      }
+    } catch {
+      ToastQueue.negative("The session could not be ended.");
+    } finally {
+      busy.current = false;
+      setPending(false);
+    }
+  }
+
+  async function changePassword(current: string, replacement: string) {
+    await request("/password", { method: "POST", body: JSON.stringify({ current_password: current, new_password: replacement }) });
+    router.replace("/login");
+  }
+
 
   return (
     <div className={layout}>
@@ -66,19 +90,16 @@ export default function Security() {
             id: "password",
             label: "Current password",
             value: <span aria-label="Password hidden">••••••••••••</span>,
-            action: <div className={css.actionButton}>{account.source === "Lokal" ? <PasswordEditor onChange={changePassword} /> : <Button variant="secondary" fillStyle="outline" UNSAFE_className={css.outlineButton} isDisabled>Change</Button>}</div>,
+            action: <div className={css.actionButton}>{profile.can_change_password ? <PasswordEditor onChange={changePassword} /> : <Button variant="secondary" fillStyle="outline" UNSAFE_className={css.outlineButton} isDisabled>Change</Button>}</div>,
           }]} />
         </div>
       </SettingsSection>
 
       <SettingsSection title="Active sessions" description="The devices and browsers signed in to your account are listed below. End any session you do not recognize." action={account.devices.length > 0 ? (
             <DialogTrigger>
-              <Button variant="secondary" fillStyle="outline" UNSAFE_className={css.outlineButton}>End all sessions</Button>
+              <Button variant="secondary" fillStyle="outline" UNSAFE_className={css.outlineButton} isDisabled={pending}>End all sessions</Button>
               <AlertDialog title="Sign out of all devices?" variant="destructive" cancelLabel="Cancel" primaryActionLabel="Sign out" autoFocusButton="cancel"
-                onPrimaryAction={() => {
-                  updateAccount({ devices: [] });
-                  router.replace("/login");
-                }}>
+                onPrimaryAction={() => void endSessions()}>
                 All Creative Universe sessions will end, including this device.
               </AlertDialog>
             </DialogTrigger>
@@ -93,22 +114,19 @@ export default function Security() {
                 device: <DeviceLabel name={device.device} detail={device.browser} kind={device.kind} />,
                 date: <time dateTime={device.activeAt}>{sessionDate.format(new Date(device.activeAt))}</time>,
                 location: "Not available",
-                action: <DeviceAction device={device} onEnd={() => {
-                  updateAccount({ devices: account.devices.filter(item => item.id !== device.id) });
-                  ToastQueue.positive("Device session ended.");
-                }} />,
+                action: <DeviceAction device={device} onEnd={() => void endSessions(device)} />,
               } }))} />
             </div>
         ) : <p className={emptyState}>No active device sessions.</p>}
       </SettingsSection>
 
-      <SettingsSection title="Sign-in history" description="Your account activity over the last 90 days.">
-        <InformationTable label="Sign-in history" columns={[
-          { id: "device", label: "Device" }, { id: "date", label: "Date" }, { id: "status", label: "Status" },
-        ]} rows={loginHistory.map(event => ({ id: event.at, cells: {
-          device: <DeviceLabel name={event.device} />, date: <DateStamp value={event.at} />,
-          status: <span className={css.currentSession}>{event.success ? "Successful" : "Failed"}</span>,
-        } }))} />
+      <SettingsSection title="Sign-in history" description="Your most recent recorded sign-ins.">
+        {history.length ? <InformationTable label="Sign-in history" columns={[
+          { id: "date", label: "Date" }, { id: "status", label: "Status" },
+        ]} rows={history.map(event => ({ id: String(event.id), cells: {
+          date: <DateStamp value={event.created_at} />,
+          status: <span className={css.currentSession}>Successful</span>,
+        } }))} /> : <p className={emptyState}>No sign-ins recorded.</p>}
       </SettingsSection>
     </div>
   );

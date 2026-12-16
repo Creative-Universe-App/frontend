@@ -26,7 +26,6 @@ const appLinks = [
 ];
 
 export default function Overview({ account }: { account: PrototypeAccount }) {
-  // My Profile currently displays active account fixtures.
   const accountStatus = "Aktif";
 
   return (
