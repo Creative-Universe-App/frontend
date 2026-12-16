@@ -1,9 +1,5 @@
-/* Preserve the mobile greeting spacing and allow long text to wrap. */
+/* Allow long greeting titles to wrap on mobile. */
 @media (width < 768px) {
-  .cu-home-greeting {
-    gap: 0.75rem;
-  }
-
   .cu-home-greeting .cu-home-greeting-title {
     align-self: stretch;
     width: auto;

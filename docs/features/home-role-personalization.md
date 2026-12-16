@@ -7,7 +7,7 @@ Date: 2026-12-08.
 
 Home at `/` renders one workspace below the Crea AI button, using the active role's sections, order, and prototype data. Account Menu → Switch Role updates the workspace in place. On desktop, Home uses a 4:8 width ratio for the workspace and the role-specific showcase, with a 64px gap between them. Below 1024px, the workspace stacks in a single column and the showcase is unmounted. The Crea AI button opens `/crea-ai`. [Home source](../../src/components/Home/Home.tsx) · [DD-005](../decisions/DD-005-role-based-home.md)
 
-Greeting typography uses the native Spectrum heading, body, and detail presets demonstrated in the typography playground. Mobile retains its local spacing and wrapping behavior, while the earlier custom font overrides described in DD-036 are no longer applied.
+Greeting uses native Spectrum heading, body, and detail presets. The date, greeting title, and identity use 2px gaps on all viewports, with title wrapping on mobile. The Crea AI action row sits 32px above the first workspace section.
 
 Home Workspace sections with a visible, static heading use `CompactSection` for the semantic section, Spectrum title, and 8px spacing above the content. Each section supplies its existing heading ID and owns its content, visibility, and interactions. SPV / Manager and Admin see a Dashboard button beside Crea AI, linked to their respective dashboard. Collapsible attention views retain their Spectrum Disclosure.
 
@@ -102,7 +102,7 @@ Create a request uses three equal-width interactive cards with Spectrum layer-1 
 
 The five comparison variants are owned by QuickActionsPlayground at `/playground/quick-actions`. The playground and Home share the request fixtures and preview dialog. The tile and list alternatives use React Aria Button for full-surface activation and keyboard focus.
 
-My Requests follows Create a request in the User workspace. Active Work and My Requests share the same work item layout with title, source module, status, and preview interaction. Each shows up to three items. When more are available, View all work or View all requests opens the complete fixture list in a dialog.
+My Requests follows Create a request in the User workspace. Active Work and My Requests share the same work item layout with title, source module, status, and preview interaction. Each shows up to three items. When more are available, a small Spectrum button labeled View all work or View all requests opens the complete fixture list in a dialog.
 
 ### User request shortcuts
 
@@ -117,6 +117,8 @@ Home User shows at most four actionable items. Higher priority comes first. At t
 ### User Upcoming review
 
 Upcoming follows Need Attention and precedes Shortcuts. Upcoming uses the available workspace width up to 352px on viewports 768px and wider. The shared, non-interactive schedule list shows the title and source module, with available time and day labels aligned at the end. The section is hidden when there are no entries. User Shortcuts contains Help & Support and My tickets.
+
+Shortcuts use gray Spectrum surfaces with neutral icons. Below 768px the list uses five equal columns. At 768px and wider, items are 84px wide and wrap based on the available workspace width.
 
 ### Crea AI entry point
 

@@ -42,11 +42,13 @@ export default function Home({ role = "creative" }: { role?: HomeRole } = {}) {
     <Container variant="full" className="flex flex-1 flex-col px-4 py-8 md:px-6 lg:pl-32 lg:pr-0 lg:py-10">
       <div className={`flex-1 ${styles.layout}`}>
         <div className={`${styles.workspace} min-w-0 lg:flex lg:items-center`}>
-          <div className="flex w-full min-w-0 flex-col gap-4">
-            <Greeting {...config.greeting} />
-            <div className="flex flex-wrap items-center gap-2 self-start">
-              <AIButton size="M" onPress={() => router.push("/crea-ai")}>Crea AI</AIButton>
-              {dashboardHref && <DashboardAccess href={dashboardHref} />}
+          <div className="flex w-full min-w-0 flex-col gap-8">
+            <div className="flex min-w-0 flex-col gap-4">
+              <Greeting {...config.greeting} />
+              <div className="flex flex-wrap items-center gap-2 self-start">
+                <AIButton size="M" onPress={() => router.push("/crea-ai")}>Crea AI</AIButton>
+                {dashboardHref && <DashboardAccess href={dashboardHref} />}
+              </div>
             </div>
             <HomeWorkspace role={role} />
           </div>

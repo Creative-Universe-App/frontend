@@ -22,7 +22,12 @@ export default function HomeWorkspace({ role }: { role: HomeRole }) {
         <RequestCards id={`${sectionId}-quick-actions`} actions={workspace.actions} />
       )}
       {workspace.primary && (
-        <WorkList id={`${sectionId}-primary`} {...workspace.primary} previewLimit={3} viewAllLabel={isRequestWorkspace ? "View all requests" : "View all work"} />
+        <WorkList
+          id={`${sectionId}-primary`}
+          {...workspace.primary}
+          previewLimit={3}
+          viewAllLabel={isRequestWorkspace ? "View all requests" : "View all work"}
+        />
       )}
       {operationalRole && <OperationalAttention role={operationalRole} items={operational} isCollapsible={false} />}
       <AttentionPanel headingId={`${sectionId}-attention`} items={attention} role={role} isCollapsible={false} />

@@ -35,25 +35,25 @@ const buttonStyle = style<{ isFocusVisible: boolean }>({
   outlineStyle: { default: "none", isFocusVisible: "solid" },
 });
 const iconSurface = style<{ isHovered: boolean; isPressed: boolean }>({
-  backgroundColor: { default: "accent-subtle", isHovered: "accent-200", isPressed: "accent-300" },
+  backgroundColor: { default: "gray-100", isHovered: "gray-200", isPressed: "gray-300" },
   borderRadius: "default",
 });
-const shortcutIcon = iconStyle({ size: "L", color: "accent" });
+const shortcutIcon = iconStyle({ size: "L", color: "neutral" });
 
 export default function WorkspaceShortcuts({ id, title, actions }: { id: string; title: string; actions: readonly WorkspaceAction[] }) {
   if (!actions.length) return null;
   return (
     <CompactSection headingId={id} title={title}>
-      <ul className="m-0 flex list-none flex-wrap justify-start gap-1 p-0">
+      <ul className="m-0 grid list-none grid-cols-5 gap-x-1 gap-y-3 p-0 md:flex md:flex-wrap md:justify-start">
         {actions.map(action => {
           const Icon = icons[action.id as keyof typeof icons] ?? Project;
           return (
-            <li key={action.id} className="w-[84px]">
+            <li key={action.id} className="min-w-0 md:w-[84px]">
               <WorkspacePreview title={action.title} description={action.description}>
-                <Button className={state => `flex w-full flex-col items-center gap-1 border-0 bg-transparent p-0 text-center shadow-none ${buttonStyle(state)}`}>
+                <Button className={state => `flex h-full w-full flex-col items-center gap-1 border-0 bg-transparent p-0 text-center shadow-none ${buttonStyle(state)}`}>
                   {state => <>
                     <span className={`flex h-11 w-11 items-center justify-center ${iconSurface(state)}`}><Icon aria-hidden="true" styles={shortcutIcon} /></span>
-                    <span className={labelStyle}>{action.title}</span>
+                    <span className={`max-w-full [overflow-wrap:anywhere] ${labelStyle}`}>{action.title}</span>
                   </>}
                 </Button>
               </WorkspacePreview>

@@ -30,7 +30,7 @@ export default function WorkList({ id, title, items, previewLimit, viewAllLabel 
       {hasMore && (
         <div className="self-end">
           <DialogTrigger>
-            <Button variant="secondary">{viewAllLabel}</Button>
+            <Button size="S" variant="secondary">{viewAllLabel}</Button>
             <Dialog size="M" isDismissible>
               <Heading slot="title">{title}</Heading>
               <Content><WorkRows items={items} /></Content>
