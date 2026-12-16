@@ -20,6 +20,7 @@ import CompositionTree from "./CompositionTree";
 import { templateComposition, templateExpandedKeys, templateTables } from "./template.data";
 import ExplorerTable from "./ExplorerTable";
 import InventoryTable, { type InventoryEntry } from "./InventoryTable";
+import { categories, ComponentLibrary, componentExpandedKeys, componentHref } from "./componentLibrary";
 import css from "./Explorer.module.css";
 
 const views = {
@@ -29,9 +30,7 @@ const views = {
 
 const templateHref = "/explorer?view=component&item=template";
 
-const categories = ["Foundation", "Shared", "Navigation", "Features"] as const;
 const statuses = ["Organized", "In progress", "Needs improvement", "Not reviewed"] as const;
-const componentHref = (id: string) => `/explorer?view=component&item=${id}`;
 const loginRouteHref = "/explorer?view=route&item=login";
 const componentEntries: readonly InventoryEntry[] = loginComponents.map(item => ({ id: item.id, name: item.name, classification: item.category }));
 const routeEntries: readonly InventoryEntry[] = [{ id: "login", name: "/login", classification: "Organized" }];
@@ -56,7 +55,9 @@ export default function ExplorerFrame() {
       contentLayout="single"
       sideNav={{
         label: "Explorer library",
-        defaultExpandedKeys: isComponent ? ["foundation", "shared", "features"] : undefined,
+        stateControl: "none",
+        width: 320,
+        defaultExpandedKeys: isComponent ? componentExpandedKeys(selectedComponent) : undefined,
         selectedRoute: isTemplate ? templateHref : selectedComponent ? componentHref(selectedComponent.id) : isLoginRoute ? loginRouteHref : undefined,
         topContent: (
           <div className="flex min-w-0 flex-col gap-2">
@@ -74,16 +75,7 @@ export default function ExplorerFrame() {
         ),
         children: view === "component" ? (
           <>
-            {categories.map(category => {
-              const entries = loginComponents.filter(item => item.category === category);
-              return (
-                <NavigationItem key={category} id={category.toLowerCase()} icon={<Folder />} label={category} hasChildItems={entries.length > 0}>
-                  {entries.map(item => (
-                    <NavigationItem key={item.id} id={item.id} href={componentHref(item.id)} icon={<File />} label={item.owner === item.name ? item.name : `${item.owner}/${item.name}`} />
-                  ))}
-                </NavigationItem>
-              );
-            })}
+            <ComponentLibrary />
             <NavigationItem id="template" href={templateHref} icon={<File />} label="TemplateComponent" />
           </>
         ) : (
@@ -91,7 +83,7 @@ export default function ExplorerFrame() {
         ),
       }}
     >
-        <div className="flex w-full min-w-0 max-w-full flex-col gap-6 px-4 pt-4 md:px-6">
+        <div className="flex w-full min-w-0 max-w-full flex-col gap-6 px-4 pt-4 pb-6 md:px-6">
           {isTemplate ? (
             <ComponentDetail
               title="TemplateComponent"

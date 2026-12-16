@@ -1,3 +1,26 @@
 :global([data-side-panel-collapsed]) .search {
   display: none;
 }
+
+/* The composition tree uses the page scroll area. */
+.composition :global([role="treegrid"]) {
+  inline-size: 100%;
+  min-inline-size: 0;
+  overflow: visible;
+  --indent: clamp(6px, 2.5cqi, 20px);
+}
+
+.composition {
+  container-type: inline-size;
+}
+
+.composition :global([role="row"]) {
+  max-inline-size: 100%;
+}
+
+.composition :global([data-rsp-slot="text"]) {
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.15;
+}

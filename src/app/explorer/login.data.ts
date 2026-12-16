@@ -163,24 +163,25 @@ export function expandedKeys(nodes: readonly CompositionNode[]): string[] {
 }
 
 export function componentTables(record: ComponentRecord): Record<"public-api" | "dependencies" | "used-by" | "used-in-routes", ExplorerTableProps> {
-  const table = (id: string, title: string, description: string, columns: readonly string[], values: readonly (readonly string[])[], emptyMessage: string): ExplorerTableProps => ({
+  type ColumnSpec = readonly [label: string, width?: `${number}fr`];
+  const table = (id: string, title: string, description: string, columns: readonly ColumnSpec[], values: readonly (readonly string[])[], emptyMessage: string): ExplorerTableProps => ({
     headingId: record.id + "-" + id, title, description,
-    columns: columns.map((label, index) => ({ id: String(index), label })),
+    columns: columns.map(([label, width], index) => ({ id: String(index), label, width })),
     rows: values.map((value, index) => ({ id: String(index), cells: Object.fromEntries(value.map((cell, col) => [String(col), cell])) })),
     emptyMessage,
   });
   return {
-    "public-api": table("api", "Props", (record.visibility === "Private" ? "Internal props contract; not a public module export. " : "Component props contract. ") + "Source: " + record.source + ".", ["Prop", "Type", "Required", "Default"], record.props, "No declared props"),
-    dependencies: table("dependencies", "Dependencies", "Direct component, hook and asset dependencies relevant to /login.", ["Dependency", "Source", "Type"], record.dependencies, "No component dependencies"),
-    "used-by": table("used-by", "Component references", "Verified consumers in the inspected scope; not a repository-wide reverse index.", ["Component", "Category"], record.usedBy, "No component consumer in inspected scope; see route references"),
-    "used-in-routes": table("routes", "Route references", "Verified route references from this audit; not exhaustive.", ["Route", "Through"], record.routes, "No verified route references"),
+    "public-api": table("api", "Props", (record.visibility === "Private" ? "Internal props contract; not a public module export. " : "Component props contract. ") + "Source: " + record.source + ".", [["Prop", "2fr"], ["Type", "2fr"], ["Required"], ["Default"]], record.props, "No declared props"),
+    dependencies: table("dependencies", "Dependencies", "Direct component, hook and asset dependencies relevant to /login.", [["Dependency", "2fr"], ["Source", "2fr"], ["Type"]], record.dependencies, "No component dependencies"),
+    "used-by": table("used-by", "Component references", "Verified consumers in the inspected scope; not a repository-wide reverse index.", [["Component", "2fr"], ["Category"]], record.usedBy, "No component consumer in inspected scope; see route references"),
+    "used-in-routes": table("routes", "Route references", "Verified route references from this audit; not exhaustive.", [["Route"], ["Through", "2fr"]], record.routes, "No verified route references"),
   };
 }
 
 export const loginOrganization: ExplorerTableProps = {
   headingId: "login-organization", title: "Organization review",
   description: "Static architecture review at source revision " + loginSourceRevision.slice(0, 7) + ". Runtime validation and production readiness are outside this status.",
-  columns: [{ id: "area", label: "Area" }, { id: "finding", label: "Finding" }],
+  columns: [{ id: "area", label: "Area" }, { id: "finding", label: "Finding", width: "3fr" }],
   rows: [
     { id: "entry", cells: { area: "Route entry", finding: "Thin page: metadata, Layout variant and Login composition only." } },
     { id: "frame", cells: { area: "App Frame", finding: "content-only; Navbar, AppSideNav and ContentArea are not rendered." } },

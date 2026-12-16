@@ -50,7 +50,7 @@ Konfigurasi `sideNav` diturunkan dari public `AppSideNavProps`. `state` tidak da
 | `defaultExpandedKeys` | Tidak diatur | Key grup yang terbuka saat mount, bukan state expansion terkontrol. |
 | `styles` | Tidak diatur | Style Macro untuk panel desktop; panel mobile memakai style internal. |
 | `surface` | `header` | `header` menyamakan warna Navbar (`layer-1` desktop dan mobile). `independent` memberi sidebar latar tersendiri (`layer-2` desktop dan mobile). Warna item tetap native. |
-| `stateControl` | `panel` | Toggle pada panel atau `hamburger` pada Navbar. Mobile dan mode `full` selalu memakai hamburger. |
+| `stateControl` | `panel` | Pilih tombol pada panel, `hamburger` pada Navbar, atau `none` untuk panel desktop yang selalu terbuka. Mobile memakai hamburger. Saat panel desktop boleh diciutkan, mode `full` memakai hamburger. |
 | `minimizedStyle` | `partial` | `partial` mempertahankan panel dalam ukuran ringkas; `full` menyembunyikannya di desktop. |
 | `width` | Auto | Lebar awal desktop dalam piksel. Jika dihilangkan, gunakan ukuran native, atau 240 px bila `isResizable` aktif. |
 | `minWidth`, `maxWidth` | 160 px, 400 px | Batas lebar desktop. `AppSideNav` menerapkan minimum 160 px dan memastikan maksimum tidak lebih kecil dari minimum. |

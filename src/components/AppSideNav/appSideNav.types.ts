@@ -3,7 +3,7 @@ import type { ActionButton } from "@react-spectrum/s2/ActionButton";
 import type { SideNavPanel, SideNavProps } from "@react-spectrum/s2/SideNavPanel";
 import type { RailItemVariant } from "./RailItem";
 
-export type StateControl = "panel" | "hamburger";
+export type StateControl = "panel" | "hamburger" | "none";
 export type MinimizedStyle = "partial" | "full";
 export type SideNavSurface = "header" | "independent";
 

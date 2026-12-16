@@ -83,54 +83,58 @@
   inset-inline-start: 0;
 }
 
-/* Each nested level advances one responsive icon area from its parent. */
-.geometry [role="row"][data-level="2"] {
+/* Use a smaller indent after level three to leave room for labels. */
+.geometry [role="row"][data-level]:not([data-level="1"]) {
+  --sidebar-depth: calc(2 * var(--sidebar-item-size) + 24px);
+  --sidebar-depth: calc(2 * var(--sidebar-item-size) + (attr(data-level type(<integer>), 5) - 3) * 12px);
+}
+.geometry [role="row"][data-level="2"]:not([data-level="1"]) {
   --sidebar-depth: var(--sidebar-item-size);
 }
 
-.geometry [role="row"][data-level="3"] {
+.geometry [role="row"][data-level="3"]:not([data-level="1"]) {
   --sidebar-depth: calc(2 * var(--sidebar-item-size));
 }
 
-.geometry:not(.mobile):not([data-side-panel-collapsed]) [role="row"]:is([data-level="2"], [data-level="3"]) {
+.geometry:not(.mobile):not([data-side-panel-collapsed]) [role="row"][data-level]:not([data-level="1"]) {
   --sidebar-nested-start: calc(var(--sidebar-item-start) + var(--sidebar-depth));
 }
 
-.geometry:not(.mobile):not([data-side-panel-collapsed]) [role="row"][data-key]:is([data-level="2"], [data-level="3"]) [role="gridcell"] > div:nth-child(2) {
+.geometry:not(.mobile):not([data-side-panel-collapsed]) [role="row"][data-key][data-level]:not([data-level="1"]) [role="gridcell"] > div:nth-child(2) {
   padding-inline: 0;
   grid-template-columns: var(--sidebar-nested-start) 0 auto minmax(0, 1fr) auto auto;
 }
 
-.geometry:not(.mobile):not([data-side-panel-collapsed]) [role="row"]:is([data-level="2"], [data-level="3"]) [slot="icon"] > svg {
+.geometry:not(.mobile):not([data-side-panel-collapsed]) [role="row"][data-level]:not([data-level="1"]) [slot="icon"] > svg {
   inset-inline-start: 0;
 }
 
-.geometry:not(.mobile):not([data-side-panel-collapsed]) [role="row"]:is([data-level="2"], [data-level="3"]):has([slot="icon"]) [data-do-not-hide]:not([slot]):not(:has(*)):first-child {
+.geometry:not(.mobile):not([data-side-panel-collapsed]) [role="row"][data-level]:not([data-level="1"]):has([slot="icon"]) [data-do-not-hide]:not([slot]):not(:has(*)):first-child {
   inset-inline-start: var(--sidebar-nested-start);
 }
 
-.geometry:not(.mobile):not([data-side-panel-collapsed]) [role="row"]:is([data-level="2"], [data-level="3"]):not(:has([slot="icon"])) [data-do-not-hide]:not([slot]):not(:has(*)) {
+.geometry:not(.mobile):not([data-side-panel-collapsed]) [role="row"][data-level]:not([data-level="1"]):not(:has([slot="icon"])) [data-do-not-hide]:not([slot]):not(:has(*)) {
   visibility: hidden;
 }
 
-.geometry:not(.mobile):not([data-side-panel-collapsed]) [role="row"]:is([data-level="2"], [data-level="3"])[data-current]:not(:has([slot="icon"])) [data-rsp-slot="text"] {
+.geometry:not(.mobile):not([data-side-panel-collapsed]) [role="row"][data-level]:not([data-level="1"])[data-current]:not(:has([slot="icon"])) [data-rsp-slot="text"] {
   font-weight: 700;
 }
 
 /* Mobile uses text-only nested items, regardless of desktop icon content. */
-.geometry.mobile [role="row"][data-key]:is([data-level="2"], [data-level="3"]) [role="gridcell"] > div:nth-child(2) {
+.geometry.mobile [role="row"][data-key][data-level]:not([data-level="1"]) [role="gridcell"] > div:nth-child(2) {
   grid-template-columns: var(--sidebar-depth) 0 auto minmax(0, 1fr) auto auto;
 }
 
-.mobile [role="row"]:is([data-level="2"], [data-level="3"]) [slot="icon"] {
+.mobile [role="row"][data-level]:not([data-level="1"]) [slot="icon"] {
   display: none;
 }
 
-.mobile [role="row"]:is([data-level="2"], [data-level="3"]) [data-do-not-hide]:not([slot]):not(:has(*)) {
+.mobile [role="row"][data-level]:not([data-level="1"]) [data-do-not-hide]:not([slot]):not(:has(*)) {
   visibility: hidden;
 }
 
-.mobile [role="row"]:is([data-level="2"], [data-level="3"])[data-current] [data-rsp-slot="text"] {
+.mobile [role="row"][data-level]:not([data-level="1"])[data-current] [data-rsp-slot="text"] {
   font-weight: 700;
 }
 

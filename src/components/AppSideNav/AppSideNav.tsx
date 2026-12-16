@@ -48,13 +48,14 @@ export default function AppSideNav({
   const expandedWidth = resizedWidth ?? initialWidth ?? (isResizable ? 240 : undefined);
   const currentWidth = expandedWidth === undefined ? undefined : clampWidth(expandedWidth);
   const fixedRail = mode === "fixed" && !state.isMobile;
-  const collapsed = fixedRail || state.isCollapsed;
-  const full = !fixedRail && !state.isMobile && state.minimizedStyle === "full";
-  const externalControl = fixedRail || (!state.isMobile && state.stateControl === "hamburger");
-  const canResize = !fixedRail && !state.isMobile && !state.isCollapsed && isResizable && maximum > minimum;
+  const canCollapse = state.stateControl !== "none";
+  const collapsed = fixedRail || (canCollapse && state.isCollapsed);
+  const full = !fixedRail && !state.isMobile && canCollapse && state.minimizedStyle === "full";
+  const hidePanelControl = fixedRail || (!state.isMobile && state.stateControl !== "panel");
+  const canResize = !state.isMobile && !collapsed && isResizable && maximum > minimum;
   function minimizeFromDrag(previousWidth: number) {
     // Move focus off the handle before minimizing removes it.
-    if (externalControl) {
+    if (hidePanelControl) {
       state.triggerRef.current?.focus();
     } else {
       // Spectrum 2 v1.9.0 renders its native control in the panel footer.
@@ -69,7 +70,7 @@ export default function AppSideNav({
     topContent && css.hasTopContent,
     state.isMobile && itemCss.mobile,
     sidebarGeometry({ isCollapsed: !state.isMobile && !full && collapsed }),
-    externalControl && css.externalControl,
+    hidePanelControl && css.externalControl,
     !state.isMobile && css.sized,
     !state.isMobile && currentWidth !== undefined && css.fixedWidth,
     endContent && css.hasEndSection,
@@ -81,7 +82,7 @@ export default function AppSideNav({
       onCollapsedChange={collapsed => {
         if (state.isMobile) {
           if (collapsed) state.onMobileOpenChange(false);
-        } else {
+        } else if (canCollapse) {
           state.onCollapsedChange(collapsed);
         }
       }}
@@ -138,7 +139,7 @@ export default function AppSideNav({
           minWidth={minimum}
           maxWidth={maximum}
           onResize={value => setResizedWidth(clampWidth(value))}
-          onMinimize={dragToMinimize ? minimizeFromDrag : undefined}
+          onMinimize={canCollapse && dragToMinimize ? minimizeFromDrag : undefined}
         />
       )}
     </div>

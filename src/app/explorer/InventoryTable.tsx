@@ -28,6 +28,7 @@ export default function InventoryTable({ title, nameLabel, classificationLabel, 
         cells: { name: item.name, classification: item.classification },
       }))}
       emptyMessage={emptyMessage}
+      scrollable
     />
   );
 }

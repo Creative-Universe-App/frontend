@@ -3,6 +3,7 @@ import { TreeView, TreeViewItem, TreeViewItemContent, Collection, Text } from "@
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import Apps from "@react-spectrum/s2/icons/Apps";
 import File from "@react-spectrum/s2/icons/File";
+import css from "./Explorer.module.css";
 
 export interface CompositionNode {
   id: string;
@@ -37,7 +38,7 @@ export default function CompositionTree({ items, defaultExpandedKeys, title = "C
   description?: string;
 }) {
   return (
-    <section aria-labelledby="composition-heading" className="flex min-w-0 flex-col gap-3">
+    <section aria-labelledby="composition-heading" className={`flex w-full min-w-0 max-w-full flex-col gap-3 ${css.composition}`}>
       <SectionHeader
         title={title}
         headingId="composition-heading"
@@ -49,7 +50,7 @@ export default function CompositionTree({ items, defaultExpandedKeys, title = "C
           items={items}
           selectionMode="none"
           defaultExpandedKeys={defaultExpandedKeys}
-          styles={style({ width: "full" })}
+          styles={style({ width: "full", minWidth: 0, maxWidth: "full" })}
         >
           {renderNode}
         </TreeView>

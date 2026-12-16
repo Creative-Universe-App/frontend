@@ -19,7 +19,7 @@ export function useAppSideNavState(
   }
 
   return {
-    stateControl: isMobile || minimizedStyle === "full" ? "hamburger" : stateControl,
+    stateControl: isMobile || (minimizedStyle === "full" && stateControl !== "none") ? "hamburger" : stateControl,
     minimizedStyle,
     triggerRef,
     isMobile,
