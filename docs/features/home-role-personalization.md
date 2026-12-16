@@ -116,7 +116,7 @@ Home User shows at most four actionable items. Higher priority comes first. At t
 
 ### User Upcoming review
 
-Upcoming follows Need Attention and precedes Shortcuts. Upcoming uses the available workspace width up to 352px on viewports 768px and wider. The shared, non-interactive schedule list shows the title and source module, with available time and day labels aligned at the end. The section is hidden when there are no entries. User Shortcuts contains Help & Support and My tickets.
+Upcoming follows Need Attention and precedes Shortcuts. The schedule list fills the available workspace width. It shows the title and source module, with available time and day labels aligned at the end. The section is hidden when there are no entries. User Shortcuts contains Help & Support and My tickets.
 
 Shortcuts use gray Spectrum surfaces with neutral icons. Below 768px the list uses five equal columns. At 768px and wider, items are 84px wide and wrap based on the available workspace width.
 

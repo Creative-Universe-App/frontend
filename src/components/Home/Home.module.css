@@ -21,9 +21,3 @@
   align-items: center;
   min-block-size: calc(100dvh - 136px);
 }
-
-@media (width >= 768px) {
-  .upcoming {
-    max-inline-size: 352px;
-  }
-}

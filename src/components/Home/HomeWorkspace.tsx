@@ -8,7 +8,6 @@ import { getHomeConfig } from "./home.config";
 import type { HomeRole } from "./home.types";
 import { workspaceByRole } from "./workspace.data";
 import type { WorkspaceConfig } from "./workspace.types";
-import styles from "./Home.module.css";
 
 export default function HomeWorkspace({ role }: { role: HomeRole }) {
   const { attention, operational, operationalRole } = getHomeConfig(role);
@@ -32,9 +31,7 @@ export default function HomeWorkspace({ role }: { role: HomeRole }) {
       {operationalRole && <OperationalAttention role={operationalRole} items={operational} isCollapsible={false} />}
       <AttentionPanel headingId={`${sectionId}-attention`} items={attention} role={role} isCollapsible={false} />
       {workspace.upcoming && (
-        <div className={styles.upcoming}>
-          <Upcoming id={`${sectionId}-upcoming`} items={workspace.upcoming} />
-        </div>
+        <Upcoming id={`${sectionId}-upcoming`} items={workspace.upcoming} />
       )}
       <WorkspaceShortcuts id={`${sectionId}-shortcuts`} title="Shortcuts" actions={isRequestWorkspace ? workspace.access : [...workspace.actions, ...workspace.access]} />
     </div>
