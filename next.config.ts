@@ -7,6 +7,19 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: process.env.CLOUD_PREVIEW_HOSTNAME
     ? [process.env.CLOUD_PREVIEW_HOSTNAME]
     : [],
+  async rewrites() {
+    const origin = process.env.CU_LOCAL_LOGIN_ORIGIN;
+    if (process.env.NODE_ENV !== "development" || !origin) return [];
+
+    if (!/^http:\/\/127\.0\.0\.1:\d{1,5}$/.test(origin)) {
+      throw new Error("CU_LOCAL_LOGIN_ORIGIN must be an HTTP loopback origin with a port.");
+    }
+
+    return ["csrf", "login", "logout"].map((action) => ({
+      source: `/api/portal/${action}`,
+      destination: `${origin}/api/portal/${action}`,
+    }));
+  },
   webpack(config) {
     // Generated macro CSS modules are virtual and must be recreated on each build.
     config.cache = { type: "memory" };

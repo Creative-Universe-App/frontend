@@ -6,6 +6,7 @@ Baca hanya dokumentasi fitur yang relevan dengan tugas. Dokumen fitur melengkapi
 |---|---|---|
 | Prototype navigation | [Application routes and role selection](prototype-navigation.md) | [PrototypeRoleProvider](../../src/providers/PrototypeRoleProvider.tsx), [Navbar](../../src/components/Navbar/) |
 | Account | [My Profile and Settings](account.md) | [Account](../../src/components/Account/), [Navbar](../../src/components/Navbar/) |
+| Sign in | [Local Portal login](login.md) | [Login](../../src/components/Login/) |
 | Onboarding | [First-login prototype](onboarding.md) | [Onboarding](../../src/components/Onboarding/) |
 | Help and support | [Support prototype](support.md) | [Support](../../src/components/Support/), [AccountMenu](../../src/components/Navbar/AccountMenu/) |
 | Management and Admin dashboards | [Dashboard prototypes](dashboards.md) | [Dashboard](../../src/components/Dashboard/), [Home](../../src/components/Home/) |

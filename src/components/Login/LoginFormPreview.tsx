@@ -3,5 +3,5 @@
 import Form from "./Form";
 
 export default function LoginFormPreview() {
-  return <Form />;
+  return <Form preview />;
 }

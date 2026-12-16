@@ -1,6 +1,15 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { portalCsrfToken } from "@/lib/portalSession";
 
-export function useLoginForm() {
+const destinations = {
+  completed: "/",
+  onboarding_required: "/onboarding",
+  pending: "/onboarding/status",
+} as const;
+
+export function useLoginForm(preview: boolean) {
+  const router = useRouter();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [visible, setVisible] = useState(false);
@@ -8,35 +17,83 @@ export function useLoginForm() {
   const [passwordError, setPasswordError] = useState("");
   const [notice, setNotice] = useState("");
   const [pending, setPending] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => () => {
-    if (timer.current !== null) clearTimeout(timer.current);
-  }, []);
-
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;
-    const missingUsername = !username.trim();
+    const normalizedUsername = username.trim();
+    const missingUsername = !normalizedUsername;
     const missingPassword = !password;
+    setNotice("");
     setUsernameError(missingUsername ? "Enter your username." : "");
     setPasswordError(missingPassword ? "Enter your password." : "");
     if (missingUsername || missingPassword) return;
-    setUsername(username.trim());
-    // Local-only feedback; no request, storage, or session creation.
+    setUsername(normalizedUsername);
+    if (preview) {
+      setPassword("");
+      setVisible(false);
+      setNotice("This preview does not sign in.");
+      return;
+    }
+
     setPending(true);
-    setNotice("");
-    timer.current = setTimeout(() => {
+    try {
+      const token = await portalCsrfToken();
+
+      const response = await fetch("/api/portal/login", {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+          "X-XSRF-TOKEN": token,
+        },
+        body: JSON.stringify({ username: normalizedUsername, password }),
+      });
+      const result: { state?: unknown; code?: unknown; errors?: Record<string, unknown> } | null =
+        response.headers.get("Content-Type")?.includes("application/json")
+        ? await response.json()
+        : null;
+
+      if (!response.ok) {
+        switch (response.status) {
+          case 401: setPasswordError("Check your username and password."); break;
+          case 403: setNotice("This account cannot access Creative Universe."); break;
+          case 409:
+            setNotice(result?.code === "device_limit"
+              ? "Your account has reached its device limit."
+              : "There is already an active sign-in in this browser.");
+            break;
+          case 419: setNotice("Your sign-in session expired. Try again."); break;
+          case 422:
+            if (result?.errors?.username) setUsernameError("Enter a valid username.");
+            if (result?.errors?.password) setPasswordError("Enter a valid password.");
+            if (!result?.errors?.username && !result?.errors?.password) {
+              setNotice("Check your sign-in details and try again.");
+            }
+            break;
+          case 429: setNotice("Too many sign-in attempts. Try again in a minute."); break;
+          default: setNotice("Sign-in is unavailable right now. Try again shortly.");
+        }
+        return;
+      }
+
+      const state = result?.state;
+      if (state !== "completed" && state !== "onboarding_required" && state !== "pending") {
+        throw new Error("Unexpected login state");
+      }
+      router.replace(destinations[state]);
+    } catch {
+      setNotice("Sign-in is unavailable right now. Try again shortly.");
+    } finally {
       setPassword("");
       setVisible(false);
       setPending(false);
-      setNotice("Sign-in simulation complete. No credentials were sent.");
-    }, 1500);
+    }
   }
 
   function updateUsername(value: string) {
     setUsername(value);
     setUsernameError("");
+    setNotice("");
   }
 
   function updatePassword(value: string) {

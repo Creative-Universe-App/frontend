@@ -1,7 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useRef } from "react";
 import { useRouter } from "next/navigation";
+import { portalCsrfToken } from "@/lib/portalSession";
 
 import { useMobileViewport } from "@/hooks/useMobileViewport";
 import MobileDrawer from "@/components/MobileDrawer";
@@ -30,10 +32,6 @@ const AccountContent = dynamic(() => import("./AccountContent"), {
   loading: () => <div role="status" className="p-4">Loading account…</div>,
 });
 
-const prototypeFeedback: Record<Exclude<AccountAction, "switch-role" | "profile" | "settings" | "help">, string> = {
-  "sign-out": "Sign out is not available in this prototype. Your session is unchanged.",
-};
-
 interface AccountMenuProps {
   name?: string;
   email?: string;
@@ -56,11 +54,31 @@ export default function AccountMenu({
   const isMobile = useMobileViewport();
   const theme = useTheme();
   const router = useRouter();
+  const signingOut = useRef(false);
   const { account } = usePrototypeAccount();
   const name = nameOverride ?? account.name;
   const email = emailOverride ?? account.email ?? account.username;
   const avatarSrc = avatarOverride ?? getAccountAvatar(name, account.avatarSrc);
   const { role, openRoleSelection } = usePrototypeRole();
+
+  async function signOut() {
+    if (signingOut.current) return;
+    signingOut.current = true;
+    try {
+      const token = await portalCsrfToken();
+      const result = await fetch("/api/portal/logout", {
+        method: "POST",
+        headers: { Accept: "application/json", "X-XSRF-TOKEN": token },
+      });
+      if (result.status !== 204 && result.status !== 401) {
+        throw new Error("Portal sign-out failed");
+      }
+      window.location.replace("/login");
+    } catch {
+      signingOut.current = false;
+      ToastQueue.negative("Could not sign out. Try again.", { timeout: 5000 });
+    }
+  }
 
   function handleAccountAction(key: AccountAction) {
     if (key === "switch-role") {
@@ -75,7 +93,7 @@ export default function AccountMenu({
       router.push(key === "profile" ? "/account" : key === "settings" ? "/account/settings" : "/support");
       return;
     }
-    ToastQueue.info(prototypeFeedback[key], { timeout: 5000 });
+    void signOut();
   }
 
   const trigger = (

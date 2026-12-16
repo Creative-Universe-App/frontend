@@ -9,7 +9,7 @@ import PasswordStep from "./PasswordStep";
 import LoginSupport from "./LoginSupport";
 import { useLoginForm } from "./useLoginForm";
 
-export default function Form() {
+export default function Form({ preview = false }: { preview?: boolean }) {
   const { isDesktop, fieldSize, buttonSize } = useAuthViewport();
   const {
     username,
@@ -23,7 +23,7 @@ export default function Form() {
     updatePassword,
     setVisible,
     submit
-  } = useLoginForm();
+  } = useLoginForm(preview);
 
   return (
     <Panel labelledBy="login-heading" wrapped>

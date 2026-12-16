@@ -102,7 +102,7 @@ export const loginComponents: readonly ComponentRecord[] = [
   },
   {
     id: "login-form", name: "Form", category: "Features", owner: "Login", source: login + "Form/Form.tsx", visibility: "Private",
-    description: "Local login form composition. State, validation and simulated submission are owned by useLoginForm.",
+    description: "Login form composition. useLoginForm owns validation and submits to Laravel on the login route.",
     props: [], composition: node("form-root", "Form", [node("form-panel", "Panel", [node("form-header", "FormHeader"), node("form-controls", "form", [node("form-username", "UsernameStep"), node("form-password", "PasswordStep"), node("form-submit", "Button"), slot("form-notice", "Status notice (conditional)")]), node("form-divider", "Divider"), node("form-support", "LoginSupport")])]),
     dependencies: [internal("Panel / FormHeader", "Auth"), internal("UsernameStep / PasswordStep / LoginSupport", "Login/Form"), hook("useLoginForm", "Login/Form"), hook("useAuthViewport", "Auth"), spectrum("Button / Divider")], usedBy: [["Login", "Features"], ["LoginFormPreview (playground wrapper)", "Features"]], routes: [...loginRoute("Login"), ["/playground/components", "LoginFormPreview"]],
   },
@@ -186,7 +186,7 @@ export const loginOrganization: ExplorerTableProps = {
     { id: "entry", cells: { area: "Route entry", finding: "Thin page: metadata, Layout variant and Login composition only." } },
     { id: "frame", cells: { area: "App Frame", finding: "content-only; Navbar, AppSideNav and ContentArea are not rendered." } },
     { id: "ownership", cells: { area: "Ownership", finding: "Auth owns shared layout; Login owns form, fields, support and local state." } },
-    { id: "state", cells: { area: "State / integration", finding: "useLoginForm handles required fields, local pending timer and notice. No authentication request, storage or session." } },
+    { id: "state", cells: { area: "State / integration", finding: "useLoginForm validates required fields, submits to the Portal login API, and routes by the session state. Playground submissions remain local." } },
     { id: "support", cells: { area: "Support", finding: "Issue report is a local simulation; no ticket or contact data transmitted." } },
     { id: "a11y", cells: { area: "Responsive / accessibility", finding: "Labelled fields, status announcements and reduced-motion guard present in source. Runtime keyboard and mobile behavior not verified." } },
     { id: "naming", cells: { area: "Naming", finding: "Form, Footer and Panel are scoped by ownership. UsernameStep and PasswordStep render together; Step naming may warrant separate review." } },
