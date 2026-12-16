@@ -2,9 +2,9 @@
 
 Repo frontend memiliki UI/UX Next.js, navigasi, design system, komponen dan tipe konsumen. Ikuti [Project Context](docs/PROJECT_CONTEXT.md#2-project-scope) untuk batas produk dan repo. Persona, mock data dan state prototipe adalah bukti presentasi. Backend memiliki otorisasi server, kontrak API dan database.
 
-## Mulai dari lingkup tugas
+## Pintu masuk tugas
 
-Temukan root dengan `git rev-parse --show-toplevel` dan ikuti [Git Synchronization](https://github.com/Creative-Universe-App/docs/blob/main/GOVERNANCE.md#git-synchronization). Periksa `AGENTS.md` yang berlaku pada path yang disentuh. Gunakan source, public exports dan konfigurasi aktual pada branch kerja, lalu buka konteks yang relevan. Jika sumber lintas repo tidak tersedia, catat rujukan serta bagian yang tertahan dan lanjutkan perubahan lokal yang independen.
+Ikuti [tata kelola bersama](https://github.com/Creative-Universe-App/docs/blob/main/GOVERNANCE.md) untuk discovery, sinkronisasi Git, Definition of Done, dan koordinasi lintas repo. Gunakan source, public exports, dan konfigurasi aktual pada branch kerja.
 
 | Tugas | Pintu masuk |
 |---|---|
@@ -26,7 +26,7 @@ Gunakan [frontend-devtools](.agents/skills/frontend-devtools/SKILL.md) untuk ins
 
 - Untuk perubahan kode, jalankan lint, TypeScript check, dan production build sesuai [README](README.md#development). Periksa desktop, mobile, aksesibilitas, dan interaction states yang terdampak serta tes khusus fitur yang relevan.
 - Perbarui Component Registry bersama perubahan nama, lokasi, tanggung jawab, public exports atau public state API, termasuk penambahan dan penghapusan modul. Perbarui dokumen fitur dan note yang terdampak serta indeks terkait saat navigasi berubah. Catat setiap keputusan desain signifikan yang disetujui dalam decision record beserta indeksnya. Tandai record lama sebagai Superseded dan tautkan penggantinya.
-- Ikuti [Definition of Done](https://github.com/Creative-Universe-App/docs/blob/main/GOVERNANCE.md#definition-of-done) dan [koordinasi lintas repo](https://github.com/Creative-Universe-App/docs/blob/main/GOVERNANCE.md#koordinasi-dan-git). Saat payload, error atau profil API berubah, cocokkan tipe, pemetaan state dan validasi konsumen dengan kontrak pada revisi pasangan. Catat bukti validasi, path dokumen yang diperbarui atau alasan konkret bila dampak nihil, serta pemeriksaan atau keputusan yang masih tertahan.
+- Saat payload, error atau profil API berubah, cocokkan tipe, pemetaan state dan validasi konsumen dengan kontrak pada revisi pasangan.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
