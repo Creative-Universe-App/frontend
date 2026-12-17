@@ -35,6 +35,7 @@ const AccountContent = dynamic(() => import("./AccountContent"), {
 
 interface AccountMenuProps {
   name?: string;
+  persistent?: boolean;
   email?: string;
   avatarSrc?: string;
   onPress?: () => void;
@@ -45,6 +46,7 @@ interface AccountMenuProps {
 
 export default function AccountMenu({
   name: nameOverride,
+  persistent = false,
   email: emailOverride,
   avatarSrc: avatarOverride,
   onPress,
@@ -60,7 +62,7 @@ export default function AccountMenu({
   const { account } = usePrototypeAccount();
   const [portalAvatar, setPortalAvatar] = useState<{ name: string; src: string | null }>();
   const preview = pathname === "/playground" || pathname.startsWith("/playground/");
-  const avatarRoute = portalSessionScope(pathname);
+  const avatarRoute = persistent ? "portal" : portalSessionScope(pathname);
   const name = nameOverride ?? account.name;
   const email = emailOverride ?? account.email ?? account.username;
   const avatarSrc = avatarOverride ?? (!preview && portalAvatar

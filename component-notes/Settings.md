@@ -28,6 +28,6 @@ Aktual: konfigurasi section menentukan ID, label, icon, komponen, serta reset st
 - [Source](../src/components/Account/Settings/Settings.tsx)
 - [Frame](../src/components/Account/Settings/SettingsFrame.tsx)
 - [Section configuration](../src/components/Account/Settings/settings.config.ts)
-- [Route](../src/app/account/settings/page.tsx)
+- [Route](../src/app/(portal)/account/settings/page.tsx)
 
 [Component Notes](README.md)

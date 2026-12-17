@@ -26,9 +26,7 @@ function getServerSnapshot() {
   return false;
 }
 
-const focusedFrame = "flex h-dvh min-h-0 w-full flex-col overflow-hidden max-md:fixed max-md:inset-x-0 max-md:top-0";
-const listFrame = "contents";
-const focusedShell = "h-full max-h-full min-h-0! overflow-hidden";
+const focusedFrame = "flex min-h-0 w-full flex-1 flex-col overflow-hidden max-md:fixed max-md:inset-x-0 max-md:top-0 max-md:h-dvh";
 const listShell = "h-dvh max-h-dvh overflow-hidden";
 
 export default function MessagesFrame() {
@@ -211,8 +209,8 @@ export default function MessagesFrame() {
   const conversationContent = useConversationContent({ items: conversations, archivedItems: archivedConversations, activeId: selectedId ?? (isDesktop ? activeId : undefined), onOpen: openConversation, onAction: handleConversationAction, onStartDirect: startDirectMessage, onCreateGroup: startGroup, isDesktop, headingRef: listHeading });
 
   return (
-    <div ref={mobileFrame} className={selected ? focusedFrame : listFrame}>
-      <AppShell hideNavbarOnMobile={Boolean(selected)} className={selected ? focusedShell : listShell}>
+    <AppShell hideNavbarOnMobile={Boolean(selected)} className={listShell}>
+      <div ref={mobileFrame} className={selected ? focusedFrame : "contents"}>
         <MessagesPage
           hasSelection={Boolean(selected)}
           listRef={listPanel}
@@ -221,7 +219,7 @@ export default function MessagesFrame() {
           showThread={showThread}
           thread={active ? <MessageThread key={active.id} conversation={active} headingRef={threadHeading} onBack={() => router.push("/messages", { scroll: false })} onSend={sendActiveMessage} onEdit={(id, text) => editMessage(active.id, id, text)} onAction={handleConversationAction} isDraft={isDirectDraft} /> : null}
         />
-      </AppShell>
-    </div>
+      </div>
+    </AppShell>
   );
 }

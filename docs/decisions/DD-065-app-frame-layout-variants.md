@@ -32,7 +32,7 @@ A small explicit component API makes App Frame usage predictable, reusable, and 
 
 Only `header-side` accepts the optional `sideNav` prop. Its configuration and navigation content are derived from `AppSideNavProps`, with `state` excluded. `Layout.children` remains the Content Area in both original variants; `sideNav.children` is the separate navigation slot. `Layout` coordinates the state and trigger, `AppSideNav` implements the panel and its interactions, and `Navbar` renders the provided trigger without owning Side Navigation state. See the [public API, defaults, and examples](../system/LAYOUT_GUIDELINES.md#public-api-layout).
 
-The Navbar is scoped to each page frame and can remount on client navigation. Shared state remains in the root providers. Header only preserves document or feature-owned scrolling; Header + Side bounds the frame to the viewport and scrolls the Content Area independently. Messages and the dedicated SideNav playground keep their existing shell behavior.
+Product pages with a global Navbar now share an AppShell within the Portal route group. The page frame still defines its variant and sidebar behavior. Playground frames keep their own Navbar when used. Shared state remains in the root providers. Header only preserves document or feature-owned scrolling; Header + Side bounds the frame to the viewport and scrolls the Content Area independently. Messages and the dedicated SideNav playground keep their existing shell behavior.
 
 ## Supersedes
 
