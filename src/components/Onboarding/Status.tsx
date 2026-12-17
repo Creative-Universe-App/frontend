@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Button } from "@react-spectrum/s2/Button";
 import { LinkButton } from "@react-spectrum/s2/LinkButton";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
@@ -65,6 +65,12 @@ export default function Status({ preview = false }: { preview?: boolean }) {
     }
   }
 
+  function handleSignInLink(event: MouseEvent<HTMLDivElement>) {
+    if (preview || event.button > 1) return;
+    event.preventDefault();
+    void backToSignIn();
+  }
+
   const content = {
     loading: { title: "Checking status", description: "Loading your onboarding status…" },
     pending: { title: "Awaiting approval", description: "Your Creative access request is awaiting approval. Please notify your leader so it can be reviewed." },
@@ -79,21 +85,18 @@ export default function Status({ preview = false }: { preview?: boolean }) {
       <p role="status" className={style({ font: "body", color: "gray-700" })}>{content.description}</p>
       {status === "error" && <Button isDisabled={signingOut} onPress={() => { setStatus("loading"); setAttempt(value => value + 1); }}>Try again</Button>}
       {signOutError && <p role="alert">Could not sign out. Try again.</p>}
-      {preview ? (
-        <LinkButton href="/login" variant="secondary" fillStyle="outline" size="L" styles={style({ width: "full", marginTop: 8 })}>Back to sign in</LinkButton>
-      ) : (
-        <Button
-          onPress={backToSignIn}
-          isDisabled={signingOut}
-          aria-busy={signingOut}
+      <div className="contents" onClickCapture={handleSignInLink} onAuxClickCapture={handleSignInLink}>
+        <LinkButton
+          href="/login"
           variant="secondary"
           fillStyle="outline"
           size="L"
           styles={style({ width: "full", marginTop: 8 })}
+          aria-busy={signingOut}
         >
-          {signingOut ? "Signing out…" : "Back to sign in"}
-        </Button>
-      )}
+          Back to sign in
+        </LinkButton>
+      </div>
     </Panel>
   );
 }
