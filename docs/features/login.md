@@ -13,7 +13,8 @@ account awaiting approval goes to `/onboarding/status`. Both pages use the
 **Sign out** in the navbar Account menu revokes the current Laravel device
 session and returns to `/login`. An expired session also returns to `/login`.
 If Laravel cannot confirm sign-out, the menu action reports the failure.
-Home verifies the Laravel session and uses its role before displaying its content;
+Home shows a Spectrum 2 progress circle while it verifies the Laravel session
+and uses the verified role before displaying its content;
 an unauthenticated visitor is redirected to `/login`. If the session service is
 unavailable, Home offers a retry instead of treating the failure as a sign-out.
 

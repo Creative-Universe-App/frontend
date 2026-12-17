@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Button } from "@react-spectrum/s2/Button";
 import { LinkButton } from "@react-spectrum/s2/LinkButton";
+import { ProgressCircle } from "@react-spectrum/s2/ProgressCircle";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { Panel } from "@/components/Auth";
 import { getOnboardingStatus, signOutOfPortal } from "@/lib/portalSession";
@@ -72,7 +73,7 @@ export default function Status({ preview = false }: { preview?: boolean }) {
   }
 
   const content = {
-    loading: { title: "Checking status", description: "Loading your onboarding status…" },
+    loading: { title: "Checking status", description: "Loading your onboarding status" },
     pending: { title: "Awaiting approval", description: "Your Creative access request is awaiting approval. Please notify your leader so it can be reviewed." },
     rejected: { title: "Request declined", description: "Your Creative access request was declined." },
     error: { title: "Status unavailable", description: "We couldn't load your onboarding status." },
@@ -82,7 +83,11 @@ export default function Status({ preview = false }: { preview?: boolean }) {
     <Panel labelledBy="status-title" className="flex flex-col items-center gap-4 text-center">
       <Image src="/login/crea.svg" alt="Creative Universe" width={40} height={43} className={isDarkMode ? "invert" : undefined} unoptimized />
       <h1 id="status-title" className={`mt-3 ${style({ font: "heading-xl", color: "gray-900" })}`}>{content.title}</h1>
-      <p role="status" className={style({ font: "body", color: "gray-700" })}>{content.description}</p>
+      {status === "loading" ? (
+        <ProgressCircle size="L" isIndeterminate aria-label={content.description} />
+      ) : (
+        <p role="status" className={style({ font: "body", color: "gray-700" })}>{content.description}</p>
+      )}
       {status === "error" && <Button isDisabled={signingOut} onPress={() => { setStatus("loading"); setAttempt(value => value + 1); }}>Try again</Button>}
       {signOutError && <p role="alert">Could not sign out. Try again.</p>}
       <div className="contents" onClickCapture={handleSignInLink} onAuxClickCapture={handleSignInLink}>

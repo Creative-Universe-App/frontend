@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useTransition, type FormEvent } from "reac
 import { useRouter } from "next/navigation";
 import { Button } from "@react-spectrum/s2/Button";
 import { Picker, PickerItem } from "@react-spectrum/s2/Picker";
+import { ProgressCircle } from "@react-spectrum/s2/ProgressCircle";
 import { TextField } from "@react-spectrum/s2/TextField";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { Panel, FormHeader, SubmitButton, useAuthViewport } from "@/components/Auth";
@@ -128,7 +129,11 @@ export default function Form({ preview = false }: { preview?: boolean }) {
         {loadError ? <div className="mt-8 flex flex-col gap-4">
           <p role="alert">Onboarding details could not be loaded.</p>
           <Button onPress={() => { setLoadError(false); setAttempt(value => value + 1); }}>Try again</Button>
-        </div> : <p role="status" className="mt-8">Loading onboarding…</p>}
+        </div> : (
+          <div className="mt-8 flex justify-center">
+            <ProgressCircle size="L" isIndeterminate aria-label="Loading onboarding" />
+          </div>
+        )}
       </Panel>
     );
   }
