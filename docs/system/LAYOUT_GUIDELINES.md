@@ -112,6 +112,12 @@ export function HeaderSideExample() {
 
 `content-only` dan `header-only` tidak menambah scroll container; halaman atau fitur tetap memiliki scroll sesuai kebutuhannya. `header-side` membatasi frame ke tinggi viewport dan memberi Content Area scroll independen dari Navbar dan SideNav. Di grup Portal, frame halaman memasok konfigurasi ke AppShell bersama setelah hidrasi. Navbar mempertahankan instance selama navigasi sisi klien di dalam grup. Frame di luar grup mengelola navbarnya sendiri bila digunakan.
 
+### Verifikasi navbar bersama
+
+- Navigasikan melalui tautan aplikasi dan periksa bahwa elemen `nav[aria-label="Global navigation"]` tetap sama ketika berpindah antarhalaman Portal. Periksa Network untuk membedakan request avatar dari request profil milik konten. Muat ulang dokumen membuat instance baru, dan navbar Portal muncul setelah hidrasi.
+- Pada mobile, buka thread dari daftar Messages. Navbar harus tersembunyi selama thread aktif dan tampil kembali saat kembali ke daftar. Di Settings, sidebar dan panel aktif harus mengikuti parameter `section`.
+- Pada implementasi awal Portal, Chrome headless dengan respons API sintetis memverifikasi identitas navbar pada Notifications → Messages → thread mobile dan My Profile → Settings → Security. Alur pertama menghasilkan satu request profil untuk avatar. Build produksi dan smoke test HTTP pada 14 URL lulus. Hasil tersebut berlaku untuk alur yang diuji.
+
 ## 3. Responsive Grid
 
 Gunakan default breakpoint Tailwind CSS.
