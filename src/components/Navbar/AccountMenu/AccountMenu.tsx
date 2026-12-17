@@ -60,6 +60,7 @@ export default function AccountMenu({
   const { account } = usePrototypeAccount();
   const [portalAvatar, setPortalAvatar] = useState<{ name: string; src: string | null }>();
   const preview = pathname === "/playground" || pathname.startsWith("/playground/");
+  const avatarRoute = pathname === "/account" || pathname.startsWith("/account/") ? "/account" : pathname;
   const name = nameOverride ?? account.name;
   const email = emailOverride ?? account.email ?? account.username;
   const avatarSrc = avatarOverride ?? (!preview && portalAvatar
@@ -92,7 +93,7 @@ export default function AccountMenu({
       request?.abort();
       window.removeEventListener(accountPhotoChanged, refreshAvatar);
     };
-  }, [avatarOverride, pathname, preview]);
+  }, [avatarOverride, avatarRoute, preview]);
 
   async function signOut() {
     if (signingOut.current) return;

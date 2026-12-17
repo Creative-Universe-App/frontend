@@ -26,6 +26,10 @@ export function Layout({ variant, children, sideNav = {}, contentLayout, seconda
   const { stateControl, minimizedStyle, label = "App frame navigation", surface = "header", ...sideNavProps } = sideNav;
   const sideNavState = useAppSideNavState(stateControl, minimizedStyle);
   const closeMobileNavigation = sideNavState.onMobileOpenChange;
+  const selectedRoute = sideNavProps.selectedRoute;
+  useEffect(() => {
+    closeMobileNavigation(false);
+  }, [closeMobileNavigation, hasSideNav, selectedRoute]);
   useEffect(() => {
     if (!hasNavbar) return;
     function closeOnHashChange() { closeMobileNavigation(false); }
