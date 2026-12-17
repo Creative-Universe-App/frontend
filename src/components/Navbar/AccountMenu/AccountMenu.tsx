@@ -1,10 +1,11 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useRef } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { portalCsrfToken } from "@/lib/portalSession";
 
+import { accountPhotoChanged, accountPhotoSrc, accountRequest } from "@/components/Account/AccountData";
 import { useMobileViewport } from "@/hooks/useMobileViewport";
 import MobileDrawer from "@/components/MobileDrawer";
 import { getPrototypeIdentity } from "@/providers/prototypeIdentity";
@@ -54,12 +55,44 @@ export default function AccountMenu({
   const isMobile = useMobileViewport();
   const theme = useTheme();
   const router = useRouter();
+  const pathname = usePathname();
   const signingOut = useRef(false);
   const { account } = usePrototypeAccount();
+  const [portalAvatar, setPortalAvatar] = useState<{ name: string; src: string | null }>();
+  const preview = pathname === "/playground" || pathname.startsWith("/playground/");
   const name = nameOverride ?? account.name;
   const email = emailOverride ?? account.email ?? account.username;
-  const avatarSrc = avatarOverride ?? getAccountAvatar(name, account.avatarSrc);
+  const avatarSrc = avatarOverride ?? (!preview && portalAvatar
+    ? getAccountAvatar(nameOverride ?? portalAvatar.name, portalAvatar.src)
+    : getAccountAvatar(name, account.avatarSrc));
   const { role } = usePrototypeRole();
+
+  useEffect(() => {
+    if (preview || avatarOverride !== undefined) return;
+
+    let request: AbortController | undefined;
+    function refreshAvatar() {
+      request?.abort();
+      const controller = new AbortController();
+      request = controller;
+      accountRequest<{ name: string | null; username: string; photo_url: string | null }>("", { signal: controller.signal })
+        .then(profile => {
+          if (!controller.signal.aborted) {
+            setPortalAvatar({ name: profile.name ?? profile.username, src: accountPhotoSrc(profile.photo_url) });
+          }
+        })
+        .catch(() => {
+          if (!controller.signal.aborted) setPortalAvatar(undefined);
+        });
+    }
+
+    refreshAvatar();
+    window.addEventListener(accountPhotoChanged, refreshAvatar);
+    return () => {
+      request?.abort();
+      window.removeEventListener(accountPhotoChanged, refreshAvatar);
+    };
+  }, [avatarOverride, pathname, preview]);
 
   async function signOut() {
     if (signingOut.current) return;

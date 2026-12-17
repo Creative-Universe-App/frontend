@@ -5,7 +5,8 @@
 Panel **Ringkasan akun** menampilkan Kontak, Status dan keanggotaan, serta Akses aplikasi. Akses aplikasi menampilkan pintasan prototipe ke Crea AI, Pesan, Notifikasi, dan Beranda, bukan daftar izin per Sub App. Nilai kontak yang kosong ditampilkan sebagai Belum tersedia. Status Aktif ditampilkan untuk sesi Portal yang sudah menyelesaikan onboarding dan diizinkan mengakses profil.
 
 - Profil membaca identitas, kontak, foto, peran dan divisi dari Laravel. Divisi aktif non-Creative untuk anggota Doran diambil dari tabel departemen.
-- Laravel memvalidasi koreksi nama, perubahan WhatsApp, perpindahan divisi dan foto sesuai peran akun. Foto yang didukung adalah JPEG, PNG, dan WebP hingga 5 MiB.
+- Avatar di navbar memakai foto Portal yang sama dengan My Profile dan Settings. Navbar memperbarui avatar setelah pengguna menyimpan atau menghapus foto.
+- Laravel memvalidasi koreksi nama, perubahan WhatsApp, perpindahan divisi dan foto sesuai peran akun. Foto yang didukung adalah JPEG, PNG, dan WebP hingga 5 MiB. Setelah foto dipilih, pratinjau menampilkan **Change** untuk memilih ulang dan **Save** untuk menyimpan.
 - Security menampilkan sesi perangkat dan riwayat login berhasil yang tercatat. Pengguna bisa mengakhiri sesi lain atau keluar dari semua perangkat. Kata sandi Doran dikelola oleh Doran. Perubahan kata sandi Admin lokal mengikuti izin dari Laravel dan meminta login ulang setelah berhasil.
 - Preferences membaca dan menyimpan tema Auto, Light, atau Dark melalui Laravel. Bahasa mengikuti nilai yang didukung backend.
 

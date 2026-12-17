@@ -24,6 +24,12 @@ type Device = { id: number; device_label: string | null; last_activity_at: strin
 type History = { id: number; reason_code: string; created_at: string };
 type Theme = "auto" | "light" | "dark";
 
+export const accountPhotoChanged = "portal-account-photo-changed";
+
+export function accountPhotoSrc(photoUrl: string | null) {
+  return photoUrl ? `/api/portal/account/photo?v=${Date.now()}` : null;
+}
+
 export async function accountRequest<T>(path = "", init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
   headers.set("Accept", "application/json");
@@ -44,6 +50,21 @@ export async function accountRequest<T>(path = "", init: RequestInit = {}): Prom
     }
   }
   if (!response.ok) {
+    if (path === "/photo") {
+      switch (response.status) {
+        case 403: throw new Error("Your account does not have permission to change this photo.");
+        case 413: throw new Error("The photo is larger than the server allows. Choose a smaller file.");
+        case 419: throw new Error("Your session expired. Refresh the page and try again.");
+        case 422: {
+          const validation = await response.json().catch(() => null);
+          throw new Error(validation?.errors?.photo?.[0] ?? "The server could not read this photo. Choose a valid JPEG, PNG, or WebP.");
+        }
+        case 429: throw new Error("Too many photo requests. Wait a moment and try again.");
+      }
+      if (response.status >= 500) {
+        throw new Error(`The server could not update your photo (HTTP ${response.status}). Try again shortly.`);
+      }
+    }
     const validation = response.status === 422 ? await response.json() : null;
     throw new Error(validation?.message ?? "The account request could not be completed.");
   }
@@ -97,7 +118,7 @@ async function loadAccount(section: string | undefined, signal?: AbortSignal): P
     preferences,
     account: {
       name: profile.name ?? profile.username,
-      avatarSrc: profile.photo_url ? `/api/portal/account/photo?v=${Date.now()}` : null,
+      avatarSrc: accountPhotoSrc(profile.photo_url),
       username: profile.username,
       email: profile.email,
       whatsapp: profile.whatsapp_number,
