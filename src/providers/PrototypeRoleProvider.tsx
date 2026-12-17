@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import type { HomeRole } from "@/components/Home";
+import { portalSessionScope } from "@/lib/portalSession";
 
 const homeRoles = new Map<string, HomeRole>([
   ["admin", "admin"],
@@ -30,23 +31,23 @@ export function usePrototypeRole() {
 }
 
 export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
+  const scope = portalSessionScope(usePathname());
   const router = useRouter();
   const [result, setResult] = useState<{
-    pathname: string;
+    scope: string;
     status: Exclude<SessionStatus, "checking">;
     role: HomeRole | null;
   } | null>(null);
   const [attempt, setAttempt] = useState(0);
-  const [previousPathname, setPreviousPathname] = useState(pathname);
-  if (pathname !== previousPathname) {
-    setPreviousPathname(pathname);
+  const [previousScope, setPreviousScope] = useState(scope);
+  if (scope !== previousScope) {
+    setPreviousScope(scope);
     setResult(null);
   }
 
   useEffect(() => {
-    if (pathname === "/login" || pathname === "/onboarding" || pathname.startsWith("/onboarding/") ||
-        pathname === "/playground" || pathname.startsWith("/playground/")) return;
+    if (scope === "/login" || scope === "/onboarding" || scope.startsWith("/onboarding/") ||
+        scope === "/playground" || scope.startsWith("/playground/")) return;
 
     const controller = new AbortController();
 
@@ -60,7 +61,7 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
         if (controller.signal.aborted) return;
 
         if (response.status === 401 || response.status === 403) {
-          if (pathname === "/") router.replace("/login");
+          if (scope === "/") router.replace("/login");
           return;
         }
         if (!response.ok) throw new Error("Session check failed");
@@ -68,7 +69,7 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
         const session: { state?: unknown; role?: unknown } = await response.json();
         if (controller.signal.aborted) return;
         if (session.state === "onboarding_required" || session.state === "pending") {
-          if (pathname === "/") {
+          if (scope === "/") {
             router.replace(session.state === "pending" ? "/onboarding/status" : "/onboarding");
           }
           return;
@@ -76,15 +77,15 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
 
         const role = typeof session.role === "string" ? homeRoles.get(session.role) : undefined;
         if (session.state !== "completed" || !role) throw new Error("Unexpected session");
-        setResult({ pathname, status: "authenticated", role });
+        setResult({ scope, status: "authenticated", role });
       } catch {
-        if (!controller.signal.aborted) setResult({ pathname, status: "unavailable", role: null });
+        if (!controller.signal.aborted) setResult({ scope, status: "unavailable", role: null });
       }
     }
 
     void checkSession();
     return () => controller.abort();
-  }, [pathname, router, attempt]);
+  }, [scope, router, attempt]);
 
   function retrySession() {
     setResult(null);
@@ -93,8 +94,8 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
 
   return (
     <PrototypeRoleContext.Provider value={{
-      role: result?.pathname === pathname ? result.role : null,
-      sessionStatus: result?.pathname === pathname ? result.status : "checking",
+      role: result?.scope === scope ? result.role : null,
+      sessionStatus: result?.scope === scope ? result.status : "checking",
       retrySession,
     }}>
       {children}

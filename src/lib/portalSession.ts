@@ -1,3 +1,7 @@
+export function portalSessionScope(pathname: string): string {
+  return pathname === "/account" || pathname.startsWith("/account/") ? "/account" : pathname;
+}
+
 export async function portalCsrfToken(): Promise<string> {
   const response = await fetch("/api/portal/csrf", {
     headers: { Accept: "application/json" },

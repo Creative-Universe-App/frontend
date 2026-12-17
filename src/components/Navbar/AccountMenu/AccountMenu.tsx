@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { signOutOfPortal } from "@/lib/portalSession";
+import { portalSessionScope, signOutOfPortal } from "@/lib/portalSession";
 
 import { accountPhotoChanged, accountPhotoSrc, accountRequest } from "@/components/Account/AccountData";
 import { useMobileViewport } from "@/hooks/useMobileViewport";
@@ -60,7 +60,7 @@ export default function AccountMenu({
   const { account } = usePrototypeAccount();
   const [portalAvatar, setPortalAvatar] = useState<{ name: string; src: string | null }>();
   const preview = pathname === "/playground" || pathname.startsWith("/playground/");
-  const avatarRoute = pathname === "/account" || pathname.startsWith("/account/") ? "/account" : pathname;
+  const avatarRoute = portalSessionScope(pathname);
   const name = nameOverride ?? account.name;
   const email = emailOverride ?? account.email ?? account.username;
   const avatarSrc = avatarOverride ?? (!preview && portalAvatar
