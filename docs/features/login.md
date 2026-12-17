@@ -16,3 +16,5 @@ If Laravel cannot confirm sign-out, the menu action reports the failure.
 Home verifies the Laravel session and uses its role before displaying its content;
 an unauthenticated visitor is redirected to `/login`. If the session service is
 unavailable, Home offers a retry instead of treating the failure as a sign-out.
+
+**Sign in** shows a spinner from valid submission through the request and any resulting navigation. If submission fails, the button becomes available again.

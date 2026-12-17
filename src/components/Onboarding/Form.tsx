@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, useTransition, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@react-spectrum/s2/Button";
 import { Picker, PickerItem } from "@react-spectrum/s2/Picker";
 import { TextField } from "@react-spectrum/s2/TextField";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
-import { Panel, FormHeader, useAuthViewport } from "@/components/Auth";
+import { Panel, FormHeader, SubmitButton, useAuthViewport } from "@/components/Auth";
 import { departments } from "@/providers/prototypeAccount";
 import { normalizeWhatsApp } from "@/components/Account/profileValidation";
 import { getOnboardingStatus, portalCsrfToken, type OnboardingDepartment } from "@/lib/portalSession";
@@ -26,7 +26,9 @@ export default function Form({ preview = false }: { preview?: boolean }) {
   const [loadError, setLoadError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [submitError, setSubmitError] = useState("");
-  const [pending, setPending] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [navigating, startNavigation] = useTransition();
+  const pending = saving || navigating;
   const submitting = useRef(false);
 
   useEffect(() => {
@@ -54,7 +56,7 @@ export default function Form({ preview = false }: { preview?: boolean }) {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!options || submitting.current) return;
+    if (!options || submitting.current || navigating) return;
     setSubmitError("");
     if (step === "welcome") {
       setStep("name");
@@ -84,12 +86,12 @@ export default function Form({ preview = false }: { preview?: boolean }) {
     setErrors(next);
     if (next.division || next.whatsapp) return;
     if (preview) {
-      router.push(division === "Creative" ? "/onboarding/status" : "/");
+      startNavigation(() => router.push(division === "Creative" ? "/onboarding/status" : "/"));
       return;
     }
 
     submitting.current = true;
-    setPending(true);
+    setSaving(true);
     try {
       const csrf = await portalCsrfToken();
       const response = await fetch("/api/portal/onboarding", {
@@ -98,7 +100,7 @@ export default function Form({ preview = false }: { preview?: boolean }) {
         body: JSON.stringify({ name, department_code: division, whatsapp_number: `+62${nationalNumber}` }),
       });
       if (response.status === 401 || response.status === 403) {
-        router.replace("/login");
+        startNavigation(() => router.replace("/login"));
         return;
       }
       if (response.status === 422) {
@@ -110,12 +112,12 @@ export default function Form({ preview = false }: { preview?: boolean }) {
       if (!response.ok) throw new Error("Could not save onboarding.");
       const { state } = await response.json();
       if (state !== "pending" && state !== "completed") throw new Error("Unexpected onboarding state.");
-      router.replace(state === "pending" ? "/onboarding/status" : "/");
+      startNavigation(() => router.replace(state === "pending" ? "/onboarding/status" : "/"));
     } catch {
       setSubmitError("We couldn't save your details. Please try again.");
     } finally {
       submitting.current = false;
-      setPending(false);
+      setSaving(false);
     }
   }
 
@@ -145,7 +147,14 @@ export default function Form({ preview = false }: { preview?: boolean }) {
         {submitError && <p role="alert">{submitError}</p>}
         <div className="mt-2 flex flex-col gap-4 lg:items-end">
           <div className="flex flex-col gap-4 lg:flex-row-reverse lg:gap-2">
-            <Button type="submit" variant="primary" fillStyle="fill" size={buttonSize} isPending={pending} isDisabled={step === "welcome" ? false : step === "name" ? !name.trim() : step === "division" ? !division : !whatsapp.trim()} styles={isDesktop ? undefined : fullWidth}>{step === "whatsapp" ? "Continue" : "Next"}</Button>
+            <SubmitButton
+              size={buttonSize}
+              pending={pending}
+              isDisabled={step === "welcome" ? false : step === "name" ? !name.trim() : step === "division" ? !division : !whatsapp.trim()}
+              styles={isDesktop ? undefined : fullWidth}
+            >
+              {step === "whatsapp" ? "Continue" : "Next"}
+            </SubmitButton>
             {step !== "welcome" && <Button variant="secondary" fillStyle="outline" size={buttonSize} isDisabled={pending} onPress={() => setStep(step === "whatsapp" ? "division" : step === "division" ? "name" : "welcome")} styles={isDesktop ? undefined : fullWidth}>Back</Button>}
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, useTransition, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { portalCsrfToken } from "@/lib/portalSession";
 
@@ -16,7 +16,9 @@ export function useLoginForm(preview: boolean) {
   const [usernameError, setUsernameError] = useState("");
   const [passwordError, setPasswordError] = useState("");
   const [notice, setNotice] = useState("");
-  const [pending, setPending] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [navigating, startNavigation] = useTransition();
+  const pending = submitting || navigating;
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;
@@ -35,7 +37,7 @@ export function useLoginForm(preview: boolean) {
       return;
     }
 
-    setPending(true);
+    setSubmitting(true);
     try {
       const token = await portalCsrfToken();
 
@@ -80,13 +82,13 @@ export function useLoginForm(preview: boolean) {
       if (state !== "completed" && state !== "onboarding_required" && state !== "pending") {
         throw new Error("Unexpected login state");
       }
-      router.replace(destinations[state]);
+      startNavigation(() => router.replace(destinations[state]));
     } catch {
       setNotice("Sign-in is unavailable right now. Try again shortly.");
     } finally {
       setPassword("");
       setVisible(false);
-      setPending(false);
+      setSubmitting(false);
     }
   }
 

@@ -1,9 +1,8 @@
 "use client";
 
-import { Button } from "@react-spectrum/s2/Button";
 import { Divider } from "@react-spectrum/s2/Divider";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
-import { Panel, FormHeader, useAuthViewport } from "@/components/Auth";
+import { Panel, FormHeader, SubmitButton, useAuthViewport } from "@/components/Auth";
 import UsernameStep from "./UsernameStep";
 import PasswordStep from "./PasswordStep";
 import LoginSupport from "./LoginSupport";
@@ -33,16 +32,13 @@ export default function Form({ preview = false }: { preview?: boolean }) {
         <UsernameStep username={username} error={usernameError} size={fieldSize} onUsernameChange={updateUsername} />
         <PasswordStep password={password} visible={visible} pending={pending} error={passwordError} size={fieldSize} onPasswordChange={updatePassword} onVisibilityChange={setVisible} />
 
-        <Button
-          type="submit"
-          variant="primary"
-          fillStyle="fill"
+        <SubmitButton
           size={buttonSize}
-          isPending={pending}
+          pending={pending}
           styles={isDesktop ? style({ alignSelf: "end", marginTop: 8 }) : style({ width: "full", marginTop: 8 })}
         >
           Sign in
-        </Button>
+        </SubmitButton>
 
         {notice &&
           <p
