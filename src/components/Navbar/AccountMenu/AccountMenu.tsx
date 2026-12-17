@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { portalCsrfToken } from "@/lib/portalSession";
+import { signOutOfPortal } from "@/lib/portalSession";
 
 import { accountPhotoChanged, accountPhotoSrc, accountRequest } from "@/components/Account/AccountData";
 import { useMobileViewport } from "@/hooks/useMobileViewport";
@@ -98,14 +98,7 @@ export default function AccountMenu({
     if (signingOut.current) return;
     signingOut.current = true;
     try {
-      const token = await portalCsrfToken();
-      const result = await fetch("/api/portal/logout", {
-        method: "POST",
-        headers: { Accept: "application/json", "X-XSRF-TOKEN": token },
-      });
-      if (result.status !== 204 && result.status !== 401) {
-        throw new Error("Portal sign-out failed");
-      }
+      await signOutOfPortal();
       window.location.replace("/login");
     } catch {
       signingOut.current = false;

@@ -5,3 +5,5 @@
 Laravel persists the submission and determines the destination. `completed` goes to Home (`/`). `pending` opens `/onboarding/status`, which refreshes the status every 15 seconds while pending and responds to approval, rejection, and expired sessions. The component playground uses local preview data.
 
 **Continue** shows a spinner from valid submission through the request and any resulting navigation. If submission fails, the button becomes available again.
+
+**Back to sign in** on the status page revokes the current Portal session before opening `/login`. If sign-out cannot be confirmed, the status page shows an error and allows a retry.

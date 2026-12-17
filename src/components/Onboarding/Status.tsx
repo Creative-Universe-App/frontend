@@ -2,12 +2,12 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@react-spectrum/s2/Button";
 import { LinkButton } from "@react-spectrum/s2/LinkButton";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { Panel } from "@/components/Auth";
-import { getOnboardingStatus } from "@/lib/portalSession";
+import { getOnboardingStatus, signOutOfPortal } from "@/lib/portalSession";
 import { useTheme } from "@/providers/ThemeProvider";
 
 export default function Status({ preview = false }: { preview?: boolean }) {
@@ -15,16 +15,19 @@ export default function Status({ preview = false }: { preview?: boolean }) {
   const router = useRouter();
   const [status, setStatus] = useState<"loading" | "pending" | "rejected" | "error">(preview ? "pending" : "loading");
   const [attempt, setAttempt] = useState(0);
+  const [signingOut, setSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState(false);
+  const signOutInProgress = useRef(false);
 
   useEffect(() => {
-    if (preview) return;
+    if (preview || signingOut) return;
     const controller = new AbortController();
     let timer: ReturnType<typeof setTimeout> | undefined;
 
     async function check() {
       try {
         const result = await getOnboardingStatus(controller.signal);
-        if (controller.signal.aborted) return;
+        if (controller.signal.aborted || signOutInProgress.current) return;
         switch (result.state) {
           case "pending":
             setStatus("pending");
@@ -45,7 +48,22 @@ export default function Status({ preview = false }: { preview?: boolean }) {
       controller.abort();
       clearTimeout(timer);
     };
-  }, [attempt, preview, router]);
+  }, [attempt, preview, router, signingOut]);
+
+  async function backToSignIn() {
+    if (signOutInProgress.current) return;
+    signOutInProgress.current = true;
+    setSigningOut(true);
+    setSignOutError(false);
+    try {
+      await signOutOfPortal();
+      window.location.replace("/login");
+    } catch {
+      signOutInProgress.current = false;
+      setSigningOut(false);
+      setSignOutError(true);
+    }
+  }
 
   const content = {
     loading: { title: "Checking status", description: "Loading your onboarding status…" },
@@ -59,8 +77,23 @@ export default function Status({ preview = false }: { preview?: boolean }) {
       <Image src="/login/crea.svg" alt="Creative Universe" width={40} height={43} className={isDarkMode ? "invert" : undefined} unoptimized />
       <h1 id="status-title" className={`mt-3 ${style({ font: "heading-xl", color: "gray-900" })}`}>{content.title}</h1>
       <p role="status" className={style({ font: "body", color: "gray-700" })}>{content.description}</p>
-      {status === "error" && <Button onPress={() => { setStatus("loading"); setAttempt(value => value + 1); }}>Try again</Button>}
-      <LinkButton href="/login" variant="secondary" fillStyle="outline" size="L" styles={style({ width: "full", marginTop: 8 })}>Back to sign in</LinkButton>
+      {status === "error" && <Button isDisabled={signingOut} onPress={() => { setStatus("loading"); setAttempt(value => value + 1); }}>Try again</Button>}
+      {signOutError && <p role="alert">Could not sign out. Try again.</p>}
+      {preview ? (
+        <LinkButton href="/login" variant="secondary" fillStyle="outline" size="L" styles={style({ width: "full", marginTop: 8 })}>Back to sign in</LinkButton>
+      ) : (
+        <Button
+          onPress={backToSignIn}
+          isDisabled={signingOut}
+          aria-busy={signingOut}
+          variant="secondary"
+          fillStyle="outline"
+          size="L"
+          styles={style({ width: "full", marginTop: 8 })}
+        >
+          {signingOut ? "Signing out…" : "Back to sign in"}
+        </Button>
+      )}
     </Panel>
   );
 }

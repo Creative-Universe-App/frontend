@@ -11,6 +11,17 @@ export async function portalCsrfToken(): Promise<string> {
   return decodeURIComponent(cookie.slice(prefix.length));
 }
 
+export async function signOutOfPortal(): Promise<void> {
+  const token = await portalCsrfToken();
+  const response = await fetch("/api/portal/logout", {
+    method: "POST",
+    headers: { Accept: "application/json", "X-XSRF-TOKEN": token },
+  });
+  if (response.status !== 204 && response.status !== 401) {
+    throw new Error("Portal sign-out failed");
+  }
+}
+
 export type OnboardingDepartment = { code: string; name: string };
 
 type OnboardingStatus =
