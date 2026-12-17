@@ -15,3 +15,21 @@ Halaman menggunakan cookie sesi yang sama dengan Login. Aksi tulis menyertakan t
 Acuan produk: [View Pengaturan Akun](https://github.com/anjskurniawan/project-notes/blob/45a4c75e7d2504975b339b231a325783196f50b0/Creative%20Universe/Tampilan/Main%20App/Pengaturan%20Akun/View%20Pengaturan%20Akun.md).
 
 Account Settings memakai SettingsSection lokal untuk menyusun SectionHeader dan konten.
+
+## Temuan QA: navbar dimuat ulang saat navigasi
+
+Saat membuka My Profile, navbar sempat menampilkan avatar bawaan sebelum foto profil muncul. Pemeriksaan kode menemukan dua pemicu. Setiap halaman membuat `Layout` sendiri sehingga navigasi dapat membuat ulang `AppShell` dan `Navbar`. Efek avatar juga bergantung pada `pathname`, sehingga perubahan URL memicu ulang `GET /api/portal/account`. Konten profil mengambil endpoint yang sama untuk kebutuhannya sendiri.
+
+### Cara mengatasi
+
+1. Pasang satu `Layout` di layout route Account. Page My Profile dan Settings memasok konten melalui `children`. Pertahankan instance layout yang sama saat sidebar atau bagian Settings berubah. Gunakan ulang komponen App Frame dan aturan kepemilikannya. [Layout Guidelines](../system/LAYOUT_GUIDELINES.md#component-ownership)
+2. Pertahankan `header-only` untuk My Profile dan `header-side` untuk Settings. Pilihan `section` tetap mengatur panel Settings. Tutup drawer navigasi mobile saat pilihan berpindah.
+3. Gunakan satu cakupan efek avatar untuk `/account` dan turunannya. Muat avatar saat navbar terpasang dan segarkan saat foto disimpan atau dihapus. Konten My Profile dan Settings tetap mengambil data yang diperlukan tiap panel. [Layout route Account](../../src/app/account/layout.tsx) · [Account Menu](../../src/components/Navbar/AccountMenu/AccountMenu.tsx)
+
+Perbaikan ini berlaku selama navigasi sisi klien di dalam area Account. Masuk dari Home atau memuat ulang halaman tetap memulai navbar Account. Permintaan awal untuk avatar dan konten profil masih dapat berjalan terpisah.
+
+### Verifikasi
+
+- Buka `/account`, masuk ke `/account/settings`, pindah antara Profile, Security, dan Preferences, lalu kembali melalui navigasi aplikasi. Periksa di Chrome bahwa avatar tetap tampil, hanya ada satu navbar, panel terpilih sesuai URL, dan drawer mobile menutup setelah pemilihan.
+- Di Network, periksa pemicu setiap `GET /api/portal/account`. Permintaan dari panel baru wajar. Navigasi di dalam Account tidak seharusnya memicu permintaan tambahan dari Account Menu. Simpan atau hapus foto dengan akun QA, lalu pastikan avatar navbar ikut berubah.
+- Verifikasi yang sudah dilakukan mencakup HTTP `200` dan satu navbar pada `/account`, `/account/settings`, dan `/account/settings?section=security`, serta lint terarah dan TypeScript. Pemeriksaan ini belum membuktikan lifecycle navbar atau jumlah request selama navigasi di Chrome.
