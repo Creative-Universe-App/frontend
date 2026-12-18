@@ -20,7 +20,9 @@ Account Settings memakai SettingsSection lokal untuk menyusun SectionHeader dan 
 
 Judul panel tetap tampil saat data dimuat. [SettingsSkeleton](../../src/components/Account/Settings/SettingsSkeleton.tsx) mengikuti panel yang dipilih. Profile menampilkan placeholder foto, informasi pribadi, dan divisi. Security menampilkan placeholder password, sesi aktif, dan riwayat masuk. Preferences menampilkan placeholder tema dan bahasa. Skeleton memakai layout baris dan tabel yang sama, termasuk susunan vertikal pada layar kecil. Batang teks memakai ukuran seragam untuk deskripsi dan beberapa ukuran pendek untuk nilai. Pembaca layar mendapat satu status loading dan placeholder tidak menerima fokus.
 
-Untuk QA mobile, perlambat respons profil di Chrome dan buka tiap panel pada lebar 320–430 px. Periksa bahwa judul tetap di posisi yang sama, placeholder mengikuti susunan panel yang dipilih, dan halaman tidak bergulir horizontal ketika data tampil.
+Settings memakai ulang profil dan data panel yang sudah dimuat selama halaman Settings masih terbuka. Skeleton tampil saat panel pertama kali membutuhkan data. Setelah penyimpanan, hanya profil atau panel yang terdampak yang dimuat ulang. Data tersimpan di memori halaman dan dimuat kembali jika pengguna membuka ulang Settings.
+
+Untuk QA mobile, perlambat respons API di Chrome dan buka tiap panel pada lebar 320–430 px. Periksa bahwa judul tetap di posisi yang sama dan halaman tidak bergulir horizontal. Kembali ke panel yang sudah dibuka dan pastikan konten langsung tampil tanpa permintaan ulang. Simpan satu perubahan dan periksa nilai terbaru setelah berpindah panel.
 
 ## Skeleton My Profile
 

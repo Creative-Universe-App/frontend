@@ -15,7 +15,7 @@ export default function SettingsFrame() {
   return (
     <div lang="en" className={content}>
       <PageHeader title={label} lang="en" />
-      <AccountData key={section} section={section} loadingFallback={<SettingsSkeleton section={section} />}>
+      <AccountData section={section} loadingFallback={<SettingsSkeleton section={section} />}>
         <Settings section={section} />
       </AccountData>
     </div>

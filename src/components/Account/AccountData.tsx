@@ -1,10 +1,11 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@react-spectrum/s2/Button";
 import { portalCsrfToken, type OnboardingDepartment } from "@/lib/portalSession";
 import type { PrototypeAccount } from "@/providers/prototypeAccount";
+import type { SettingsSectionId } from "./Settings/settings.config";
 
 type Profile = {
   id: number;
@@ -98,82 +99,148 @@ export function useAccountData() {
   return data;
 }
 
-async function loadAccount(section: string | undefined, signal?: AbortSignal): Promise<Data> {
-  const profile = await accountRequest<Profile>("", { signal });
-  const [departments, security, history, preferences] = await Promise.all([
-    section === "profile" && profile.role === "member" && profile.provider === "doran"
-      ? accountRequest<{ departments: OnboardingDepartment[] }>("/departments", { signal }) : null,
-    section === "security"
-      ? accountRequest<{ current_device_id: number; devices: Device[] }>("/devices", { signal }) : null,
-    section === "security"
-      ? accountRequest<{ data: History[] }>("/history?type=sign-in", { signal }) : null,
-    section === "preferences"
-      ? accountRequest<Data["preferences"]>("/preferences", { signal }) : undefined,
-  ]);
+type AccountSection = SettingsSectionId | "overview";
+type PanelData = {
+  departments?: Data["departments"];
+  devices?: PrototypeAccount["devices"];
+  history?: Data["history"];
+  preferences?: Data["preferences"];
+};
 
-  return {
+async function loadProfile(signal?: AbortSignal) {
+  const profile = await accountRequest<Profile>("", { signal });
+  return { profile, avatarSrc: accountPhotoSrc(profile.photo_url) };
+}
+
+async function loadPanel(section: AccountSection, profile: Profile, signal?: AbortSignal): Promise<PanelData> {
+  switch (section) {
+    case "profile":
+      return profile.role === "member" && profile.provider === "doran"
+        ? accountRequest<{ departments: OnboardingDepartment[] }>("/departments", { signal })
+        : {};
+    case "security": {
+      const [security, history] = await Promise.all([
+        accountRequest<{ current_device_id: number; devices: Device[] }>("/devices", { signal }),
+        accountRequest<{ data: History[] }>("/history?type=sign-in", { signal }),
+      ]);
+      return {
+        devices: security.devices.map(device => ({
+          id: String(device.id),
+          device: device.device_label ?? "Unknown device",
+          browser: "",
+          kind: /mobile|iphone|android/i.test(device.device_label ?? "") ? "mobile" : "desktop",
+          activeAt: utcDate(device.last_activity_at),
+          current: device.id === security.current_device_id,
+        })),
+        history: history.data.map(event => ({ ...event, created_at: utcDate(event.created_at) })),
+      };
+    }
+    case "preferences":
+      return { preferences: await accountRequest<Data["preferences"]>("/preferences", { signal }) };
+    case "overview":
+      return {};
+  }
+}
+
+export default function AccountData({ section = "overview", children, loadingFallback }: {
+  section?: AccountSection;
+  children: ReactNode;
+  loadingFallback: ReactNode;
+}) {
+  const router = useRouter();
+  const [shared, setShared] = useState<Awaited<ReturnType<typeof loadProfile>>>();
+  const [panels, setPanels] = useState<Partial<Record<AccountSection, PanelData>>>({});
+  const [profileFailed, setProfileFailed] = useState(false);
+  const [failedPanel, setFailedPanel] = useState<AccountSection>();
+  const [expired, setExpired] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const panel = panels[section];
+
+  const redirectExpired = useCallback((error: unknown) => {
+    if (!(error instanceof AccountSessionExpired)) return false;
+    setExpired(true);
+    router.replace(error.destination);
+    return true;
+  }, [router]);
+
+  useEffect(() => {
+    if (shared || expired) return;
+    const controller = new AbortController();
+    loadProfile(controller.signal).then(result => {
+      if (!controller.signal.aborted) setShared(result);
+    }).catch(error => {
+      if (!controller.signal.aborted && !redirectExpired(error)) setProfileFailed(true);
+    });
+    return () => controller.abort();
+  }, [attempt, expired, redirectExpired, shared]);
+
+  useEffect(() => {
+    if (!shared || panel || expired) return;
+    const controller = new AbortController();
+    loadPanel(section, shared.profile, controller.signal).then(result => {
+      if (!controller.signal.aborted) {
+        setPanels(current => ({ ...current, [section]: result }));
+        setFailedPanel(current => current === section ? undefined : current);
+      }
+    }).catch(error => {
+      if (!controller.signal.aborted && !redirectExpired(error)) setFailedPanel(section);
+    });
+    return () => controller.abort();
+  }, [attempt, expired, panel, redirectExpired, section, shared]);
+
+  async function request<T>(path?: string, init?: RequestInit) {
+    try {
+      return await accountRequest<T>(path, init);
+    } catch (error) {
+      redirectExpired(error);
+      throw error;
+    }
+  }
+
+  if (expired) return loadingFallback;
+
+  if (!shared || !panel) return profileFailed || failedPanel === section ? (
+    <div className="flex flex-col items-start gap-4 py-8">
+      <p role="alert">Account details could not be loaded.</p>
+      <Button onPress={() => {
+        setProfileFailed(false);
+        setFailedPanel(undefined);
+        setAttempt(value => value + 1);
+      }}>Try again</Button>
+    </div>
+  ) : loadingFallback;
+
+  const { profile, avatarSrc } = shared;
+  const data: Data = {
     profile,
-    departments: departments?.departments ?? [],
-    history: (history?.data ?? []).map(event => ({ ...event, created_at: utcDate(event.created_at) })),
-    preferences,
+    departments: panel.departments ?? [],
+    history: panel.history ?? [],
+    preferences: panel.preferences,
     account: {
       name: profile.name ?? profile.username,
-      avatarSrc: accountPhotoSrc(profile.photo_url),
+      avatarSrc,
       username: profile.username,
       email: profile.email,
       whatsapp: profile.whatsapp_number,
       division: profile.department_name ?? profile.department_code ?? "—",
       roleLabel: profile.role.split("_").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" "),
       source: profile.provider === "doran" ? "Doran" : "Lokal",
-      devices: (security?.devices ?? []).map(device => ({
-        id: String(device.id),
-        device: device.device_label ?? "Unknown device",
-        browser: "",
-        kind: /mobile|iphone|android/i.test(device.device_label ?? "") ? "mobile" : "desktop",
-        activeAt: utcDate(device.last_activity_at),
-        current: device.id === security?.current_device_id,
-      })),
+      devices: panel.devices ?? [],
     },
   };
-}
 
-export default function AccountData({ section, children, loadingFallback }: {
-  section?: string;
-  children: ReactNode;
-  loadingFallback: ReactNode;
-}) {
-  const router = useRouter();
-  const [data, setData] = useState<Data>();
-  const [failed, setFailed] = useState(false);
-  const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    loadAccount(section, controller.signal).then(result => {
-      if (!controller.signal.aborted) setData(result);
-    }).catch(error => {
-      if (controller.signal.aborted) return;
-      if (error instanceof AccountSessionExpired) router.replace(error.destination);
-      else setFailed(true);
-    });
-    return () => controller.abort();
-  }, [attempt, router, section]);
-
-  async function request<T>(path?: string, init?: RequestInit) {
+  async function refresh() {
     try {
-      return await accountRequest<T>(path, init);
+      const reloadProfile = section === "profile" || section === "overview";
+      const latest = reloadProfile ? await loadProfile() : { profile, avatarSrc };
+      const result = await loadPanel(section, latest.profile);
+      if (reloadProfile) setShared(latest);
+      setPanels(current => ({ ...current, [section]: result }));
     } catch (error) {
-      if (error instanceof AccountSessionExpired) router.replace(error.destination);
+      redirectExpired(error);
       throw error;
     }
   }
 
-  if (!data) return failed ? (
-    <div className="flex flex-col items-start gap-4 py-8">
-      <p role="alert">Account details could not be loaded.</p>
-      <Button onPress={() => { setFailed(false); setAttempt(value => value + 1); }}>Try again</Button>
-    </div>
-  ) : loadingFallback;
-
-  return <AccountContext.Provider value={{ ...data, request, refresh: async () => setData(await loadAccount(section)) }}>{children}</AccountContext.Provider>;
+  return <AccountContext.Provider value={{ ...data, request, refresh }}>{children}</AccountContext.Provider>;
 }
