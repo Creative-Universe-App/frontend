@@ -9,6 +9,15 @@ import { getSettingsSection } from "./settings.config";
 
 const content = "flex w-full min-w-0 flex-col gap-6 px-4 md:gap-8 md:px-6";
 
+export function SettingsFrameLoading() {
+  return (
+    <div lang="en" className={content}>
+      <PageHeader title="Profile" lang="en" />
+      <SettingsSkeleton section="profile" />
+    </div>
+  );
+}
+
 export default function SettingsFrame() {
   const requestedSection = useSearchParams().get("section");
   const { id: section, label } = getSettingsSection(requestedSection);

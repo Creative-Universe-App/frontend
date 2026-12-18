@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useLayoutEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import Navbar from "@/components/Navbar";
+import { usePrototypeRole } from "@/providers/PrototypeRoleProvider";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 
 interface FrameOptions {
@@ -30,6 +31,7 @@ export function AppShell({ children, className, navigationTrigger, hideNavbar, h
 
 export function SharedAppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const { sessionStatus } = usePrototypeRole();
   const showInitialNavbar = pathname === "/account";
   const [frame, setFrame] = useState<FrameOptions | null>(null);
   const [hasFrame, setHasFrame] = useState(false);
@@ -44,7 +46,7 @@ export function SharedAppShell({ children }: { children: ReactNode }) {
       <Shell
         {...frame}
         hideNavbar={!hasFrame && !showInitialNavbar}
-        concealNavbar={frame ? frame.hideNavbar : !showInitialNavbar}
+        concealNavbar={frame ? frame.hideNavbar : !showInitialNavbar && sessionStatus !== "authenticated"}
         persistent
       >
         {children}

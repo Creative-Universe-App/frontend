@@ -6,11 +6,15 @@ import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { navigateWithinAccount } from "@/components/Account/accountNavigation";
 import { NavigationItem } from "@/components/AppSideNav";
 import { Layout } from "@/components/Layout";
+import { SettingsFrameLoading } from "@/components/Account/Settings/SettingsFrame";
 import { getSettingsSection, getSettingsSectionHref, settingsSections } from "@/components/Account/Settings/settings.config";
 
 function AccountSettingsFrame({ children }: { children: ReactNode }) {
   const section = getSettingsSection(useSearchParams().get("section")).id;
+  return <SettingsLayout section={section}>{children}</SettingsLayout>;
+}
 
+function SettingsLayout({ children, section }: { children: ReactNode; section: ReturnType<typeof getSettingsSection>["id"] }) {
   return (
     <Layout
       contentLayout="single"
@@ -43,7 +47,9 @@ export default function AccountRouteLayout({ children }: { children: ReactNode }
       if (!navigateWithinAccount(href)) router.push(href, options);
     }}>
       {settings ? (
-        <Suspense fallback={null}><AccountSettingsFrame>{children}</AccountSettingsFrame></Suspense>
+        <Suspense fallback={<SettingsLayout section="profile"><SettingsFrameLoading /></SettingsLayout>}>
+          <AccountSettingsFrame>{children}</AccountSettingsFrame>
+        </Suspense>
       ) : (
         <Layout variant="header-only" contentLayout="single">{children}</Layout>
       )}

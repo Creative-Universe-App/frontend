@@ -59,3 +59,5 @@ Saat membuka My Profile, navbar sempat menampilkan avatar bawaan sebelum foto pr
 - Uji respons gagal dan tombol Try again. Simpan perubahan profil, periksa nama atau avatar di navbar, lalu kembali ke panel. Uji juga sesi kedaluwarsa saat tab kembali aktif dan pastikan data lama tidak tampil setelah login baru.
 
 Kode drawer Account dimuat bersama navbar agar tap pertama tidak perlu menunggu unduhan JavaScript terpisah. Drawer dirender saat dibuka dan menggunakan profil Portal yang sudah tersedia.
+
+Saat berpindah dari Home ke Account Settings, navbar tetap terlihat selama sesi Portal sudah terverifikasi. Navbar melakukan prefetch route Settings, dan batas Suspense memakai skeleton Settings yang sudah ada saat konten belum siap. Uji Chrome Cloud 390 × 844 dengan akun development memverifikasi bahwa navbar yang sama dan area konten tetap terlihat pada frame yang diamati.

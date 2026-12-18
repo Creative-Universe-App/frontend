@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { signOutOfPortal } from "@/lib/portalSession";
 
@@ -63,6 +63,10 @@ export default function AccountMenu({
   const avatarSrc = avatarOverride ?? getAccountAvatar(name, profile ? shared?.avatarSrc ?? null : account.avatarSrc);
   const showAvatarSkeleton = persistent && avatarOverride === undefined && !profile;
   const { role } = usePrototypeRole();
+
+  useEffect(() => {
+    if (persistent && role) router.prefetch("/account/settings");
+  }, [persistent, role, router]);
 
   async function signOut() {
     if (signingOut.current) return;
