@@ -57,3 +57,5 @@ Saat membuka My Profile, navbar sempat menampilkan avatar bawaan sebelum foto pr
 - Buka Settings, kunjungi ketiga panel, lalu gunakan Kembali dan Maju. Pastikan judul, pilihan sidebar, dan URL cocok, drawer menutup, serta perubahan panel tidak meminta `_rsc`.
 - Dari Settings, buka Home, My Profile, lalu Settings. Selama tab aktif, periksa bahwa tidak ada tambahan GET sesi atau profil, skeleton, atau indikator pemeriksaan sesi. Ulangi dengan panel Security dan Preferences yang sudah dimuat.
 - Uji respons gagal dan tombol Try again. Simpan perubahan profil, periksa nama atau avatar di navbar, lalu kembali ke panel. Uji juga sesi kedaluwarsa saat tab kembali aktif dan pastikan data lama tidak tampil setelah login baru.
+
+Kode drawer Account dimuat bersama navbar agar tap pertama tidak perlu menunggu unduhan JavaScript terpisah. Drawer dirender saat dibuka dan menggunakan profil Portal yang sudah tersedia.

@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useRef } from "react";
 import { useRouter } from "next/navigation";
 import { signOutOfPortal } from "@/lib/portalSession";
@@ -28,12 +27,8 @@ import AccountIdentity from "./AccountIdentity";
 import ThemeSwitch from "./ThemeSwitch";
 import AccountActions from "./AccountActions";
 import type { AccountAction } from "./account.types";
+import AccountContent from "./AccountContent";
 import styles from "./AccountMenu.module.css";
-
-const AccountContent = dynamic(() => import("./AccountContent"), {
-  ssr: false,
-  loading: () => <div role="status" className="p-4">Loading account…</div>,
-});
 
 interface AccountMenuProps {
   name?: string;
