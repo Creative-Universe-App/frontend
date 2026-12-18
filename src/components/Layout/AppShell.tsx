@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useLayoutEffect, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 
@@ -28,6 +29,8 @@ export function AppShell({ children, className, navigationTrigger, hideNavbar, h
 }
 
 export function SharedAppShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const showInitialNavbar = pathname === "/account";
   const [frame, setFrame] = useState<FrameOptions | null>(null);
   const [hasFrame, setHasFrame] = useState(false);
   const registerFrame = useCallback((options: FrameOptions) => {
@@ -38,7 +41,12 @@ export function SharedAppShell({ children }: { children: ReactNode }) {
 
   return (
     <AppFrameContext.Provider value={registerFrame}>
-      <Shell {...frame} hideNavbar={!hasFrame} concealNavbar={!frame || frame.hideNavbar} persistent>
+      <Shell
+        {...frame}
+        hideNavbar={!hasFrame && !showInitialNavbar}
+        concealNavbar={frame ? frame.hideNavbar : !showInitialNavbar}
+        persistent
+      >
         {children}
       </Shell>
     </AppFrameContext.Provider>

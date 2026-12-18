@@ -19,6 +19,7 @@ import { ToastQueue } from "@react-spectrum/s2/Toast";
 
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { Avatar } from "@react-spectrum/s2/Avatar";
+import { Skeleton } from "@react-spectrum/s2/Skeleton";
 
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 
@@ -68,6 +69,7 @@ export default function AccountMenu({
   const avatarSrc = avatarOverride ?? (!preview && portalAvatar
     ? getAccountAvatar(nameOverride ?? portalAvatar.name, portalAvatar.src)
     : getAccountAvatar(name, account.avatarSrc));
+  const showAvatarSkeleton = !preview && avatarOverride === undefined && !portalAvatar;
   const { role } = usePrototypeRole();
 
   useEffect(() => {
@@ -85,7 +87,7 @@ export default function AccountMenu({
           }
         })
         .catch(() => {
-          if (!controller.signal.aborted) setPortalAvatar(undefined);
+          // Keep the avatar already shown if a refresh fails.
         });
     }
 
@@ -123,7 +125,14 @@ export default function AccountMenu({
 
   const trigger = (
     <ActionButton size="M" isQuiet aria-label="Account">
-      <Avatar src={avatarSrc} size={32} UNSAFE_className="navbar-avatar" />
+      <Skeleton isLoading={showAvatarSkeleton}>
+        <Avatar
+          src={showAvatarSkeleton ? undefined : avatarSrc}
+          alt=""
+          size={32}
+          UNSAFE_className="navbar-avatar"
+        />
+      </Skeleton>
     </ActionButton>
   );
 

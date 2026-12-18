@@ -16,6 +16,16 @@ Acuan produk: [View Pengaturan Akun](https://github.com/anjskurniawan/project-no
 
 Account Settings memakai SettingsSection lokal untuk menyusun SectionHeader dan konten.
 
+## Skeleton My Profile
+
+[`AccountData`](../../src/components/Account/AccountData.tsx) meminta data profil dan merender [`ProfileSkeleton`](../../src/components/Account/Profile/ProfileSkeleton.tsx) sebagai fallback khusus `/account`. Skeleton Spectrum 2 tampil di area konten sampai data tersedia. Pembaca layar mendapat status “Memuat profil” dan placeholder visual tidak bisa menerima fokus. Jika permintaan gagal, area konten menampilkan pesan kesalahan dan tombol **Try again**.
+
+- **Banner dan tombol.** Banner gradient langsung tampil. Teks sambutan dan nama profil baru muncul sesudah data siap. Kedua tombol menggunakan placeholder sebesar tombol aslinya dan berjajar jika ruang cukup, termasuk pada viewport mobile 390 px.
+- **Ringkasan akun.** Kontak, Akses aplikasi, dan Status dan keanggotaan masing-masing memakai satu batang panjang dan tiga batang pendek yang sama panjang. Layout panel yang sama menyediakan ruang saat pemuatan dan saat konten tampil. Nilai yang pecah menjadi beberapa baris dapat menambah tinggi panel setelah data tampil.
+- **Navbar.** Navbar My Profile ada pada HTML awal agar kemunculannya tidak mendorong konten ke bawah. Tombol Account mempertahankan area 32 × 32 px saat skeleton avatar Spectrum 2 berganti ke foto. Navbar menyimpan avatar yang sudah dimuat selama navigasi sisi klien di Portal.
+
+Untuk QA, muat ulang `/account` dengan jaringan diperlambat di Chrome DevTools, lalu bandingkan ukuran tombol, posisi navbar, dan tinggi Ringkasan akun sebelum dan sesudah data tampil. Uji di desktop dan viewport sentuh 390 × 844 px. Setelah foto siap, buka Settings dan kembali ke My Profile untuk memeriksa apakah avatar tetap tampil selama navigasi.
+
 ## Temuan QA: navbar dimuat ulang saat navigasi
 
 Saat membuka My Profile, navbar sempat menampilkan avatar bawaan sebelum foto profil muncul. Pemeriksaan kode menemukan dua pemicu. Setiap halaman membuat `Layout` sendiri sehingga navigasi dapat membuat ulang `AppShell` dan `Navbar`. Efek avatar juga bergantung pada `pathname`, sehingga perubahan URL memicu ulang `GET /api/portal/account`. Konten profil mengambil endpoint yang sama untuk kebutuhannya sendiri.
