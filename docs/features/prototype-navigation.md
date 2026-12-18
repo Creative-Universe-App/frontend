@@ -2,6 +2,14 @@
 
 Status: Approved, 2026-12-08. Prototype only.
 
+## Fokus development saat ini
+
+Enam halaman Portal yang aktif untuk development dan QA adalah `/`, `/login`, `/onboarding`, `/onboarding/status`, `/account`, dan `/account/settings`. Panel Profile, Security, dan Preferences tetap tersedia di route Settings.
+
+Tunda `/support`, kedua dashboard, `/crea-ai`, `/messages`, `/notifications`, kedua route detail Attention, dan `/explorer`. File halaman tersebut disimpan sebagai `paused-page.tsx` sehingga URL-nya memberi 404, termasuk saat dibuka dari tautan prototipe. Untuk membuka kembali sebuah halaman, kembalikan nama file itu ke `page.tsx` dan perbarui cakupan ini. Playground tetap tersedia untuk QA komponen. Batas ini berlaku pada halaman frontend. Login dan pengaturan akun tetap memakai API Portal yang sama.
+
+## Inventaris route prototipe
+
 | Route | Responsibility |
 |---|---|
 | `/` | Shared Home based on the signed-in Portal account's role |
