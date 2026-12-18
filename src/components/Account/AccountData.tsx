@@ -3,9 +3,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@react-spectrum/s2/Button";
-import { Skeleton } from "@react-spectrum/s2/Skeleton";
-import { Text } from "@react-spectrum/s2/Text";
-import { Avatar } from "@react-spectrum/s2/Avatar";
 import { portalCsrfToken, type OnboardingDepartment } from "@/lib/portalSession";
 import type { PrototypeAccount } from "@/providers/prototypeAccount";
 
@@ -143,7 +140,7 @@ async function loadAccount(section: string | undefined, signal?: AbortSignal): P
 export default function AccountData({ section, children, loadingFallback }: {
   section?: string;
   children: ReactNode;
-  loadingFallback?: ReactNode;
+  loadingFallback: ReactNode;
 }) {
   const router = useRouter();
   const [data, setData] = useState<Data>();
@@ -176,26 +173,7 @@ export default function AccountData({ section, children, loadingFallback }: {
       <p role="alert">Account details could not be loaded.</p>
       <Button onPress={() => { setFailed(false); setAttempt(value => value + 1); }}>Try again</Button>
     </div>
-  ) : loadingFallback ?? (
-    <div role="status" aria-label="Loading account" className="w-full px-4 py-8 md:px-6">
-      <Skeleton isLoading>
-      <div aria-hidden="true" className="mx-auto max-w-[1640px] space-y-8">
-        <Text>Account overview</Text>
-        <div className="grid gap-8 lg:grid-cols-[3fr_1fr]">
-          <div className="flex flex-col items-start gap-6 p-6">
-            <Text>Account details</Text>
-            {[1, 2, 3, 4].map(item => <Text key={item}>Account information and details</Text>)}
-          </div>
-          <div className="flex flex-col items-center gap-4 p-6">
-            <Avatar size={80} />
-            <Text>Account name</Text>
-            <Text>Account information</Text>
-          </div>
-        </div>
-      </div>
-      </Skeleton>
-    </div>
-  );
+  ) : loadingFallback;
 
   return <AccountContext.Provider value={{ ...data, request, refresh: async () => setData(await loadAccount(section)) }}>{children}</AccountContext.Provider>;
 }

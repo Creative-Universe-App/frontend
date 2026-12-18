@@ -1,18 +1,23 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import { PageHeader } from "@/components/PageHeader";
 import AccountData from "../AccountData";
 import Settings from "./Settings";
+import SettingsSkeleton from "./SettingsSkeleton";
 import { getSettingsSection } from "./settings.config";
 
-const content = "w-full px-4 md:px-6";
+const content = "flex w-full min-w-0 flex-col gap-6 px-4 md:gap-8 md:px-6";
 
 export default function SettingsFrame() {
   const requestedSection = useSearchParams().get("section");
-  const { id: section } = getSettingsSection(requestedSection);
+  const { id: section, label } = getSettingsSection(requestedSection);
   return (
     <div lang="en" className={content}>
-      <AccountData key={section} section={section}><Settings section={section} /></AccountData>
+      <PageHeader title={label} lang="en" />
+      <AccountData key={section} section={section} loadingFallback={<SettingsSkeleton section={section} />}>
+        <Settings section={section} />
+      </AccountData>
     </div>
   );
 }

@@ -1,0 +1,14 @@
+.list { overflow-x: auto; }
+.action { display: flex; justify-content: flex-end; }
+.button, .wideButton {
+  display: block;
+  block-size: 32px;
+  inline-size: 72px;
+  max-inline-size: 100%;
+  border-radius: 9999px;
+}
+.wideButton { inline-size: 112px; }
+
+@media (pointer: coarse) {
+  .button, .wideButton { block-size: 40px; }
+}
