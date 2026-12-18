@@ -7,7 +7,7 @@ export default function BrandLink() {
   const { isDarkMode } = useTheme();
   return (
     <Link href="/" aria-label="Creative Universe">
-      <Image src={appBrand} width={32} height={32} alt="" className={`block size-8 ${isDarkMode ? "invert" : ""}`} unoptimized />
+      <Image src={appBrand} width={32} height={32} alt="" loading="eager" className={`block size-8 ${isDarkMode ? "invert" : ""}`} unoptimized />
     </Link>
   );
 }
