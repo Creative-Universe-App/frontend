@@ -1,11 +1,11 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
-import { portalSessionScope, signOutOfPortal } from "@/lib/portalSession";
+import { useRef } from "react";
+import { useRouter } from "next/navigation";
+import { signOutOfPortal } from "@/lib/portalSession";
 
-import { accountPhotoChanged, accountPhotoSrc, accountRequest } from "@/components/Account/AccountData";
+import { usePortalProfile } from "@/components/Account/AccountData";
 import { useMobileViewport } from "@/hooks/useMobileViewport";
 import MobileDrawer from "@/components/MobileDrawer";
 import { getPrototypeIdentity } from "@/providers/prototypeIdentity";
@@ -58,46 +58,15 @@ export default function AccountMenu({
   const isMobile = useMobileViewport();
   const theme = useTheme();
   const router = useRouter();
-  const pathname = usePathname();
   const signingOut = useRef(false);
   const { account } = usePrototypeAccount();
-  const [portalAvatar, setPortalAvatar] = useState<{ name: string; src: string | null }>();
-  const preview = pathname === "/playground" || pathname.startsWith("/playground/");
-  const avatarRoute = persistent ? "portal" : portalSessionScope(pathname);
-  const name = nameOverride ?? account.name;
-  const email = emailOverride ?? account.email ?? account.username;
-  const avatarSrc = avatarOverride ?? (!preview && portalAvatar
-    ? getAccountAvatar(nameOverride ?? portalAvatar.name, portalAvatar.src)
-    : getAccountAvatar(name, account.avatarSrc));
-  const showAvatarSkeleton = !preview && avatarOverride === undefined && !portalAvatar;
+  const shared = usePortalProfile();
+  const profile = persistent ? shared?.profile : undefined;
+  const name = nameOverride ?? profile?.name ?? profile?.username ?? account.name;
+  const email = emailOverride ?? profile?.email ?? profile?.username ?? account.email ?? account.username;
+  const avatarSrc = avatarOverride ?? getAccountAvatar(name, profile ? shared?.avatarSrc ?? null : account.avatarSrc);
+  const showAvatarSkeleton = persistent && avatarOverride === undefined && !profile;
   const { role } = usePrototypeRole();
-
-  useEffect(() => {
-    if (preview || avatarOverride !== undefined) return;
-
-    let request: AbortController | undefined;
-    function refreshAvatar() {
-      request?.abort();
-      const controller = new AbortController();
-      request = controller;
-      accountRequest<{ name: string | null; username: string; photo_url: string | null }>("", { signal: controller.signal })
-        .then(profile => {
-          if (!controller.signal.aborted) {
-            setPortalAvatar({ name: profile.name ?? profile.username, src: accountPhotoSrc(profile.photo_url) });
-          }
-        })
-        .catch(() => {
-          // Keep the avatar already shown if a refresh fails.
-        });
-    }
-
-    refreshAvatar();
-    window.addEventListener(accountPhotoChanged, refreshAvatar);
-    return () => {
-      request?.abort();
-      window.removeEventListener(accountPhotoChanged, refreshAvatar);
-    };
-  }, [avatarOverride, avatarRoute, preview]);
 
   async function signOut() {
     if (signingOut.current) return;
@@ -150,7 +119,7 @@ export default function AccountMenu({
             <AccountContent
               name={name}
               email={email}
-              division={role === "user" && account.division !== "Marketing"
+              division={profile ? profile.department_name ?? profile.department_code ?? "—" : role === "user" && account.division !== "Marketing"
                 ? `${account.division} Division · User`
                 : getPrototypeIdentity(role ?? "creative").division}
               avatarSrc={avatarSrc}

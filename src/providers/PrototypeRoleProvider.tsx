@@ -83,8 +83,16 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
       }
     }
 
+    function checkOnReturn() {
+      if (document.visibilityState === "visible") void checkSession();
+    }
+
     void checkSession();
-    return () => controller.abort();
+    document.addEventListener("visibilitychange", checkOnReturn);
+    return () => {
+      controller.abort();
+      document.removeEventListener("visibilitychange", checkOnReturn);
+    };
   }, [scope, router, attempt]);
 
   function retrySession() {

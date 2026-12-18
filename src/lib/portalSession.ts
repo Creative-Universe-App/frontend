@@ -1,5 +1,5 @@
 export function portalSessionScope(pathname: string): string {
-  return pathname === "/account" || pathname.startsWith("/account/") ? "/account" : pathname;
+  return pathname === "/account" || pathname.startsWith("/account/") ? "/" : pathname;
 }
 
 export async function portalCsrfToken(): Promise<string> {

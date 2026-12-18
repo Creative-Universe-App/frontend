@@ -25,13 +25,11 @@ type Device = { id: number; device_label: string | null; last_activity_at: strin
 type History = { id: number; reason_code: string; created_at: string };
 type Theme = "auto" | "light" | "dark";
 
-export const accountPhotoChanged = "portal-account-photo-changed";
-
-export function accountPhotoSrc(photoUrl: string | null) {
+function accountPhotoSrc(photoUrl: string | null) {
   return photoUrl ? `/api/portal/account/photo?v=${Date.now()}` : null;
 }
 
-export async function accountRequest<T>(path = "", init: RequestInit = {}): Promise<T> {
+async function accountRequest<T>(path = "", init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
   headers.set("Accept", "application/json");
   if (init.method && init.method !== "GET") {
@@ -112,10 +110,14 @@ async function loadProfile(signal?: AbortSignal) {
   return { profile, avatarSrc: accountPhotoSrc(profile.photo_url) };
 }
 
+function needsDepartments(profile: Profile) {
+  return profile.role === "member" && profile.provider === "doran";
+}
+
 async function loadPanel(section: AccountSection, profile: Profile, signal?: AbortSignal): Promise<PanelData> {
   switch (section) {
     case "profile":
-      return profile.role === "member" && profile.provider === "doran"
+      return needsDepartments(profile)
         ? accountRequest<{ departments: OnboardingDepartment[] }>("/departments", { signal })
         : {};
     case "security": {
@@ -142,23 +144,38 @@ async function loadPanel(section: AccountSection, profile: Profile, signal?: Abo
   }
 }
 
-export default function AccountData({ section = "overview", children, loadingFallback }: {
-  section?: AccountSection;
-  children: ReactNode;
-  loadingFallback: ReactNode;
-}) {
+type SharedProfile = Awaited<ReturnType<typeof loadProfile>>;
+const emptyPanel: PanelData = {};
+type Panels = Partial<Record<AccountSection, PanelData>>;
+
+const PortalAccountContext = createContext<{
+  shared?: SharedProfile;
+  setShared: (value: SharedProfile) => void;
+  panels: Panels;
+  setPanels: (update: (current: Panels) => Panels) => void;
+  profileFailed: boolean;
+  retryProfile: () => void;
+  expired: boolean;
+  redirectExpired: (error: unknown) => boolean;
+} | null>(null);
+
+export function usePortalProfile() {
+  return useContext(PortalAccountContext)?.shared;
+}
+
+export function PortalAccountProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
-  const [shared, setShared] = useState<Awaited<ReturnType<typeof loadProfile>>>();
-  const [panels, setPanels] = useState<Partial<Record<AccountSection, PanelData>>>({});
+  const [shared, setShared] = useState<SharedProfile>();
+  const [panels, setPanels] = useState<Panels>({});
   const [profileFailed, setProfileFailed] = useState(false);
-  const [failedPanel, setFailedPanel] = useState<AccountSection>();
   const [expired, setExpired] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const panel = panels[section];
 
   const redirectExpired = useCallback((error: unknown) => {
     if (!(error instanceof AccountSessionExpired)) return false;
     setExpired(true);
+    setShared(undefined);
+    setPanels({});
     router.replace(error.destination);
     return true;
   }, [router]);
@@ -175,6 +192,56 @@ export default function AccountData({ section = "overview", children, loadingFal
   }, [attempt, expired, redirectExpired, shared]);
 
   useEffect(() => {
+    if (!shared || expired) return;
+    const controller = new AbortController();
+    const { id, role } = shared.profile;
+    async function verifyAccount() {
+      if (document.visibilityState !== "visible") return;
+      try {
+        const latest = await loadProfile(controller.signal);
+        if (controller.signal.aborted) return;
+        if (latest.profile.id !== id || latest.profile.role !== role) {
+          window.location.reload();
+          return;
+        }
+        setShared(latest);
+      } catch (error) {
+        if (!controller.signal.aborted) redirectExpired(error);
+      }
+    }
+    document.addEventListener("visibilitychange", verifyAccount);
+    return () => {
+      controller.abort();
+      document.removeEventListener("visibilitychange", verifyAccount);
+    };
+  }, [shared, expired, redirectExpired]);
+
+  function retryProfile() {
+    setProfileFailed(false);
+    setAttempt(value => value + 1);
+  }
+
+  return (
+    <PortalAccountContext.Provider value={{ shared, setShared, panels, setPanels, profileFailed, retryProfile, expired, redirectExpired }}>
+      {children}
+    </PortalAccountContext.Provider>
+  );
+}
+
+export default function AccountData({ section = "overview", children, loadingFallback }: {
+  section?: AccountSection;
+  children: ReactNode;
+  loadingFallback: ReactNode;
+}) {
+  const cache = useContext(PortalAccountContext);
+  if (!cache) throw new Error("PortalAccountProvider is required");
+  const { shared, setShared, panels, setPanels, profileFailed, retryProfile, expired, redirectExpired } = cache;
+  const [failedPanel, setFailedPanel] = useState<AccountSection>();
+  const [attempt, setAttempt] = useState(0);
+  const profileOnly = section === "overview" || (section === "profile" && shared && !needsDepartments(shared.profile));
+  const panel = profileOnly ? emptyPanel : panels[section];
+
+  useEffect(() => {
     if (!shared || panel || expired) return;
     const controller = new AbortController();
     loadPanel(section, shared.profile, controller.signal).then(result => {
@@ -186,7 +253,7 @@ export default function AccountData({ section = "overview", children, loadingFal
       if (!controller.signal.aborted && !redirectExpired(error)) setFailedPanel(section);
     });
     return () => controller.abort();
-  }, [attempt, expired, panel, redirectExpired, section, shared]);
+  }, [attempt, expired, panel, redirectExpired, section, shared, setPanels]);
 
   async function request<T>(path?: string, init?: RequestInit) {
     try {
@@ -203,7 +270,7 @@ export default function AccountData({ section = "overview", children, loadingFal
     <div className="flex flex-col items-start gap-4 py-8">
       <p role="alert">Account details could not be loaded.</p>
       <Button onPress={() => {
-        setProfileFailed(false);
+        if (profileFailed) retryProfile();
         setFailedPanel(undefined);
         setAttempt(value => value + 1);
       }}>Try again</Button>
@@ -233,8 +300,14 @@ export default function AccountData({ section = "overview", children, loadingFal
     try {
       const reloadProfile = section === "profile" || section === "overview";
       const latest = reloadProfile ? await loadProfile() : { profile, avatarSrc };
+      if (reloadProfile) {
+        if (latest.profile.id !== profile.id || latest.profile.role !== profile.role) {
+          window.location.reload();
+          return;
+        }
+        setShared(latest);
+      }
       const result = await loadPanel(section, latest.profile);
-      if (reloadProfile) setShared(latest);
       setPanels(current => ({ ...current, [section]: result }));
     } catch (error) {
       redirectExpired(error);

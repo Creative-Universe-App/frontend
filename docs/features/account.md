@@ -20,7 +20,14 @@ Account Settings memakai SettingsSection lokal untuk menyusun SectionHeader dan 
 
 Judul panel tetap tampil saat data dimuat. [SettingsSkeleton](../../src/components/Account/Settings/SettingsSkeleton.tsx) mengikuti panel yang dipilih. Profile menampilkan placeholder foto, informasi pribadi, dan divisi. Security menampilkan placeholder password, sesi aktif, dan riwayat masuk. Preferences menampilkan placeholder tema dan bahasa. Skeleton memakai layout baris dan tabel yang sama, termasuk susunan vertikal pada layar kecil. Batang teks memakai ukuran seragam untuk deskripsi dan beberapa ukuran pendek untuk nilai. Pembaca layar mendapat satu status loading dan placeholder tidak menerima fokus.
 
-Settings memakai ulang profil dan data panel yang sudah dimuat selama halaman Settings masih terbuka. Skeleton tampil saat panel pertama kali membutuhkan data. Setelah penyimpanan, hanya profil atau panel yang terdampak yang dimuat ulang. Data tersimpan di memori halaman dan dimuat kembali jika pengguna membuka ulang Settings.
+### Cache selama navigasi Portal
+
+[Layout Portal](../../src/app/(portal)/layout.tsx) memasang [PortalAccountProvider](../../src/components/Account/AccountData.tsx). Home, My Profile, dan Settings berbagi hasil verifikasi sesi dan satu profil untuk navbar serta konten akun. Cache hanya hidup di memori tab. Keluar dari grup Portal, logout, atau memuat ulang dokumen mengakhiri cache. Laravel tetap memeriksa akses setiap permintaan.
+
+- My Profile dan Profile memakai profil yang tersedia. Profile juga membutuhkan katalog divisi untuk anggota Doran. Security mengambil perangkat dan riwayat secara paralel. Preferences mengambil preferensi. Skeleton hanya tampil jika data yang dibutuhkan belum ada.
+- Setiap panel yang berhasil dimuat tetap tersedia setelah pengguna mengunjungi Home atau My Profile. Simpan profil atau foto memperbarui profil bersama. Perubahan perangkat atau preferensi memuat ulang panel terkait. Perubahan dari perangkat lain pada data panel bisa baru terlihat setelah halaman dimuat ulang.
+- Saat tab kembali terlihat, aplikasi memeriksa sesi dan profil di latar belakang. Pergantian ID atau peran memicu muat ulang. Respons sesi kedaluwarsa mengarahkan pengguna ke login.
+- [Layout Account](../../src/app/(portal)/account/layout.tsx) memakai History API untuk tiga tautan panel Settings. Perubahan `?section=` memperbarui pilihan melalui `useSearchParams` tanpa meminta halaman ke server. Kembali dan Maju mengikuti riwayat panel. Navigasi antarhalaman tetap memakai router Next.js.
 
 Untuk QA mobile, perlambat respons API di Chrome dan buka tiap panel pada lebar 320–430 px. Periksa bahwa judul tetap di posisi yang sama dan halaman tidak bergulir horizontal. Kembali ke panel yang sudah dibuka dan pastikan konten langsung tampil tanpa permintaan ulang. Simpan satu perubahan dan periksa nilai terbaru setelah berpindah panel.
 
@@ -42,12 +49,10 @@ Saat membuka My Profile, navbar sempat menampilkan avatar bawaan sebelum foto pr
 
 1. Pasang navbar bersama di layout route Portal. Layout route Account memilih variant untuk kedua halaman. Page My Profile dan Settings memasok konten melalui `children`. Pertahankan instance layout yang sama saat sidebar atau bagian Settings berubah. Gunakan ulang komponen App Frame dan aturan kepemilikannya. [Layout Guidelines](../system/LAYOUT_GUIDELINES.md#component-ownership)
 2. Pertahankan `header-only` untuk My Profile dan `header-side` untuk Settings. Pilihan `section` tetap mengatur panel Settings. Tutup drawer navigasi mobile saat pilihan berpindah.
-3. Pertahankan avatar sepanjang navigasi dalam Portal. Cakupan verifikasi sesi bersama tetap berlaku untuk `/account` dan turunannya. Muat avatar saat navbar terpasang dan segarkan saat foto disimpan atau dihapus. Pertahankan hasil verifikasi sesi dan role di memori selama navigasi dalam Account, lalu periksa ulang saat masuk kembali dari area lain. Konten My Profile dan Settings tetap mengambil data yang diperlukan tiap panel. Laravel tetap memeriksa sesi dan izin pada setiap permintaan profil. [Layout route Account](../../src/app/(portal)/account/layout.tsx) · [Account Menu](../../src/components/Navbar/AccountMenu/AccountMenu.tsx) · [Provider sesi](../../src/providers/PrototypeRoleProvider.tsx)
-
-Navbar berlaku selama navigasi sisi klien dalam grup Portal, termasuk saat masuk dari Home. Memuat ulang dokumen atau keluar dari grup Portal memulai instance baru saat kembali. Permintaan awal untuk avatar dan konten profil masih dapat berjalan terpisah.
+3. [Account Menu](../../src/components/Navbar/AccountMenu/AccountMenu.tsx) membaca identitas dan avatar dari profil bersama. [Provider sesi](../../src/providers/PrototypeRoleProvider.tsx) memakai cakupan yang sama untuk Home dan Account.
 
 ### Verifikasi
 
-- Buka `/account`, masuk ke `/account/settings`, pindah antara Profile, Security, dan Preferences, lalu kembali melalui navigasi aplikasi. Periksa di Chrome bahwa avatar tetap tampil, hanya ada satu navbar, panel terpilih sesuai URL, dan drawer mobile menutup setelah pemilihan.
-- Di Network, periksa `GET /api/portal/session` dan pemicu setiap `GET /api/portal/account`. Navigasi di dalam Account tidak seharusnya memicu verifikasi sesi tambahan atau request avatar dari Account Menu. Permintaan profil dari panel baru wajar. Simpan atau hapus foto dengan akun QA, lalu pastikan avatar navbar ikut berubah. Logout dan buka Account kembali untuk memeriksa akses tanpa sesi.
-- Chrome headless dengan respons API sintetis memverifikasi bahwa elemen navbar yang sama bertahan dari My Profile ke Settings dan Security, dan sidebar Settings tetap tersedia. Build produksi dan pemeriksaan HTTP `200` untuk URL Account lulus. Pembaruan setelah simpan atau hapus foto masih perlu diuji di Chrome dengan akun QA.
+- Buka Settings, kunjungi ketiga panel, lalu gunakan Kembali dan Maju. Pastikan judul, pilihan sidebar, dan URL cocok, drawer menutup, serta perubahan panel tidak meminta `_rsc`.
+- Dari Settings, buka Home, My Profile, lalu Settings. Selama tab aktif, periksa bahwa tidak ada tambahan GET sesi atau profil, skeleton, atau indikator pemeriksaan sesi. Ulangi dengan panel Security dan Preferences yang sudah dimuat.
+- Uji respons gagal dan tombol Try again. Simpan perubahan profil, periksa nama atau avatar di navbar, lalu kembali ke panel. Uji juga sesi kedaluwarsa saat tab kembali aktif dan pastikan data lama tidak tampil setelah login baru.

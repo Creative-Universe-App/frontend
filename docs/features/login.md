@@ -13,7 +13,7 @@ account awaiting approval goes to `/onboarding/status`. Both pages use the
 **Sign out** in the navbar Account menu revokes the current Laravel device
 session and returns to `/login`. An expired session also returns to `/login`.
 If Laravel cannot confirm sign-out, the menu action reports the failure.
-Home shows a Spectrum 2 progress circle while it verifies the Laravel session
+Home shares the [Portal session and account cache](account.md#cache-selama-navigasi-portal) with Account. It shows a Spectrum 2 progress circle during initial verification
 and uses the verified role before displaying its content;
 an unauthenticated visitor is redirected to `/login`. If the session service is
 unavailable, Home offers a retry instead of treating the failure as a sign-out.

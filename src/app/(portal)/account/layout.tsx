@@ -1,30 +1,40 @@
 "use client";
 
 import { Suspense, type ReactNode } from "react";
-import { useSearchParams, useSelectedLayoutSegment } from "next/navigation";
+import { RouterProvider } from "react-aria-components";
+import { useRouter, useSearchParams, useSelectedLayoutSegment } from "next/navigation";
 import { NavigationItem } from "@/components/AppSideNav";
 import { Layout } from "@/components/Layout";
 import { getSettingsSection, getSettingsSectionHref, settingsSections } from "@/components/Account/Settings/settings.config";
 
 function AccountSettingsFrame({ children }: { children: ReactNode }) {
+  const router = useRouter();
   const section = getSettingsSection(useSearchParams().get("section")).id;
 
   return (
-    <Layout
-      contentLayout="single"
-      variant="header-side"
-      contentBackground="layer-1"
-      sideNav={{
-        label: "Account navigation",
-        stateControl: "hamburger",
-        selectedRoute: getSettingsSectionHref(section),
-        children: settingsSections.map(({ id, label, Icon }) => (
-          <NavigationItem key={id} id={id} href={getSettingsSectionHref(id)} icon={<Icon />} label={label} />
-        )),
-      }}
-    >
-      {children}
-    </Layout>
+    <RouterProvider navigate={(href, options) => {
+      if (settingsSections.some(item => getSettingsSectionHref(item.id) === href)) {
+        if (location.pathname + location.search !== href) window.history.pushState(null, "", href);
+        return;
+      }
+      router.push(href, options);
+    }}>
+      <Layout
+        contentLayout="single"
+        variant="header-side"
+        contentBackground="layer-1"
+        sideNav={{
+          label: "Account navigation",
+          stateControl: "hamburger",
+          selectedRoute: getSettingsSectionHref(section),
+          children: settingsSections.map(({ id, label, Icon }) => (
+            <NavigationItem key={id} id={id} href={getSettingsSectionHref(id)} icon={<Icon />} label={label} />
+          )),
+        }}
+      >
+        {children}
+      </Layout>
+    </RouterProvider>
   );
 }
 

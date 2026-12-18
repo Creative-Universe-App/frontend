@@ -7,7 +7,7 @@ import { Form } from "@react-spectrum/s2/Form";
 import { Picker, PickerItem } from "@react-spectrum/s2/Picker";
 import { TextField } from "@react-spectrum/s2/TextField";
 import { ToastQueue } from "@react-spectrum/s2/Toast";
-import { accountPhotoChanged, useAccountData } from "../AccountData";
+import { useAccountData } from "../AccountData";
 import PhotoEditor from "./PhotoEditor";
 import { normalizeWhatsApp } from "../profileValidation";
 import { fieldWidth } from "../account.styles";
@@ -78,7 +78,6 @@ export default function Profile() {
     const body = new FormData();
     if (file) body.set("photo", file);
     await request("/photo", file ? { method: "POST", body } : { method: "DELETE" });
-    window.dispatchEvent(new Event(accountPhotoChanged));
     await refresh();
   }
 
