@@ -27,7 +27,7 @@ Judul panel tetap tampil saat data dimuat. [SettingsSkeleton](../../src/componen
 - My Profile dan Profile memakai profil yang tersedia. Profile juga membutuhkan katalog divisi untuk anggota Doran. Security mengambil perangkat dan riwayat secara paralel. Preferences mengambil preferensi. Skeleton hanya tampil jika data yang dibutuhkan belum ada.
 - Setiap panel yang berhasil dimuat tetap tersedia setelah pengguna mengunjungi Home atau My Profile. Simpan profil atau foto memperbarui profil bersama. Perubahan perangkat atau preferensi memuat ulang panel terkait. Perubahan dari perangkat lain pada data panel bisa baru terlihat setelah halaman dimuat ulang.
 - Saat tab kembali terlihat, aplikasi memeriksa sesi dan profil di latar belakang. Pergantian ID atau peran memicu muat ulang. Respons sesi kedaluwarsa mengarahkan pengguna ke login.
-- [Layout Account](../../src/app/(portal)/account/layout.tsx) memakai History API untuk tiga tautan panel Settings. Perubahan `?section=` memperbarui pilihan melalui `useSearchParams` tanpa meminta halaman ke server. Kembali dan Maju mengikuti riwayat panel. Navigasi antarhalaman tetap memakai router Next.js.
+- Kedua URL akun memuat [AccountView](../../src/app/(portal)/account/AccountView.tsx) yang sama. [Layout Account](../../src/app/(portal)/account/layout.tsx) dan Account Menu memakai [navigasi lokal](../../src/components/Account/accountNavigation.ts) untuk My Profile, Settings, dan pilihan panel. History API memperbarui URL, lalu `usePathname` dan `useSearchParams` memilih tampilan tanpa menunggu respons halaman Next.js. URL langsung dan navigasi dari Home tetap memakai Next.js.
 
 Untuk QA mobile, perlambat respons API di Chrome dan buka tiap panel pada lebar 320–430 px. Periksa bahwa judul tetap di posisi yang sama dan halaman tidak bergulir horizontal. Kembali ke panel yang sudah dibuka dan pastikan konten langsung tampil tanpa permintaan ulang. Simpan satu perubahan dan periksa nilai terbaru setelah berpindah panel.
 
@@ -53,6 +53,7 @@ Saat membuka My Profile, navbar sempat menampilkan avatar bawaan sebelum foto pr
 
 ### Verifikasi
 
+- Dari My Profile, buka Settings lewat Buka pengaturan, Edit profil, lalu menu akun dalam pengujian terpisah. Kembali melalui My profile di navbar. Periksa judul tab, URL, tombol Kembali dan Maju, serta Network. Perpindahan ini tidak memerlukan respons halaman `_rsc`. Data panel yang belum tersedia tetap diminta dari Laravel.
 - Buka Settings, kunjungi ketiga panel, lalu gunakan Kembali dan Maju. Pastikan judul, pilihan sidebar, dan URL cocok, drawer menutup, serta perubahan panel tidak meminta `_rsc`.
 - Dari Settings, buka Home, My Profile, lalu Settings. Selama tab aktif, periksa bahwa tidak ada tambahan GET sesi atau profil, skeleton, atau indikator pemeriksaan sesi. Ulangi dengan panel Security dan Preferences yang sudah dimuat.
 - Uji respons gagal dan tombol Try again. Simpan perubahan profil, periksa nama atau avatar di navbar, lalu kembali ke panel. Uji juga sesi kedaluwarsa saat tab kembali aktif dan pastikan data lama tidak tampil setelah login baru.

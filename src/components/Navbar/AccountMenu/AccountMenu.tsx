@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { useRouter } from "next/navigation";
 import { signOutOfPortal } from "@/lib/portalSession";
 
+import { navigateWithinAccount } from "@/components/Account/accountNavigation";
 import { usePortalProfile } from "@/components/Account/AccountData";
 import { useMobileViewport } from "@/hooks/useMobileViewport";
 import MobileDrawer from "@/components/MobileDrawer";
@@ -86,7 +87,8 @@ export default function AccountMenu({
       return;
     }
     if (key === "profile" || key === "settings" || key === "help") {
-      router.push(key === "profile" ? "/account" : key === "settings" ? "/account/settings" : "/support");
+      const href = key === "profile" ? "/account" : key === "settings" ? "/account/settings" : "/support";
+      if (!navigateWithinAccount(href)) router.push(href);
       return;
     }
     void signOut();
