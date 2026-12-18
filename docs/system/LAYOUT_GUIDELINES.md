@@ -114,7 +114,7 @@ export function HeaderSideExample() {
 
 ### Konfigurasi awal frame Portal
 
-Daftarkan variant awal di [layout route Portal](../../src/app/(portal)/layout.tsx) jika fitur perlu menampilkan navbar atau hamburger langsung pada HTML awal. Gunakan `header-only` untuk navbar saja atau `header-side` dengan konfigurasi kontrol SideNav. `SharedAppShell` membaca konfigurasi frame tersebut tanpa memeriksa URL. `Layout` fitur tetap menentukan isi navigasi, pilihan aktif, dan area scroll. Pada `header-side`, trigger dan panel memakai state SideNav yang sama. Data yang diminta panel tetap dimuat terpisah.
+Daftarkan variant awal di [konfigurasi frame Portal](../../src/app/(portal)/frameConfig.ts) jika fitur perlu menampilkan navbar atau hamburger langsung pada HTML awal. Gunakan `header-only` untuk navbar saja atau `header-side` dengan konfigurasi kontrol SideNav. `SharedAppShell` membaca konfigurasi frame tersebut tanpa memeriksa URL. `Layout` fitur memakai deklarasi yang sama, lalu menambahkan isi navigasi dan pilihan aktif. Pada `header-side`, trigger dan panel memakai state SideNav yang sama. Data yang diminta panel tetap dimuat terpisah.
 
 ### Verifikasi navbar bersama
 

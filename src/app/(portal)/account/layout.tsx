@@ -8,6 +8,7 @@ import { NavigationItem } from "@/components/AppSideNav";
 import { Layout } from "@/components/Layout";
 import { SettingsFrameLoading } from "@/components/Account/Settings/SettingsFrame";
 import { getSettingsSection, getSettingsSectionHref, settingsSections } from "@/components/Account/Settings/settings.config";
+import { profileFrame, settingsFrame } from "../frameConfig";
 
 function AccountSettingsFrame({ children }: { children: ReactNode }) {
   const section = getSettingsSection(useSearchParams().get("section")).id;
@@ -18,11 +19,11 @@ function SettingsLayout({ children, section }: { children: ReactNode; section: R
   return (
     <Layout
       contentLayout="single"
-      variant="header-side"
+      variant={settingsFrame.variant}
       contentBackground="layer-1"
       sideNav={{
         label: "Account navigation",
-        stateControl: "hamburger",
+        ...settingsFrame.sideNav,
         selectedRoute: getSettingsSectionHref(section),
         children: settingsSections.map(({ id, label, Icon }) => (
           <NavigationItem key={id} id={id} href={getSettingsSectionHref(id)} icon={<Icon />} label={label} />
@@ -51,7 +52,7 @@ export default function AccountRouteLayout({ children }: { children: ReactNode }
           <AccountSettingsFrame>{children}</AccountSettingsFrame>
         </Suspense>
       ) : (
-        <Layout variant="header-only" contentLayout="single">{children}</Layout>
+        <Layout variant={profileFrame.variant} contentLayout="single">{children}</Layout>
       )}
     </RouterProvider>
   );
