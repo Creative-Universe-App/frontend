@@ -1,5 +1,7 @@
 "use client";
 
+import { readAccountBootstrap } from "@/lib/accountBootstrap";
+
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@react-spectrum/s2/Button";
@@ -36,7 +38,10 @@ async function accountRequest<T>(path = "", init: RequestInit = {}): Promise<T> 
     headers.set("X-XSRF-TOKEN", await portalCsrfToken());
     if (typeof init.body === "string") headers.set("Content-Type", "application/json");
   }
-  const response = await fetch(`/api/portal/account${path}`, { ...init, headers, cache: "no-store" });
+  const initialResponse = !path && !init.method
+    ? await readAccountBootstrap("/api/portal/account", init.signal)
+    : null;
+  const response = initialResponse ?? await fetch(`/api/portal/account${path}`, { ...init, headers, cache: "no-store" });
   if (response.status === 401) throw new AccountSessionExpired();
   if (response.status === 403 && !path && !init.method) {
     const session = await fetch("/api/portal/session", { headers: { Accept: "application/json" }, cache: "no-store", signal: init.signal });

@@ -1,5 +1,7 @@
 "use client";
 
+import { readAccountBootstrap } from "@/lib/accountBootstrap";
+
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import type { HomeRole } from "@/components/Home";
@@ -53,7 +55,8 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
 
     async function checkSession() {
       try {
-        const response = await fetch("/api/portal/session", {
+        const initialResponse = await readAccountBootstrap("/api/portal/session", controller.signal);
+        const response = initialResponse ?? await fetch("/api/portal/session", {
           headers: { Accept: "application/json" },
           cache: "no-store",
           signal: controller.signal,
