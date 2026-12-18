@@ -9,7 +9,7 @@ import LoginSupport from "./LoginSupport";
 import { useLoginForm } from "./useLoginForm";
 
 export default function Form({ preview = false }: { preview?: boolean }) {
-  const { isDesktop, fieldSize, buttonSize } = useAuthViewport();
+  const { fieldSize } = useAuthViewport();
   const {
     username,
     password,
@@ -32,13 +32,16 @@ export default function Form({ preview = false }: { preview?: boolean }) {
         <UsernameStep username={username} error={usernameError} size={fieldSize} onUsernameChange={updateUsername} />
         <PasswordStep password={password} visible={visible} pending={pending} error={passwordError} size={fieldSize} onPasswordChange={updatePassword} onVisibilityChange={setVisible} />
 
-        <SubmitButton
-          size={buttonSize}
-          pending={pending}
-          styles={isDesktop ? style({ alignSelf: "end", marginTop: 8 }) : style({ width: "full", marginTop: 8 })}
-        >
-          Sign in
-        </SubmitButton>
+        <div className="mt-2 lg:hidden">
+          <SubmitButton size="L" pending={pending} styles={style({ width: "full" })}>
+            Sign in
+          </SubmitButton>
+        </div>
+        <div className="mt-2 hidden justify-end lg:flex">
+          <SubmitButton size="M" pending={pending}>
+            Sign in
+          </SubmitButton>
+        </div>
 
         {notice &&
           <p

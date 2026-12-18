@@ -18,4 +18,4 @@ and uses the verified role before displaying its content;
 an unauthenticated visitor is redirected to `/login`. If the session service is
 unavailable, Home offers a retry instead of treating the failure as a sign-out.
 
-**Sign in** shows a spinner from valid submission through the request and any resulting navigation. If submission fails, the button becomes available again.
+**Sign in** is full-width on mobile and compact and right-aligned on desktop from the first render. It shows a spinner from valid submission through the request and any resulting navigation. If submission fails, the button becomes available again.
