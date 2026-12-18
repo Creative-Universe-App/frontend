@@ -32,7 +32,7 @@ export function AppShell({ children, className, navigationTrigger, hideNavbar, h
 export function SharedAppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const { sessionStatus } = usePrototypeRole();
-  const showInitialNavbar = pathname === "/account";
+  const showInitialNavbar = pathname === "/account" || pathname === "/account/settings";
   const [frame, setFrame] = useState<FrameOptions | null>(null);
   const [hasFrame, setHasFrame] = useState(false);
   const registerFrame = useCallback((options: FrameOptions) => {
