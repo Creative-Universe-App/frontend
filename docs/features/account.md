@@ -18,7 +18,7 @@ Account Settings memakai SettingsSection lokal untuk menyusun SectionHeader dan 
 
 ## Skeleton Account Settings
 
-Judul panel tetap tampil saat data dimuat. [SettingsSkeleton](../../src/components/Account/Settings/SettingsSkeleton.tsx) mengikuti panel yang dipilih. Profile menampilkan placeholder foto, informasi pribadi, dan divisi. Security menampilkan placeholder password, sesi aktif, dan riwayat masuk. Preferences menampilkan placeholder tema dan bahasa. Skeleton memakai layout baris dan tabel yang sama, termasuk susunan vertikal pada layar kecil. Pembaca layar mendapat satu status loading dan placeholder tidak menerima fokus.
+Judul panel tetap tampil saat data dimuat. [SettingsSkeleton](../../src/components/Account/Settings/SettingsSkeleton.tsx) mengikuti panel yang dipilih. Profile menampilkan placeholder foto, informasi pribadi, dan divisi. Security menampilkan placeholder password, sesi aktif, dan riwayat masuk. Preferences menampilkan placeholder tema dan bahasa. Skeleton memakai layout baris dan tabel yang sama, termasuk susunan vertikal pada layar kecil. Batang teks memakai ukuran seragam untuk deskripsi dan beberapa ukuran pendek untuk nilai. Pembaca layar mendapat satu status loading dan placeholder tidak menerima fokus.
 
 Untuk QA mobile, perlambat respons profil di Chrome dan buka tiap panel pada lebar 320–430 px. Periksa bahwa judul tetap di posisi yang sama, placeholder mengikuti susunan panel yang dipilih, dan halaman tidak bergulir horizontal ketika data tampil.
 

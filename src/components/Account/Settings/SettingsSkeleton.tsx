@@ -1,6 +1,5 @@
 import { Avatar } from "@react-spectrum/s2/Avatar";
 import { Skeleton } from "@react-spectrum/s2/Skeleton";
-import { Text } from "@react-spectrum/s2/Text";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import DevicePhone from "@react-spectrum/s2/icons/DevicePhone";
 import { InformationList, InformationListRow } from "@/components/InformationList";
@@ -10,6 +9,7 @@ import type { SettingsSectionId } from "./settings.config";
 import security from "./Security.module.css";
 import css from "./SettingsSkeleton.module.css";
 
+const lineFill = style({ backgroundColor: "gray-100" });
 const buttonFill = style({ backgroundColor: "gray-200" });
 
 function LoadingAction({ wide = false }: { wide?: boolean }) {
@@ -20,28 +20,36 @@ function LoadingAction({ wide = false }: { wide?: boolean }) {
   );
 }
 
-function LoadingRow({ label, value }: { label: string; value: string }) {
-  return <InformationListRow label={label} value={<Text>{value}</Text>} action={<LoadingAction />} />;
+function LoadingLine({ size = "value" }: { size?: "value" | "short" | "description" }) {
+  return <span className={`${css.line} ${css[size]} ${lineFill}`} />;
+}
+
+function LoadingDescription({ twoLines = false }: { twoLines?: boolean }) {
+  return <><LoadingLine size="description" />{twoLines && <><br /><LoadingLine /></>}</>;
+}
+
+function LoadingRow({ label }: { label: string }) {
+  return <InformationListRow label={label} value={<LoadingLine />} action={<LoadingAction />} />;
 }
 
 function ProfilePlaceholder() {
   return (
     <>
-      <SettingsSection title="Profile information" description={<Text>Manage your profile photo and personal details. Contact your account administrator to correct local account information.</Text>}>
+      <SettingsSection title="Profile information" description={<LoadingDescription twoLines />}>
         <div className={css.list}>
           <InformationList label="Profile information">
             <InformationListRow label="Profile photo" value={<Avatar size={64} />} action={<LoadingAction />} />
-            <LoadingRow label="Username" value="Account username" />
-            <LoadingRow label="Email" value="Account email address" />
-            <LoadingRow label="WhatsApp" value="Phone number" />
-            <LoadingRow label="Full name" value="Account name" />
+            <LoadingRow label="Username" />
+            <LoadingRow label="Email" />
+            <LoadingRow label="WhatsApp" />
+            <LoadingRow label="Full name" />
           </InformationList>
         </div>
       </SettingsSection>
-      <SettingsSection title="Division" description={<Text>Contact an authorized account administrator to change your division.</Text>}>
+      <SettingsSection title="Division" description={<LoadingDescription />}>
         <div className={css.list}>
           <InformationList label="Division">
-            <LoadingRow label="Your division" value="Division name" />
+            <LoadingRow label="Your division" />
           </InformationList>
         </div>
       </SettingsSection>
@@ -52,27 +60,27 @@ function ProfilePlaceholder() {
 function SecurityPlaceholder() {
   return (
     <>
-      <SettingsSection title="Password" description={<Text>Manage the password for your local Admin account.</Text>}>
+      <SettingsSection title="Password" description={<LoadingDescription />}>
         <div className={css.list}>
           <InformationList label="Password">
-            <LoadingRow label="Current password" value="••••••••••••" />
+            <LoadingRow label="Current password" />
           </InformationList>
         </div>
       </SettingsSection>
-      <SettingsSection title="Active sessions" description={<Text>The devices and browsers signed in to your account are listed below. End any session you do not recognize.</Text>} action={<LoadingAction wide />}>
+      <SettingsSection title="Active sessions" description={<LoadingDescription twoLines />} action={<LoadingAction wide />}>
         <InformationTable label="Active sessions" columns={[
           { id: "device", label: "Device" }, { id: "date", label: "Date" },
           { id: "location", label: "Location" }, { id: "action", label: "Action", isAction: true },
         ]} rows={[{ id: "current", cells: {
-          device: <span className={security.deviceLabel}><DevicePhone aria-hidden="true" /><Text>Current browser</Text></span>,
-          date: <Text>18 Dec 2026</Text>,
-          location: <Text>Not available</Text>, action: <Text>Current session</Text>,
+          device: <span className={security.deviceLabel}><DevicePhone aria-hidden="true" /><LoadingLine /></span>,
+          date: <LoadingLine size="short" />,
+          location: <LoadingLine size="short" />, action: <LoadingLine />,
         } }]} />
       </SettingsSection>
-      <SettingsSection title="Sign-in history" description={<Text>Your most recent recorded sign-ins.</Text>}>
+      <SettingsSection title="Sign-in history" description={<LoadingDescription />}>
         <InformationTable label="Sign-in history" columns={[
           { id: "date", label: "Date" }, { id: "status", label: "Status" },
-        ]} rows={[{ id: "recent", cells: { date: <Text>18 Dec 2026, 12:00 WIB</Text>, status: <Text>Successful</Text> } }]} />
+        ]} rows={[{ id: "recent", cells: { date: <LoadingLine />, status: <LoadingLine size="short" /> } }]} />
       </SettingsSection>
     </>
   );
@@ -80,11 +88,11 @@ function SecurityPlaceholder() {
 
 function PreferencesPlaceholder() {
   return (
-    <SettingsSection title="Portal appearance" description={<Text>Manage your theme and language preferences for account settings.</Text>}>
+    <SettingsSection title="Portal appearance" description={<LoadingDescription />}>
       <div className={css.list}>
         <InformationList label="Portal appearance">
-          <LoadingRow label="Theme" value="Auto" />
-          <LoadingRow label="Language" value="Indonesian" />
+          <LoadingRow label="Theme" />
+          <LoadingRow label="Language" />
         </InformationList>
       </div>
     </SettingsSection>
