@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useContext, useEffect, type ReactNode } from "react";
 import AppSideNav, {
   AppSideNavTrigger,
   useAppSideNavState,
   type AppSideNavProps,
 } from "@/components/AppSideNav";
-import { AppShell } from "./AppShell";
+import { AppShell, SharedSideNavContext } from "./AppShell";
 import { ContentArea, type ContentAreaLayout } from "./ContentArea";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 
@@ -24,7 +24,9 @@ export function Layout({ variant, children, sideNav = {}, contentLayout, seconda
   const hasNavbar = variant !== "content-only";
   const hasSideNav = variant === "header-side";
   const { stateControl, minimizedStyle, label = "App frame navigation", surface = "header", ...sideNavProps } = sideNav;
-  const sideNavState = useAppSideNavState(stateControl, minimizedStyle);
+  const localSideNavState = useAppSideNavState(stateControl, minimizedStyle);
+  const sharedSideNavState = useContext(SharedSideNavContext);
+  const sideNavState = sharedSideNavState ?? localSideNavState;
   const closeMobileNavigation = sideNavState.onMobileOpenChange;
   const selectedRoute = sideNavProps.selectedRoute;
   useEffect(() => {
@@ -42,7 +44,7 @@ export function Layout({ variant, children, sideNav = {}, contentLayout, seconda
     window.addEventListener("click", closeOnAnchor, true);
     return () => { window.removeEventListener("hashchange", closeOnHashChange); window.removeEventListener("click", closeOnAnchor, true); };
   }, [closeMobileNavigation, hasNavbar]);
-  const navigationTrigger = hasSideNav && sideNavState.stateControl === "hamburger"
+  const navigationTrigger = hasSideNav && !sharedSideNavState && sideNavState.stateControl === "hamburger"
     ? <AppSideNavTrigger state={sideNavState} alignWithInsetRail />
     : undefined;
   const content = contentLayout ? <ContentArea layout={contentLayout} secondaryContent={secondaryContent} debugGuides={contentGuides} edgeToEdge={!hasSideNav} background={contentBackground}>{children}</ContentArea> : children;

@@ -65,3 +65,5 @@ Saat berpindah dari Home ke Account Settings, navbar tetap terlihat selama sesi 
 Saat reload langsung My Profile atau Settings, navbar sudah ada di HTML awal sehingga skeleton menempati area di bawahnya sejak render pertama.
 
 Pada pembukaan langsung atau reload `/account`, HTML awal memulai request profil dan sesi dari origin yang sama sebelum hidrasi. Provider memakai respons tersebut sekali dalam dokumen yang sama, dengan fetch biasa sebagai jalur cadangan. Data Settings tetap dimuat dari panel Settings. Pada satu uji Chrome Cloud 390 × 844, request profil mulai sekitar 0,6 detik setelah reload, dibanding sekitar 2,1 detik pada pengamatan sebelumnya. Reload menghasilkan satu request profil dan satu request sesi.
+
+Hamburger Settings dirender bersama navbar pada HTML awal. Setelah hidrasi, drawer SideNav dapat dibuka dari state navigasi lokal saat request profil dan sesi masih berjalan. Chrome Cloud 390 × 844 memverifikasi alur ini dengan kedua respons API ditahan.

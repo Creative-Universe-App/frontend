@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useLayoutEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
+import { AppSideNavTrigger, useAppSideNavState, type AppSideNavProps } from "@/components/AppSideNav";
 import Navbar from "@/components/Navbar";
 import { usePrototypeRole } from "@/providers/PrototypeRoleProvider";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
@@ -15,6 +16,7 @@ interface FrameOptions {
 
 type AppShellProps = FrameOptions & { children: ReactNode };
 const AppFrameContext = createContext<((options: FrameOptions) => () => void) | null>(null);
+export const SharedSideNavContext = createContext<AppSideNavProps["state"] | null>(null);
 
 export function AppShell({ children, className, navigationTrigger, hideNavbar, hideNavbarOnMobile }: AppShellProps) {
   const registerFrame = useContext(AppFrameContext);
@@ -32,7 +34,9 @@ export function AppShell({ children, className, navigationTrigger, hideNavbar, h
 export function SharedAppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const { sessionStatus } = usePrototypeRole();
-  const showInitialNavbar = pathname === "/account" || pathname === "/account/settings";
+  const settings = pathname === "/account/settings";
+  const showInitialNavbar = pathname === "/account" || settings;
+  const settingsSideNav = useAppSideNavState("hamburger");
   const [frame, setFrame] = useState<FrameOptions | null>(null);
   const [hasFrame, setHasFrame] = useState(false);
   const registerFrame = useCallback((options: FrameOptions) => {
@@ -43,14 +47,17 @@ export function SharedAppShell({ children }: { children: ReactNode }) {
 
   return (
     <AppFrameContext.Provider value={registerFrame}>
-      <Shell
-        {...frame}
-        hideNavbar={!hasFrame && !showInitialNavbar}
-        concealNavbar={frame ? frame.hideNavbar : !showInitialNavbar && sessionStatus !== "authenticated"}
-        persistent
-      >
-        {children}
-      </Shell>
+      <SharedSideNavContext.Provider value={settings ? settingsSideNav : null}>
+        <Shell
+          {...frame}
+          navigationTrigger={settings ? <AppSideNavTrigger state={settingsSideNav} alignWithInsetRail /> : frame?.navigationTrigger}
+          hideNavbar={!hasFrame && !showInitialNavbar}
+          concealNavbar={frame ? frame.hideNavbar : !showInitialNavbar && sessionStatus !== "authenticated"}
+          persistent
+        >
+          {children}
+        </Shell>
+      </SharedSideNavContext.Provider>
     </AppFrameContext.Provider>
   );
 }
