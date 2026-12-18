@@ -6,7 +6,7 @@ import AppSideNav, {
   useAppSideNavState,
   type AppSideNavProps,
 } from "@/components/AppSideNav";
-import { AppShell, SharedSideNavContext } from "./AppShell";
+import { AppShell, SharedSideNavContext, sidebarFrameClass } from "./AppShell";
 import { ContentArea, type ContentAreaLayout } from "./ContentArea";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 
@@ -51,7 +51,7 @@ export function Layout({ variant, children, sideNav = {}, contentLayout, seconda
 
   return (
     <AppShell
-      className={hasSideNav ? "h-dvh max-h-dvh overflow-hidden app-frame-with-sidebar" : undefined}
+      className={hasSideNav ? sidebarFrameClass : undefined}
       navigationTrigger={navigationTrigger}
       hideNavbar={!hasNavbar}
     >

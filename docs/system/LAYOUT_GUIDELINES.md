@@ -112,6 +112,10 @@ export function HeaderSideExample() {
 
 `content-only` dan `header-only` tidak menambah scroll container; halaman atau fitur tetap memiliki scroll sesuai kebutuhannya. `header-side` membatasi frame ke tinggi viewport dan memberi Content Area scroll independen dari Navbar dan SideNav. Di grup Portal, frame halaman memasok konfigurasi ke AppShell bersama setelah hidrasi. Navbar mempertahankan instance selama navigasi sisi klien di dalam grup. Frame di luar grup mengelola navbarnya sendiri bila digunakan.
 
+### Konfigurasi awal frame Portal
+
+Daftarkan variant awal di [layout route Portal](../../src/app/(portal)/layout.tsx) jika fitur perlu menampilkan navbar atau hamburger langsung pada HTML awal. Gunakan `header-only` untuk navbar saja atau `header-side` dengan konfigurasi kontrol SideNav. `SharedAppShell` membaca konfigurasi frame tersebut tanpa memeriksa URL. `Layout` fitur tetap menentukan isi navigasi, pilihan aktif, dan area scroll. Pada `header-side`, trigger dan panel memakai state SideNav yang sama. Data yang diminta panel tetap dimuat terpisah.
+
 ### Verifikasi navbar bersama
 
 - Navigasikan melalui tautan aplikasi dan periksa bahwa elemen `nav[aria-label="Global navigation"]` tetap sama ketika berpindah antarhalaman Portal. Periksa Network untuk membedakan request avatar dari request profil milik konten. Muat ulang dokumen membuat instance baru, dan navbar Portal muncul setelah hidrasi.

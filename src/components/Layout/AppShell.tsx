@@ -1,7 +1,6 @@
 "use client";
 
 import { createContext, useCallback, useContext, useLayoutEffect, useState, type ReactNode } from "react";
-import { usePathname } from "next/navigation";
 import { AppSideNavTrigger, useAppSideNavState, type AppSideNavProps } from "@/components/AppSideNav";
 import Navbar from "@/components/Navbar";
 import { usePrototypeRole } from "@/providers/PrototypeRoleProvider";
@@ -15,6 +14,11 @@ interface FrameOptions {
 }
 
 type AppShellProps = FrameOptions & { children: ReactNode };
+export type SharedFrameConfig =
+  | { variant: "header-only" }
+  | { variant: "header-side"; sideNav?: Partial<Pick<AppSideNavProps["state"], "stateControl" | "minimizedStyle">> };
+
+export const sidebarFrameClass = "h-dvh max-h-dvh overflow-hidden app-frame-with-sidebar";
 const AppFrameContext = createContext<((options: FrameOptions) => () => void) | null>(null);
 export const SharedSideNavContext = createContext<AppSideNavProps["state"] | null>(null);
 
@@ -31,12 +35,11 @@ export function AppShell({ children, className, navigationTrigger, hideNavbar, h
   );
 }
 
-export function SharedAppShell({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
+export function SharedAppShell({ children, initialFrame }: { children: ReactNode; initialFrame?: SharedFrameConfig }) {
   const { sessionStatus } = usePrototypeRole();
-  const settings = pathname === "/account/settings";
-  const showInitialNavbar = pathname === "/account" || settings;
-  const settingsSideNav = useAppSideNavState("hamburger");
+  const hasInitialSideNav = initialFrame?.variant === "header-side";
+  const sideNavOptions = hasInitialSideNav ? initialFrame.sideNav : undefined;
+  const sideNavState = useAppSideNavState(sideNavOptions?.stateControl, sideNavOptions?.minimizedStyle);
   const [frame, setFrame] = useState<FrameOptions | null>(null);
   const [hasFrame, setHasFrame] = useState(false);
   const registerFrame = useCallback((options: FrameOptions) => {
@@ -47,12 +50,13 @@ export function SharedAppShell({ children }: { children: ReactNode }) {
 
   return (
     <AppFrameContext.Provider value={registerFrame}>
-      <SharedSideNavContext.Provider value={settings ? settingsSideNav : null}>
+      <SharedSideNavContext.Provider value={hasInitialSideNav ? sideNavState : null}>
         <Shell
           {...frame}
-          navigationTrigger={settings ? <AppSideNavTrigger state={settingsSideNav} alignWithInsetRail /> : frame?.navigationTrigger}
-          hideNavbar={!hasFrame && !showInitialNavbar}
-          concealNavbar={frame ? frame.hideNavbar : !showInitialNavbar && sessionStatus !== "authenticated"}
+          className={frame?.className ?? (hasInitialSideNav ? sidebarFrameClass : undefined)}
+          navigationTrigger={hasInitialSideNav ? <AppSideNavTrigger state={sideNavState} alignWithInsetRail /> : frame?.navigationTrigger}
+          hideNavbar={!hasFrame && !initialFrame}
+          concealNavbar={frame ? frame.hideNavbar : !initialFrame && sessionStatus !== "authenticated"}
           persistent
         >
           {children}
