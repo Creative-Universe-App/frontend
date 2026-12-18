@@ -201,6 +201,11 @@
   margin-block-end: 0;
 }
 
+/* Match useMobileViewport before React hydrates the mobile drawer. */
+@media (width < 768px) {
+  .desktop { display: none; }
+}
+
 .desktop[hidden] {
   display: none;
 }

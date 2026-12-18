@@ -228,6 +228,27 @@ export function PortalAccountProvider({ children }: { children: ReactNode }) {
   );
 }
 
+function useSettingsPanel(section: SettingsSectionId, enabled: boolean) {
+  const cache = useContext(PortalAccountContext);
+  if (!cache) throw new Error("PortalAccountProvider is required");
+  const { shared, panels, setPanels, expired, redirectExpired } = cache;
+  const [failed, setFailed] = useState(false);
+  const panel = panels[section];
+
+  useEffect(() => {
+    if (!enabled || !shared || panel || expired || failed) return;
+    const controller = new AbortController();
+    loadPanel(section, shared.profile, controller.signal).then(result => {
+      if (!controller.signal.aborted) setPanels(current => ({ ...current, [section]: result }));
+    }).catch(error => {
+      if (!controller.signal.aborted && !redirectExpired(error)) setFailed(true);
+    });
+    return () => controller.abort();
+  }, [enabled, expired, failed, panel, redirectExpired, section, shared, setPanels]);
+
+  return { failed, retry: () => setFailed(false) };
+}
+
 export default function AccountData({ section = "overview", children, loadingFallback }: {
   section?: AccountSection;
   children: ReactNode;
@@ -236,24 +257,16 @@ export default function AccountData({ section = "overview", children, loadingFal
   const cache = useContext(PortalAccountContext);
   if (!cache) throw new Error("PortalAccountProvider is required");
   const { shared, setShared, panels, setPanels, profileFailed, retryProfile, expired, redirectExpired } = cache;
-  const [failedPanel, setFailedPanel] = useState<AccountSection>();
-  const [attempt, setAttempt] = useState(0);
-  const profileOnly = section === "overview" || (section === "profile" && shared && !needsDepartments(shared.profile));
-  const panel = profileOnly ? emptyPanel : panels[section];
-
-  useEffect(() => {
-    if (!shared || panel || expired) return;
-    const controller = new AbortController();
-    loadPanel(section, shared.profile, controller.signal).then(result => {
-      if (!controller.signal.aborted) {
-        setPanels(current => ({ ...current, [section]: result }));
-        setFailedPanel(current => current === section ? undefined : current);
-      }
-    }).catch(error => {
-      if (!controller.signal.aborted && !redirectExpired(error)) setFailedPanel(section);
-    });
-    return () => controller.abort();
-  }, [attempt, expired, panel, redirectExpired, section, shared, setPanels]);
+  // Start each missing read on Settings entry. Switching panels never restarts it.
+  const settings = section !== "overview";
+  const departments = !!shared && needsDepartments(shared.profile);
+  const loads = {
+    profile: useSettingsPanel("profile", settings && departments),
+    security: useSettingsPanel("security", settings),
+    preferences: useSettingsPanel("preferences", settings),
+  };
+  const activeLoad = settings ? loads[section] : undefined;
+  const panel = !settings || (section === "profile" && !departments) ? emptyPanel : panels[section];
 
   async function request<T>(path?: string, init?: RequestInit) {
     try {
@@ -266,13 +279,12 @@ export default function AccountData({ section = "overview", children, loadingFal
 
   if (expired) return loadingFallback;
 
-  if (!shared || !panel) return profileFailed || failedPanel === section ? (
+  if (!shared || !panel) return profileFailed || activeLoad?.failed ? (
     <div className="flex flex-col items-start gap-4 py-8">
       <p role="alert">Account details could not be loaded.</p>
       <Button onPress={() => {
         if (profileFailed) retryProfile();
-        setFailedPanel(undefined);
-        setAttempt(value => value + 1);
+        activeLoad?.retry();
       }}>Try again</Button>
     </div>
   ) : loadingFallback;
