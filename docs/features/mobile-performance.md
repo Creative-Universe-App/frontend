@@ -96,3 +96,7 @@ Lockfile inspection: Next 16.5.0, React/React DOM 19.3.1, Spectrum S2 1.9.0, Spe
 Source audit identified mixed feature barrel exports at Messages/Notifications, root provider imports and static MessageThread/ComposeDialog dependencies as possible splitting boundaries. Static imports alone do not prove unused modules are shipped, and the existing entrypoint report does not capture all asynchronous requests. The AI package contributes only 4844 source-module bytes in the four shared chunks; route-specific AI code is larger in Home and Crea AI, where it supports approved prompt features.
 
 Next: obtain mobile runtime traces before additional refactors. If bundle optimization is pursued, isolate a single candidate at a time on a validation branch (direct state/route imports, then conditional dynamic thread/dialog loading), remeasure, and validate focus, keyboard, swipe, first-open latency, and responsive states. No global CSS change, dependency removal, framework change, or production promotion is authorized by this analysis.
+
+### Navigasi utama Portal
+
+Muat kode Navbar, drawer mobile, dan popover desktop sebagai satu kesatuan, termasuk panel Account, Messages, Notifications, dan App Launcher. Panel tetap dirender ketika dibuka, tetapi tap pertama tidak menunggu dynamic import kode panel. Terapkan pola yang sama pada AppNavbar jika ditambahkan.

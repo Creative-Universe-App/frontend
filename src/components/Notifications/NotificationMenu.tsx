@@ -1,6 +1,6 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import NotificationList from "./NotificationList";
 import { useState } from "react";
 
 import { ResponsiveDrawer, ViewAllFooter } from "@/components/MobileDrawer";
@@ -10,11 +10,6 @@ import { Tooltip, TooltipTrigger } from "@react-spectrum/s2/Tooltip";
 import Bell from "@react-spectrum/s2/icons/Bell";
 import { useNotifications } from "./notifications.state";
 import "./NotificationMenu.css";
-
-const NotificationList = dynamic(() => import("./NotificationList"), {
-  ssr: false,
-  loading: () => <div role="status" className="p-4">Loading notifications…</div>,
-});
 
 interface NotificationMenuProps {
   onPress?: () => void;

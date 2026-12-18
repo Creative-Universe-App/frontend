@@ -1,6 +1,6 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import MessageList from "./MessageList";
 
 import { useState } from "react";
 import { ResponsiveDrawer, ViewAllFooter } from "@/components/MobileDrawer";
@@ -12,11 +12,6 @@ import Email from "@react-spectrum/s2/icons/Email";
 import { useMessages } from "./messages.state";
 
 import "./MessageMenu.css";
-
-const MessageList = dynamic(() => import("./MessageList"), {
-  ssr: false,
-  loading: () => <div role="status" className="p-4">Loading messages…</div>,
-});
 
 const PREVIEW_LIMIT = 15;
 

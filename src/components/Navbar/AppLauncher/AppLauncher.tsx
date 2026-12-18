@@ -1,6 +1,6 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import AppGrid from "./AppGrid";
 
 import { ResponsiveDrawer } from "@/components/MobileDrawer";
 import { DialogTrigger } from "@react-spectrum/s2/Popover";
@@ -9,11 +9,6 @@ import LauncherFooter from "./LauncherFooter";
 import { ActionButton } from "@react-spectrum/s2/ActionButton";
 import { Tooltip, TooltipTrigger } from "@react-spectrum/s2/Tooltip";
 import AppsAll from "@react-spectrum/s2/icons/AppsAll";
-
-const AppGrid = dynamic(() => import("./AppGrid"), {
-  ssr: false,
-  loading: () => <div role="status" className="p-4">Loading apps…</div>,
-});
 
 interface AppLauncherProps {
   onPress?: () => void;
