@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { accountBootstrapScript } from "@/lib/accountBootstrap";
+import { portalBootstrapScript } from "@/lib/portalBootstrap";
 import "./globals.css";
 import { ClientProvider } from "./provider";
 
@@ -19,7 +19,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className="h-full antialiased"
     >
       <body className="min-h-full flex flex-col">
-        <Script id="account-bootstrap" strategy="beforeInteractive">{accountBootstrapScript}</Script>
+        <Script id="portal-bootstrap" strategy="beforeInteractive">{portalBootstrapScript}</Script>
         <ClientProvider>{children}</ClientProvider>
       </body>
     </html>

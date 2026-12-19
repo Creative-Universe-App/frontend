@@ -1,6 +1,6 @@
 "use client";
 
-import { readAccountBootstrap } from "@/lib/accountBootstrap";
+import { portalSessionTimeoutMs, readPortalBootstrap } from "@/lib/portalBootstrap";
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
@@ -51,17 +51,24 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
     if (scope === "/login" || scope === "/onboarding" || scope.startsWith("/onboarding/") ||
         scope === "/playground" || scope.startsWith("/playground/")) return;
 
-    const controller = new AbortController();
+    let activeRequest: AbortController | null = null;
+    let disposed = false;
 
     async function checkSession() {
+      if (activeRequest) return;
+      const controller = new AbortController();
+      activeRequest = controller;
+      let deadline: ReturnType<typeof setTimeout> | undefined;
       try {
-        const initialResponse = await readAccountBootstrap("/api/portal/session", controller.signal);
+        const initialResponse = await readPortalBootstrap("/api/portal/session", controller.signal);
+        controller.signal.throwIfAborted();
+        if (!initialResponse) deadline = setTimeout(() => controller.abort(), portalSessionTimeoutMs);
         const response = initialResponse ?? await fetch("/api/portal/session", {
           headers: { Accept: "application/json" },
           cache: "no-store",
           signal: controller.signal,
         });
-        if (controller.signal.aborted) return;
+        controller.signal.throwIfAborted();
 
         if (response.status === 401 || response.status === 403) {
           if (scope === "/") router.replace("/login");
@@ -70,7 +77,7 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
         if (!response.ok) throw new Error("Session check failed");
 
         const session: { state?: unknown; role?: unknown } = await response.json();
-        if (controller.signal.aborted) return;
+        controller.signal.throwIfAborted();
         if (session.state === "onboarding_required" || session.state === "pending") {
           if (scope === "/") {
             router.replace(session.state === "pending" ? "/onboarding/status" : "/onboarding");
@@ -82,7 +89,10 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
         if (session.state !== "completed" || !role) throw new Error("Unexpected session");
         setResult({ scope, status: "authenticated", role });
       } catch {
-        if (!controller.signal.aborted) setResult({ scope, status: "unavailable", role: null });
+        if (!disposed) setResult({ scope, status: "unavailable", role: null });
+      } finally {
+        clearTimeout(deadline);
+        activeRequest = null;
       }
     }
 
@@ -93,7 +103,8 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
     void checkSession();
     document.addEventListener("visibilitychange", checkOnReturn);
     return () => {
-      controller.abort();
+      disposed = true;
+      activeRequest?.abort();
       document.removeEventListener("visibilitychange", checkOnReturn);
     };
   }, [scope, router, attempt]);

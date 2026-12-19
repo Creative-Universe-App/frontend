@@ -1,6 +1,6 @@
 "use client";
 
-import { readAccountBootstrap } from "@/lib/accountBootstrap";
+import { readPortalBootstrap } from "@/lib/portalBootstrap";
 
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
@@ -39,7 +39,7 @@ async function accountRequest<T>(path = "", init: RequestInit = {}): Promise<T> 
     if (typeof init.body === "string") headers.set("Content-Type", "application/json");
   }
   const initialResponse = !path && !init.method
-    ? await readAccountBootstrap("/api/portal/account", init.signal)
+    ? await readPortalBootstrap("/api/portal/account", init.signal)
     : null;
   const response = initialResponse ?? await fetch(`/api/portal/account${path}`, { ...init, headers, cache: "no-store" });
   if (response.status === 401) throw new AccountSessionExpired();
