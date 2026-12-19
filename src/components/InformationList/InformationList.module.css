@@ -8,5 +8,8 @@
   .list { min-width: 0; }
   .row { grid-template-columns: minmax(0, 1fr); padding: 16px 20px; }
   .label, .value, .action { padding: 4px 0; }
-  .action > div { justify-content: flex-start; margin-left: 0; }
+  .action > div {
+    justify-content: var(--information-list-mobile-action-justify, flex-start);
+    margin-left: var(--information-list-mobile-action-margin, 0);
+  }
 }

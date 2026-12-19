@@ -1,1 +1,7 @@
-.section { display: flex; flex-direction: column; gap: 16px; }
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  --information-list-mobile-action-justify: flex-end;
+  --information-list-mobile-action-margin: auto;
+}
