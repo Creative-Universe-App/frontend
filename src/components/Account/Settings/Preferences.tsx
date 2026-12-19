@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Button } from "@react-spectrum/s2/Button";
 import { Picker, PickerItem } from "@react-spectrum/s2/Picker";
 import { ToastQueue } from "@react-spectrum/s2/Toast";
@@ -18,8 +18,6 @@ export default function Preferences() {
   const [isOpen, setOpen] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
-
-  useEffect(() => setPreference(preference), [preference, setPreference]);
 
   async function saveTheme() {
     if (pending) return;

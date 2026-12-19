@@ -8,7 +8,7 @@ Panel **Ringkasan akun** menampilkan Kontak, Status dan keanggotaan, serta Akses
 - Avatar di navbar memakai foto Portal yang sama dengan My Profile dan Settings. Navbar memperbarui avatar setelah pengguna menyimpan atau menghapus foto.
 - Laravel memvalidasi koreksi nama, perubahan WhatsApp, perpindahan divisi dan foto sesuai peran akun. Foto yang didukung adalah JPEG, PNG, dan WebP hingga 5 MiB. Setelah foto dipilih, pratinjau menampilkan **Change** untuk memilih ulang dan **Save** untuk menyimpan.
 - Security menampilkan sesi perangkat dan riwayat login berhasil yang tercatat. Pengguna bisa mengakhiri sesi lain atau keluar dari semua perangkat. Kata sandi Doran dikelola oleh Doran. Perubahan kata sandi Admin lokal mengikuti izin dari Laravel dan meminta login ulang setelah berhasil.
-- Preferences membaca dan menyimpan tema Auto, Light, atau Dark melalui Laravel. Bahasa mengikuti nilai yang didukung backend.
+- Preferences membaca dan menyimpan tema Auto, Light, atau Dark melalui Laravel. Membuka panel mempertahankan tema yang sedang dipakai. Pilihan di panel diterapkan setelah disimpan. Bahasa mengikuti nilai yang didukung backend.
 
 Halaman menggunakan cookie sesi yang sama dengan Login. Aksi tulis menyertakan token CSRF. Profil, preferensi, foto dan sesi tersimpan di database. Pratinjau komponen memakai fixture lokal.
 
