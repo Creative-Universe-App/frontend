@@ -15,12 +15,12 @@ type LayoutSideNavProps = Omit<AppSideNavProps, "state" | "label" | "inset">
   & Partial<Pick<AppSideNavProps["state"], "stateControl" | "minimizedStyle">>
   & { state?: never };
 
-type LayoutProps = { children: ReactNode; contentLayout?: ContentAreaLayout; secondaryContent?: ReactNode; contentGuides?: boolean; contentBackground?: "base" | "layer-1" } & (
+type LayoutProps = { children: ReactNode; contentLayout?: ContentAreaLayout; secondaryContent?: ReactNode; contentGuides?: boolean; contentBackground?: "base" | "layer-1"; containMobileOverscroll?: boolean } & (
   | { variant: "content-only" | "header-only"; sideNav?: never }
   | { variant: "header-side"; sideNav?: LayoutSideNavProps }
 );
 
-export function Layout({ variant, children, sideNav = {}, contentLayout, secondaryContent, contentGuides, contentBackground }: LayoutProps) {
+export function Layout({ variant, children, sideNav = {}, contentLayout, secondaryContent, contentGuides, contentBackground, containMobileOverscroll }: LayoutProps) {
   const hasNavbar = variant !== "content-only";
   const hasSideNav = variant === "header-side";
   const { stateControl, minimizedStyle, label = "App frame navigation", surface = "header", ...sideNavProps } = sideNav;
@@ -58,7 +58,7 @@ export function Layout({ variant, children, sideNav = {}, contentLayout, seconda
       {hasSideNav ? (
         <div className={`flex min-h-0 flex-1 ${style({ backgroundColor: "layer-1" })}`}>
           <AppSideNav {...sideNavProps} label={label} state={sideNavState} surface={surface} inset />
-          <div className="min-h-0 min-w-0 flex-1 overflow-auto">
+          <div className={`min-h-0 min-w-0 flex-1 overflow-auto ${containMobileOverscroll ? "max-md:overscroll-y-none" : ""}`}>
             {content}
           </div>
         </div>

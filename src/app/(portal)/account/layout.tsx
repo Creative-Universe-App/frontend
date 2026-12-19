@@ -21,6 +21,7 @@ function SettingsLayout({ children, section }: { children: ReactNode; section: R
       contentLayout="single"
       variant={settingsFrame.variant}
       contentBackground="layer-1"
+      containMobileOverscroll
       sideNav={{
         label: "Account navigation",
         ...settingsFrame.sideNav,
