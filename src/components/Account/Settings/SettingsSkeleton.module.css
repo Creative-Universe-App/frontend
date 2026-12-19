@@ -1,25 +1,2 @@
 .list { overflow-x: auto; }
 .action { display: flex; justify-content: flex-end; }
-.button, .wideButton {
-  display: block;
-  block-size: 32px;
-  inline-size: 72px;
-  max-inline-size: 100%;
-  border-radius: 9999px;
-}
-.wideButton { inline-size: 112px; }
-
-.line {
-  display: inline-block;
-  block-size: 0.75em;
-  max-inline-size: 100%;
-  border-radius: 4px;
-  vertical-align: middle;
-}
-.value { inline-size: 96px; }
-.short { inline-size: 64px; }
-.description { inline-size: 15rem; }
-
-@media (pointer: coarse) {
-  .button, .wideButton { block-size: 40px; }
-}
