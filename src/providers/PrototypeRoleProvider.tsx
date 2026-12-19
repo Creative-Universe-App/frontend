@@ -18,12 +18,9 @@ const homeRoles = new Map<string, HomeRole>([
   ["spv", "leader"],
 ]);
 
-type SessionStatus = "checking" | "authenticated" | "unavailable";
-
 const PrototypeRoleContext = createContext<{
   role: HomeRole | null;
-  sessionStatus: SessionStatus;
-  retrySession: () => void;
+  sessionStatus: "checking" | "authenticated";
 } | null>(null);
 
 export function usePrototypeRole() {
@@ -37,10 +34,8 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [result, setResult] = useState<{
     scope: string;
-    status: Exclude<SessionStatus, "checking">;
-    role: HomeRole | null;
+    role: HomeRole;
   } | null>(null);
-  const [attempt, setAttempt] = useState(0);
   const [previousScope, setPreviousScope] = useState(scope);
   if (scope !== previousScope) {
     setPreviousScope(scope);
@@ -53,9 +48,12 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
 
     let activeRequest: AbortController | null = null;
     let disposed = false;
+    let retryDelay = 1_000;
+    let retry: ReturnType<typeof setTimeout> | undefined;
 
     async function checkSession() {
-      if (activeRequest) return;
+      if (disposed || activeRequest || document.visibilityState !== "visible" || !navigator.onLine) return;
+      clearTimeout(retry);
       const controller = new AbortController();
       activeRequest = controller;
       let deadline: ReturnType<typeof setTimeout> | undefined;
@@ -71,6 +69,7 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
         controller.signal.throwIfAborted();
 
         if (response.status === 401 || response.status === 403) {
+          setResult(null);
           if (scope === "/") router.replace("/login");
           return;
         }
@@ -79,6 +78,7 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
         const session: { state?: unknown; role?: unknown } = await response.json();
         controller.signal.throwIfAborted();
         if (session.state === "onboarding_required" || session.state === "pending") {
+          setResult(null);
           if (scope === "/") {
             router.replace(session.state === "pending" ? "/onboarding/status" : "/onboarding");
           }
@@ -87,38 +87,37 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
 
         const role = typeof session.role === "string" ? homeRoles.get(session.role) : undefined;
         if (session.state !== "completed" || !role) throw new Error("Unexpected session");
-        setResult({ scope, status: "authenticated", role });
+        retryDelay = 1_000;
+        setResult({ scope, role });
       } catch {
-        if (!disposed) setResult({ scope, status: "unavailable", role: null });
+        if (!disposed && navigator.onLine) {
+          retry = setTimeout(() => void checkSession(), retryDelay);
+          retryDelay = Math.min(retryDelay * 2, 15_000);
+        }
       } finally {
         clearTimeout(deadline);
         activeRequest = null;
       }
     }
 
-    function checkOnReturn() {
-      if (document.visibilityState === "visible") void checkSession();
-    }
-
     void checkSession();
-    document.addEventListener("visibilitychange", checkOnReturn);
+    document.addEventListener("visibilitychange", checkSession);
+    window.addEventListener("online", checkSession);
     return () => {
       disposed = true;
+      clearTimeout(retry);
       activeRequest?.abort();
-      document.removeEventListener("visibilitychange", checkOnReturn);
+      document.removeEventListener("visibilitychange", checkSession);
+      window.removeEventListener("online", checkSession);
     };
-  }, [scope, router, attempt]);
+  }, [scope, router]);
 
-  function retrySession() {
-    setResult(null);
-    setAttempt(value => value + 1);
-  }
+  const role = result?.scope === scope ? result.role : null;
 
   return (
     <PrototypeRoleContext.Provider value={{
-      role: result?.scope === scope ? result.role : null,
-      sessionStatus: result?.scope === scope ? result.status : "checking",
-      retrySession,
+      role,
+      sessionStatus: role ? "authenticated" : "checking",
     }}>
       {children}
     </PrototypeRoleContext.Provider>

@@ -32,6 +32,7 @@ async function forwardPortalRequest(request: NextRequest) {
   } as const;
   const canRetry = request.method === "GET" && request.nextUrl.pathname === "/api/portal/csrf";
 
+  const startedAt = performance.now();
   let response: Response;
   try {
     response = await fetch(upstream, init).catch(error => {
@@ -44,10 +45,11 @@ async function forwardPortalRequest(request: NextRequest) {
   }
 
   const responseHeaders = new Headers({ "cache-control": "no-store, private" });
-  for (const name of ["content-type", "content-disposition", "retry-after"]) {
+  for (const name of ["content-type", "content-disposition", "retry-after", "server-timing"]) {
     const value = response.headers.get(name);
     if (value) responseHeaders.set(name, value);
   }
+  responseHeaders.append("Server-Timing", `gateway_upstream;dur=${(performance.now() - startedAt).toFixed(1)}`);
   for (const cookie of response.headers.getSetCookie()) {
     responseHeaders.append("set-cookie", cookie);
   }

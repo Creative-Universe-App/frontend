@@ -55,3 +55,7 @@ koneksi ke Laravel gagal, dengan batas total 30 detik. Respons `502`
 menunjukkan gateway gagal mendapat respons dari Laravel. Respons `503`
 menunjukkan token belum tersedia di proses Next.js. Jika Laravel merespons `404`, cek aktivasi
 profil staging dan kesesuaian token pada kedua server.
+
+Di tab Network, `Server-Timing` memisahkan `laravel` (pemrosesan di backend)
+dan `gateway_upstream` (waktu Next.js menunggu header respons Laravel).
+Bandingkan keduanya dengan durasi di browser saat menyelidiki request lambat.
