@@ -15,11 +15,12 @@
 
 @media (width >= 1400px) {
   .root > nav {
-    padding-inline-end: 1.5rem;
+    padding-inline-end: 4rem;
   }
 
   .root > nav:has(> a:first-child) {
-    padding-inline-start: 1.5rem;
+    /* Match the brand position after the inset rail's trigger and gap. */
+    padding-inline-start: 4rem;
   }
 }
 
