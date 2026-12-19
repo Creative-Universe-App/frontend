@@ -15,6 +15,7 @@ Halaman menggunakan cookie sesi yang sama dengan Login. Aksi tulis menyertakan t
 Acuan produk: [View Pengaturan Akun](https://github.com/anjskurniawan/project-notes/blob/45a4c75e7d2504975b339b231a325783196f50b0/Creative%20Universe/Tampilan/Main%20App/Pengaturan%20Akun/View%20Pengaturan%20Akun.md).
 
 Account Settings memakai SettingsSection lokal untuk menyusun SectionHeader dan konten.
+Semua tab Settings memiliki padding bawah 32 px pada desktop dan mobile, ditambah safe area perangkat bila ada. Padding yang sama berlaku saat data dimuat.
 
 ## Skeleton Account Settings
 
