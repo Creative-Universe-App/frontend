@@ -17,14 +17,16 @@ interface NotificationMenuProps {
 
 export default function NotificationMenu({onPress}: NotificationMenuProps) {
   const [isOpen, setOpen] = useState(false);
-  const { items, toggleRead, dismiss } = useNotifications();
+  const { items, unreadCount, toggleRead, dismiss, isLoading, failed, retry, refresh } = useNotifications();
   const unreadItems = items.filter(item => !item.isRead);
-  const unreadCount = unreadItems.length;
 
   return (
     <DialogTrigger isOpen={isOpen} onOpenChange={open => {
       setOpen(open);
-      if (open) onPress?.();
+      if (open) {
+        refresh?.();
+        onPress?.();
+      }
     }}>
       <TooltipTrigger placement="bottom">
         <ActionButton size="M" isQuiet aria-label={`Notifications, ${unreadCount} unread`}>
@@ -42,7 +44,7 @@ export default function NotificationMenu({onPress}: NotificationMenuProps) {
         modalClassName="notification-drawer"
         dialogClassName="notification-menu notification-content"
       >
-        <NotificationList items={unreadItems} onToggleRead={toggleRead} onDismiss={dismiss} />
+        <NotificationList items={unreadItems} onToggleRead={toggleRead} onDismiss={dismiss} isLoading={isLoading} failed={failed} retry={retry} />
       </ResponsiveDrawer>
     </DialogTrigger>
   );

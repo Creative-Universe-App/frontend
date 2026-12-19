@@ -8,6 +8,7 @@ export const settingsFrame = {
 
 const initialFrames: Partial<Record<string, SharedFrameConfig>> = {
   "/account": profileFrame,
+  "/notifications": profileFrame,
   "/account/settings": settingsFrame,
 };
 

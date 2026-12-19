@@ -32,7 +32,7 @@ export const portalBootstrapScript = `(() => {
   const { pathname } = location;
   const account = pathname === "/account";
   const login = pathname === "/login";
-  if ((!login && !account && pathname !== "/" && pathname !== "/account/settings") || window.__portalBootstrap) return;
+  if ((!login && !account && pathname !== "/" && pathname !== "/account/settings" && pathname !== "/notifications") || window.__portalBootstrap) return;
 
   const options = { headers: { Accept: "application/json" }, cache: "no-store" };
   const requests = {};

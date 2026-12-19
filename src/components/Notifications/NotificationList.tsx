@@ -1,4 +1,7 @@
 import { useMemo, useSyncExternalStore } from "react";
+import { Button } from "@react-spectrum/s2/Button";
+import { Skeleton } from "@react-spectrum/s2/Skeleton";
+import { Text } from "@react-spectrum/s2/Text";
 import NotificationGroup from "./NotificationGroup";
 import NotificationEmptyState from "./NotificationEmptyState";
 import type { Notification } from "./notifications.types";
@@ -7,6 +10,10 @@ import "./NotificationList.css";
 interface NotificationListProps {
   items: Notification[];
   isPreview?: boolean;
+  isLoading?: boolean;
+  failed?: boolean;
+  loadMore?: () => void;
+  retry?: () => void;
   onToggleRead: (id: string) => void;
   onDismiss: (id: string) => void;
 }
@@ -30,7 +37,7 @@ function getServerSnapshot() {
   return false;
 }
 
-export default function NotificationList({items, onToggleRead, onDismiss, isPreview = true}: NotificationListProps) {
+export default function NotificationList({items, onToggleRead, onDismiss, isPreview = true, isLoading, failed, loadMore, retry}: NotificationListProps) {
   const isMobile = useSyncExternalStore(subscribeMobile, getMobileSnapshot, getServerSnapshot);
   const isCompact = isPreview || isMobile;
   const groups = useMemo(() => (["Today", "Earlier"] as const)
@@ -39,11 +46,21 @@ export default function NotificationList({items, onToggleRead, onDismiss, isPrev
 
   return (
     <div className={isPreview ? previewList : fullList}>
-      {groups.length === 0 ? <NotificationEmptyState message={isPreview ? "No unread notifications." : undefined} /> : groups.map(group => (
+      {failed && <div className="flex items-center gap-3 p-4" role="alert">
+        <span>Could not update notifications.</span>
+        {retry && <Button variant="secondary" onPress={retry}>Try again</Button>}
+      </div>}
+      {groups.length === 0 && isLoading && <div className="p-4" role="status">
+        <span className="sr-only">Loading notifications</span>
+        <Skeleton isLoading><Text aria-hidden="true">Loading your notifications</Text></Skeleton>
+      </div>}
+      {groups.length === 0 && !isLoading && !failed && <NotificationEmptyState message={isPreview ? "No unread notifications." : undefined} />}
+      {groups.map(group => (
         <NotificationGroup key={group.title} title={group.title}
           items={group.items} isPreview={isPreview} isCompact={isCompact}
           onToggleRead={onToggleRead} onDismiss={onDismiss} />
       ))}
+      {loadMore && <div className="p-4"><Button variant="secondary" isPending={isLoading} onPress={loadMore}>Load more</Button></div>}
     </div>
   );
 }

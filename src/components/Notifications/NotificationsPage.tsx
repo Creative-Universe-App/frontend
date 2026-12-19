@@ -14,7 +14,7 @@ const divider = "mt-3";
 const content = "min-w-0 pb-3 md:px-4";
 
 export default function NotificationsPage() {
-  const { items, toggleRead, dismiss } = useNotifications();
+  const { items, toggleRead, dismiss, isLoading, failed, loadMore, retry } = useNotifications();
 
   return (
     <div className={container}>
@@ -22,7 +22,7 @@ export default function NotificationsPage() {
         <div className={divider}><Divider size="S" /></div>
       </PageHeader>
       <section aria-labelledby="notifications-page-heading" className={content}>
-        <NotificationList items={items} onToggleRead={toggleRead} onDismiss={dismiss} isPreview={false} />
+        <NotificationList items={items} onToggleRead={toggleRead} onDismiss={dismiss} isPreview={false} isLoading={isLoading} failed={failed} loadMore={loadMore} retry={retry} />
       </section>
     </div>
   );

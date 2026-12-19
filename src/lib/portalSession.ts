@@ -1,7 +1,7 @@
 import { readPortalBootstrap } from "@/lib/portalBootstrap";
 
 export function portalSessionScope(pathname: string): string {
-  return pathname === "/account" || pathname.startsWith("/account/") ? "/" : pathname;
+  return pathname === "/notifications" || pathname === "/account" || pathname.startsWith("/account/") ? "/" : pathname;
 }
 
 function requestPortalCsrf() {
