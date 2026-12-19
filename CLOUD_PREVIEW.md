@@ -48,6 +48,8 @@ mengirimkannya ke Laravel lewat header `X-CU-Staging-Gateway`.
 
 Untuk mengecek kesiapan login, panggil `GET /api/portal/csrf` melalui
 frontend. Endpoint perlu merespons `204` dan mengirim cookie CSRF yang
-berlaku pada origin frontend. Respons `503` menunjukkan token belum
-tersedia di proses Next.js. Jika Laravel merespons `404`, cek aktivasi
+berlaku pada origin frontend. Gateway mencoba ulang GET CSRF sekali saat
+koneksi ke Laravel gagal, dengan batas total 30 detik. Respons `502`
+menunjukkan gateway gagal mendapat respons dari Laravel. Respons `503`
+menunjukkan token belum tersedia di proses Next.js. Jika Laravel merespons `404`, cek aktivasi
 profil staging dan kesesuaian token pada kedua server.

@@ -20,18 +20,25 @@ async function forwardPortalRequest(request: NextRequest) {
     if (value) headers.set(name, value);
   }
 
+  const signal = AbortSignal.any([request.signal, AbortSignal.timeout(30_000)]);
+  const init = {
+    method: request.method,
+    headers,
+    body: request.body,
+    duplex: "half",
+    redirect: "manual",
+    cache: "no-store",
+    signal,
+  } as const;
+  const canRetry = request.method === "GET" && request.nextUrl.pathname === "/api/portal/csrf";
+
   let response: Response;
   try {
-    const init = {
-      method: request.method,
-      headers,
-      body: request.body,
-      duplex: "half",
-      redirect: "manual",
-      cache: "no-store",
-      signal: AbortSignal.any([request.signal, AbortSignal.timeout(30_000)]),
-    } as const;
-    response = await fetch(upstream, init);
+    response = await fetch(upstream, init).catch(error => {
+      // Bootstrap can be repeated before the browser has received a CSRF cookie.
+      if (!canRetry || signal.aborted || !(error instanceof TypeError)) throw error;
+      return fetch(upstream, init);
+    });
   } catch {
     return Response.json({ message: "Laravel staging is unavailable." }, { status: 502 });
   }
