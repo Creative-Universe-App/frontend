@@ -1,6 +1,7 @@
-import { useState, useTransition, type FormEvent } from "react";
+import { useEffect, useRef, useState, useTransition, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { portalCsrfToken } from "@/lib/portalSession";
+import { portalBootstrapLifetimeMs, prepareSessionAfterLogin } from "@/lib/portalBootstrap";
+import { portalCsrfToken, preparePortalCsrf } from "@/lib/portalSession";
 
 const destinations = {
   completed: "/",
@@ -19,6 +20,13 @@ export function useLoginForm(preview: boolean) {
   const [submitting, setSubmitting] = useState(false);
   const [navigating, startNavigation] = useTransition();
   const pending = submitting || navigating;
+  const preparedCsrf = useRef<{ startedAt: number; response: Promise<Response | null> } | null>(null);
+
+  useEffect(() => {
+    if (preview || preparedCsrf.current) return;
+    preparedCsrf.current = { startedAt: Date.now(), response: preparePortalCsrf().catch(() => null) };
+  }, [preview]);
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;
@@ -39,7 +47,11 @@ export function useLoginForm(preview: boolean) {
 
     setSubmitting(true);
     try {
-      const token = await portalCsrfToken();
+      const preflight = preparedCsrf.current;
+      preparedCsrf.current = null;
+      const recent = preflight && Date.now() - preflight.startedAt <= portalBootstrapLifetimeMs;
+      const prepared = await preflight?.response;
+      const token = await portalCsrfToken(recent ? prepared : null);
 
       const response = await fetch("/api/portal/login", {
         method: "POST",
@@ -82,6 +94,7 @@ export function useLoginForm(preview: boolean) {
       if (state !== "completed" && state !== "onboarding_required" && state !== "pending") {
         throw new Error("Unexpected login state");
       }
+      if (state === "completed") prepareSessionAfterLogin();
       startNavigation(() => router.replace(destinations[state]));
     } catch {
       setNotice("Sign-in is unavailable right now. Try again shortly.");

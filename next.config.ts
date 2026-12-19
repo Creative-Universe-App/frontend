@@ -7,6 +7,16 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: process.env.CLOUD_PREVIEW_HOSTNAME
     ? [process.env.CLOUD_PREVIEW_HOSTNAME]
     : [],
+  async redirects() {
+    if (process.env.NODE_ENV !== "development" || process.env.CU_PORTAL_STAGING !== "1") return [];
+
+    return [{
+      source: "/",
+      destination: "/login",
+      permanent: false,
+      missing: [{ type: "header", key: "cookie" }],
+    }];
+  },
   async rewrites() {
     const origin = process.env.CU_LOCAL_LOGIN_ORIGIN;
     if (process.env.NODE_ENV !== "development" || process.env.CU_PORTAL_STAGING === "1" || !origin) {

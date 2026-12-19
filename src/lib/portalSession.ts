@@ -1,18 +1,34 @@
+import { readPortalBootstrap } from "@/lib/portalBootstrap";
+
 export function portalSessionScope(pathname: string): string {
   return pathname === "/account" || pathname.startsWith("/account/") ? "/" : pathname;
 }
 
-export async function portalCsrfToken(): Promise<string> {
-  const response = await fetch("/api/portal/csrf", {
+function requestPortalCsrf() {
+  return fetch("/api/portal/csrf", {
     headers: { Accept: "application/json" },
     cache: "no-store",
   });
+}
+
+export async function preparePortalCsrf(): Promise<Response> {
+  return await readPortalBootstrap("/api/portal/csrf") ?? requestPortalCsrf();
+}
+
+function readPortalCsrfCookie(): string | null {
   const prefix = "XSRF-TOKEN=";
   const cookie = document.cookie.split("; ").find((value) => value.startsWith(prefix));
-  if (response.status !== 204 || !cookie) {
-    throw new Error("Portal CSRF bootstrap failed");
-  }
-  return decodeURIComponent(cookie.slice(prefix.length));
+  return cookie ? decodeURIComponent(cookie.slice(prefix.length)) : null;
+}
+
+export async function portalCsrfToken(prepared?: Response | null): Promise<string> {
+  const preparedToken = prepared?.status === 204 ? readPortalCsrfCookie() : null;
+  if (preparedToken) return preparedToken;
+
+  const response = await requestPortalCsrf();
+  const token = readPortalCsrfCookie();
+  if (response.status !== 204 || !token) throw new Error("Portal CSRF bootstrap failed");
+  return token;
 }
 
 export async function signOutOfPortal(): Promise<void> {
