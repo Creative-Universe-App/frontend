@@ -6,7 +6,8 @@ import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import type { AppSideNavState } from "./appSideNav.types";
 import styles from "./AppSideNav.module.css";
 
-const railWidth = style({ width: 36 });
+// The navbar starts at 8px and the inset rail centers 32px from the edge.
+const insetRailTriggerWidth = style({ width: 48 });
 
 interface AppSideNavTriggerProps {
   state: AppSideNavState;
@@ -29,7 +30,7 @@ export default function AppSideNavTrigger({ state, alignWithInsetRail = false }:
     <ActionButton
       ref={triggerRef}
       isQuiet
-      styles={alignWithInsetRail && !isMobile && minimizedStyle === "partial" ? railWidth : undefined}
+      styles={alignWithInsetRail && !isMobile && minimizedStyle === "partial" ? insetRailTriggerWidth : undefined}
       aria-label={label}
       aria-expanded={expanded}
       aria-haspopup={isMobile ? "dialog" : undefined}

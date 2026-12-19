@@ -22,7 +22,7 @@ Ikuti Spectrum 2 App Frame.
 | Content Area | Konten dan aktivitas utama. |
 | Contextual Panel | Informasi atau tindakan kontekstual, opsional. |
 
-Navbar memiliki tinggi 56px dan menggunakan lebar penuh. Pada viewport di atas 1400 px, Navbar tanpa hamburger memakai padding samping 24 px. Navbar dengan hamburger mengikuti posisi SideNav.
+Navbar memiliki tinggi 56px dan menggunakan lebar penuh. Pada viewport di atas 1400 px, Navbar tanpa hamburger memakai padding samping 24 px. Di desktop, pusat ikon hamburger pada Navbar sejajar dengan pusat rail SideNav inset saat diciutkan.
 
 SideNav dan contextual panel dapat ditampilkan, diperkecil, atau disembunyikan sesuai kebutuhan halaman dan perangkat.
 
