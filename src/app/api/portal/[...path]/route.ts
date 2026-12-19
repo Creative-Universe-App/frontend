@@ -9,7 +9,12 @@ async function forwardPortalRequest(request: NextRequest) {
   upstream.pathname += request.nextUrl.pathname;
   upstream.search = request.nextUrl.search;
 
-  const headers = new Headers();
+  const gatewayToken = process.env.CU_STAGING_PORTAL_GATEWAY_TOKEN;
+  if (!gatewayToken) {
+    return Response.json({ message: "Laravel staging gateway is not configured." }, { status: 503 });
+  }
+
+  const headers = new Headers({ "X-CU-Staging-Gateway": gatewayToken });
   for (const name of ["accept", "authorization", "content-type", "cookie", "origin", "referer", "x-csrf-token", "x-xsrf-token"]) {
     const value = request.headers.get(name);
     if (value) headers.set(name, value);

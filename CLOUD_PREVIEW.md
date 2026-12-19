@@ -42,9 +42,12 @@ Tambahkan `CU_PORTAL_STAGING=1` ke lingkungan proses Next.js atau ke
 route handler Next.js meneruskan `/api/portal/*` ke
 `https://creative.doran.id/stage/api/portal/*` melalui origin frontend.
 Mode staging mengambil prioritas jika `CU_LOCAL_LOGIN_ORIGIN` juga terisi.
+Sediakan `CU_STAGING_PORTAL_GATEWAY_TOKEN` sebagai secret proses Next.js
+dengan nilai yang sama seperti pada Laravel staging. Route handler
+mengirimkannya ke Laravel lewat header `X-CU-Staging-Gateway`.
 
 Untuk mengecek kesiapan login, panggil `GET /api/portal/csrf` melalui
 frontend. Endpoint perlu merespons `204` dan mengirim cookie CSRF yang
-berlaku pada origin frontend. Laravel staging saat ini merespons `404`
-pada endpoint Portal, sehingga login belum dapat diuji sampai staging
-menyediakan akses API Portal.
+berlaku pada origin frontend. Respons `503` menunjukkan token belum
+tersedia di proses Next.js. Jika Laravel merespons `404`, cek aktivasi
+profil staging dan kesesuaian token pada kedua server.
