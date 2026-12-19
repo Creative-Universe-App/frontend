@@ -34,3 +34,17 @@ Preview prototype berjalan mandiri dengan data sintetis.
 Laporan hasil pilot Cloud berada di [Cloud Environment](../docs/feasibility/CLOUD_ENVIRONMENT.md).
 [OpenAI HTTP Previews](https://learn.chatgpt.com/docs/environments/cloud-environments#preview-an-app-or-connect-over-ssh) ·
 [Next.js allowedDevOrigins](https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins)
+
+## API Laravel staging
+
+Tambahkan `CU_PORTAL_STAGING=1` ke lingkungan proses Next.js atau ke
+`.env.development.local`, lalu restart frontend. Dalam mode development,
+route handler Next.js meneruskan `/api/portal/*` ke
+`https://creative.doran.id/stage/api/portal/*` melalui origin frontend.
+Mode staging mengambil prioritas jika `CU_LOCAL_LOGIN_ORIGIN` juga terisi.
+
+Untuk mengecek kesiapan login, panggil `GET /api/portal/csrf` melalui
+frontend. Endpoint perlu merespons `204` dan mengirim cookie CSRF yang
+berlaku pada origin frontend. Laravel staging saat ini merespons `404`
+pada endpoint Portal, sehingga login belum dapat diuji sampai staging
+menyediakan akses API Portal.

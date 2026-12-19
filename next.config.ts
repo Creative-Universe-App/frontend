@@ -9,7 +9,9 @@ const nextConfig: NextConfig = {
     : [],
   async rewrites() {
     const origin = process.env.CU_LOCAL_LOGIN_ORIGIN;
-    if (process.env.NODE_ENV !== "development" || !origin) return [];
+    if (process.env.NODE_ENV !== "development" || process.env.CU_PORTAL_STAGING === "1" || !origin) {
+      return [];
+    }
 
     if (!/^http:\/\/127\.0\.0\.1:\d{1,5}$/.test(origin)) {
       throw new Error("CU_LOCAL_LOGIN_ORIGIN must be an HTTP loopback origin with a port.");
