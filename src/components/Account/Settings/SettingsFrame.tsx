@@ -7,7 +7,7 @@ import Settings from "./Settings";
 import SettingsSkeleton from "./SettingsSkeleton";
 import { getSettingsSection } from "./settings.config";
 
-const content = "flex w-full min-w-0 flex-col gap-6 px-4 md:gap-8 md:px-6";
+const content = "flex w-full min-w-0 flex-col gap-6 px-4 pb-[max(24px,env(safe-area-inset-bottom))] md:gap-8 md:px-6 md:pb-0";
 
 export function SettingsFrameLoading() {
   return (
