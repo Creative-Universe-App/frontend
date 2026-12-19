@@ -13,6 +13,12 @@
   }
 }
 
+@media (width > 1400px) {
+  .root > nav:has(> a:first-child) {
+    padding-inline: 1.5rem;
+  }
+}
+
 /* DD-033: compact Adobe-reference navbar, mobile only. Native ActionButton M
    resolves to 32px at scale 1; keep interaction and focus styling native. */
 @media (width < 768px) {
