@@ -47,17 +47,6 @@
   display: contents;
 }
 
-.loadingAction {
-  display: grid;
-  position: relative;
-}
-
-.actionPlaceholder {
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-}
-
 @media (width < 768px) {
   .mediumActions {
     display: contents;

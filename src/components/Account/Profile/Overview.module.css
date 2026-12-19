@@ -8,23 +8,6 @@
 .columns { display: grid; }
 .columns > * { min-inline-size: 0; }
 
-.placeholderGrid { grid-auto-rows: 1fr; }
-
-.placeholderHeading,
-.placeholderLine {
-  border-radius: 4px;
-}
-
-.placeholderHeading {
-  inline-size: min(85%, 18rem);
-  block-size: 24px;
-}
-
-.placeholderLine {
-  inline-size: min(40%, 8.5rem);
-  block-size: 20px;
-}
-
 .appList { list-style: none; padding: 0; margin: 0; }
 .appList svg { flex: none; }
 

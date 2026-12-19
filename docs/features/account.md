@@ -33,7 +33,7 @@ Untuk QA mobile, perlambat respons API di Chrome dan buka tiap panel pada lebar 
 
 ## Skeleton My Profile
 
-[`AccountData`](../../src/components/Account/AccountData.tsx) meminta data profil dan merender [`ProfileSkeleton`](../../src/components/Account/Profile/ProfileSkeleton.tsx) sebagai fallback khusus `/account`. Skeleton Spectrum 2 tampil di area konten sampai data tersedia. Pembaca layar mendapat status “Memuat profil” dan placeholder visual tidak bisa menerima fokus. Jika permintaan gagal, area konten menampilkan pesan kesalahan dan tombol **Try again**.
+[`AccountData`](../../src/components/Account/AccountData.tsx) meminta data profil dan merender [`ProfileSkeleton`](../../src/components/Account/Profile/ProfileSkeleton.tsx) sebagai fallback khusus `/account`. Skeleton Spectrum 2 hanya tampil pada avatar dan nilai yang menunggu data. Judul, label, dan tautan tampil sejak awal. Pembaca layar mendapat status “Memuat profil” dan placeholder visual tidak bisa menerima fokus. Jika permintaan gagal, area konten menampilkan pesan kesalahan dan tombol **Try again**.
 
 - **Banner dan tombol.** Banner gradient langsung tampil. Teks sambutan dan nama profil baru muncul sesudah data siap. Kedua tombol menggunakan placeholder sebesar tombol aslinya dan berjajar jika ruang cukup, termasuk pada viewport mobile 390 px.
 - **Ringkasan akun.** Kontak, Akses aplikasi, dan Status dan keanggotaan masing-masing memakai satu batang panjang dan tiga batang pendek yang sama panjang. Layout panel yang sama menyediakan ruang saat pemuatan dan saat konten tampil. Nilai yang pecah menjadi beberapa baris dapat menambah tinggi panel setelah data tampil.
