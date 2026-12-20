@@ -1,5 +1,6 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { Divider } from "@react-spectrum/s2/Divider";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { Panel, FormHeader, SubmitButton, useAuthViewport } from "@/components/Auth";
@@ -8,7 +9,10 @@ import PasswordStep from "./PasswordStep";
 import LoginSupport from "./LoginSupport";
 import { useLoginForm } from "./useLoginForm";
 
+const subscribeToHydration = () => () => {};
+
 export default function Form({ preview = false }: { preview?: boolean }) {
+  const isHydrated = useSyncExternalStore(subscribeToHydration, () => true, () => false);
   const { fieldSize } = useAuthViewport();
   const {
     username,
@@ -28,17 +32,17 @@ export default function Form({ preview = false }: { preview?: boolean }) {
     <Panel labelledBy="login-heading" wrapped>
       <FormHeader headingId="login-heading" title="Sign in" description="Use your PastiSukses account." spacing="compact" />
 
-      <form noValidate onSubmit={submit} className="mt-8 flex flex-col gap-4">
+      <form method="post" noValidate onSubmit={submit} className="mt-8 flex flex-col gap-4">
         <UsernameStep username={username} error={usernameError} size={fieldSize} onUsernameChange={updateUsername} />
         <PasswordStep password={password} visible={visible} pending={pending} error={passwordError} size={fieldSize} onPasswordChange={updatePassword} onVisibilityChange={setVisible} />
 
         <div className="mt-2 lg:hidden">
-          <SubmitButton size="L" pending={pending} styles={style({ width: "full" })}>
+          <SubmitButton size="L" pending={pending} isDisabled={!isHydrated} styles={style({ width: "full" })}>
             Sign in
           </SubmitButton>
         </div>
         <div className="mt-2 hidden justify-end lg:flex">
-          <SubmitButton size="M" pending={pending}>
+          <SubmitButton size="M" pending={pending} isDisabled={!isHydrated}>
             Sign in
           </SubmitButton>
         </div>

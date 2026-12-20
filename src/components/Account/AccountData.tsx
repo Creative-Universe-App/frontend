@@ -2,7 +2,7 @@
 
 import { readPortalBootstrap } from "@/lib/portalBootstrap";
 
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@react-spectrum/s2/Button";
 import { portalCsrfToken, type OnboardingDepartment } from "@/lib/portalSession";
@@ -119,16 +119,16 @@ function needsDepartments(profile: Profile) {
   return profile.role === "member" && profile.provider === "doran";
 }
 
-async function loadPanel(section: AccountSection, profile: Profile, signal?: AbortSignal): Promise<PanelData> {
+async function loadPanel(section: AccountSection, profile: Profile): Promise<PanelData> {
   switch (section) {
     case "profile":
       return needsDepartments(profile)
-        ? accountRequest<{ departments: OnboardingDepartment[] }>("/departments", { signal })
+        ? accountRequest<{ departments: OnboardingDepartment[] }>("/departments")
         : {};
     case "security": {
       const [security, history] = await Promise.all([
-        accountRequest<{ current_device_id: number; devices: Device[] }>("/devices", { signal }),
-        accountRequest<{ data: History[] }>("/history?type=sign-in", { signal }),
+        accountRequest<{ current_device_id: number; devices: Device[] }>("/devices"),
+        accountRequest<{ data: History[] }>("/history?type=sign-in"),
       ]);
       return {
         devices: security.devices.map(device => ({
@@ -143,7 +143,7 @@ async function loadPanel(section: AccountSection, profile: Profile, signal?: Abo
       };
     }
     case "preferences":
-      return { preferences: await accountRequest<Data["preferences"]>("/preferences", { signal }) };
+      return { preferences: await accountRequest<Data["preferences"]>("/preferences") };
     case "overview":
       return {};
   }
@@ -158,6 +158,7 @@ const PortalAccountContext = createContext<{
   setShared: (value: SharedProfile) => void;
   panels: Panels;
   setPanels: (update: (current: Panels) => Panels) => void;
+  readPanel: (section: SettingsSectionId, profile: Profile) => Promise<PanelData>;
   profileFailed: boolean;
   retryProfile: () => void;
   expired: boolean;
@@ -172,15 +173,31 @@ export function PortalAccountProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [shared, setShared] = useState<SharedProfile>();
   const [panels, setPanels] = useState<Panels>({});
+  const pendingPanels = useRef(new Map<SettingsSectionId, { profile: Profile; request: Promise<PanelData> }>());
   const [profileFailed, setProfileFailed] = useState(false);
   const [expired, setExpired] = useState(false);
   const [attempt, setAttempt] = useState(0);
+
+  const readPanel = useCallback((section: SettingsSectionId, profile: Profile) => {
+    const existing = pendingPanels.current.get(section);
+    if (existing?.profile === profile) return existing.request;
+
+    // A remount can subscribe to the same request before it finishes.
+    const request = loadPanel(section, profile).finally(() => {
+      if (pendingPanels.current.get(section)?.request === request) {
+        pendingPanels.current.delete(section);
+      }
+    });
+    pendingPanels.current.set(section, { profile, request });
+    return request;
+  }, []);
 
   const redirectExpired = useCallback((error: unknown) => {
     if (!(error instanceof AccountSessionExpired)) return false;
     setExpired(true);
     setShared(undefined);
     setPanels({});
+    pendingPanels.current.clear();
     router.replace(error.destination);
     return true;
   }, [router]);
@@ -227,7 +244,7 @@ export function PortalAccountProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <PortalAccountContext.Provider value={{ shared, setShared, panels, setPanels, profileFailed, retryProfile, expired, redirectExpired }}>
+    <PortalAccountContext.Provider value={{ shared, setShared, panels, setPanels, readPanel, profileFailed, retryProfile, expired, redirectExpired }}>
       {children}
     </PortalAccountContext.Provider>
   );
@@ -236,20 +253,20 @@ export function PortalAccountProvider({ children }: { children: ReactNode }) {
 function useSettingsPanel(section: SettingsSectionId, enabled: boolean) {
   const cache = useContext(PortalAccountContext);
   if (!cache) throw new Error("PortalAccountProvider is required");
-  const { shared, panels, setPanels, expired, redirectExpired } = cache;
+  const { shared, panels, setPanels, readPanel, expired, redirectExpired } = cache;
   const [failed, setFailed] = useState(false);
   const panel = panels[section];
 
   useEffect(() => {
     if (!enabled || !shared || panel || expired || failed) return;
-    const controller = new AbortController();
-    loadPanel(section, shared.profile, controller.signal).then(result => {
-      if (!controller.signal.aborted) setPanels(current => ({ ...current, [section]: result }));
+    let subscribed = true;
+    readPanel(section, shared.profile).then(result => {
+      if (subscribed) setPanels(current => ({ ...current, [section]: result }));
     }).catch(error => {
-      if (!controller.signal.aborted && !redirectExpired(error)) setFailed(true);
+      if (subscribed && !redirectExpired(error)) setFailed(true);
     });
-    return () => controller.abort();
-  }, [enabled, expired, failed, panel, redirectExpired, section, shared, setPanels]);
+    return () => { subscribed = false; };
+  }, [enabled, expired, failed, panel, readPanel, redirectExpired, section, shared, setPanels]);
 
   return { failed, retry: () => setFailed(false) };
 }
