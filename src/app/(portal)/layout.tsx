@@ -4,6 +4,7 @@ import { PortalAccountProvider } from "@/components/Account/AccountData";
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { PortalNotificationsProvider } from "@/components/Notifications/notifications.state";
+import { PortalMessagesProvider } from "@/components/Messages/PortalMessagesProvider";
 import { SharedAppShell } from "@/components/Layout/AppShell";
 import { getPortalFrame } from "./frameConfig";
 
@@ -12,7 +13,9 @@ export default function PortalLayout({ children }: { children: ReactNode }) {
   return (
     <PortalAccountProvider>
       <PortalNotificationsProvider>
-        <SharedAppShell initialFrame={getPortalFrame(pathname)}>{children}</SharedAppShell>
+        <PortalMessagesProvider>
+          <SharedAppShell initialFrame={getPortalFrame(pathname)}>{children}</SharedAppShell>
+        </PortalMessagesProvider>
       </PortalNotificationsProvider>
     </PortalAccountProvider>
   );

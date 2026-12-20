@@ -6,18 +6,25 @@ import type { Conversation, MessageAttachment, MessagePerson, ThreadMessage } fr
 
 interface MessagesState {
   conversations: Conversation[];
+  live?: boolean;
+  loading?: boolean;
+  loadError?: boolean;
+  refreshInbox?: () => void;
+  canCompose?: boolean;
+  openDirect?: (person: MessagePerson) => Promise<string>;
+  markLoaded?: (id: string, messageId: string, signal: AbortSignal) => Promise<void>;
   archivedConversations: Conversation[];
   togglePin: (id: string) => void;
-  setArchived: (id: string, archived: boolean) => void;
+  setArchived: (id: string, archived: boolean) => void | Promise<void>;
   deleteConversation: (id: string) => void;
   createDirectConversation: (person: MessagePerson, text: string, attachments?: MessageAttachment[]) => void;
   createGroupConversation: (name: string, memberIds: string[]) => string | null;
   markRead: (id: string) => void;
-  sendMessage: (id: string, text: string, attachments?: MessageAttachment[], replyToId?: string) => void;
+  sendMessage: (id: string, text: string, attachments?: MessageAttachment[], replyToId?: string, sendId?: string) => void | Promise<void>;
   editMessage: (id: string, messageId: string, text: string) => void;
 }
 
-const MessagesContext = createContext<MessagesState | null>(null);
+export const MessagesContext = createContext<MessagesState | null>(null);
 
 function getMessagePreview(text: string, attachments: MessageAttachment[]) {
   if (text) return text;

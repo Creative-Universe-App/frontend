@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Dialog, Heading, Content } from "@react-spectrum/s2/Dialog";
 import { FullscreenDialog } from "@react-spectrum/s2/FullscreenDialog";
 import { CloseButton } from "@react-spectrum/s2/CloseButton";
@@ -12,12 +12,14 @@ import { Button as AriaButton } from "react-aria-components";
 import ChevronRight from "@react-spectrum/s2/icons/ChevronRight";
 import UserGroup from "@react-spectrum/s2/icons/UserGroup";
 import { iconStyle, style } from "@react-spectrum/s2/style" with { type: "macro" };
+import { loadContacts } from "../messages.api";
 import { messagePeople } from "../messages.data";
 import type { ComposeMode, MessagePerson } from "../messages.types";
 import styles from "./ComposeDialog.module.css";
 
 interface ComposeDialogProps {
   mode: ComposeMode;
+  live?: boolean;
   isDesktop: boolean;
   onDismiss: () => void;
   onChoosePerson: (person: MessagePerson) => void;
@@ -53,7 +55,7 @@ const fieldWidth = style({ width: "full" });
 const sectionTitle = style({ font: "title-sm" });
 const chevronIcon = iconStyle({ size: "S", color: "neutral" });
 
-export default function ComposeDialog({ mode, isDesktop, onDismiss, onChoosePerson, onCreateGroup }: ComposeDialogProps) {
+export default function ComposeDialog({ mode, live, isDesktop, onDismiss, onChoosePerson, onCreateGroup }: ComposeDialogProps) {
   const [query, setQuery] = useState("");
   const [groupName, setGroupName] = useState("");
   const [memberIds, setMemberIds] = useState<string[]>([]);
@@ -61,6 +63,26 @@ export default function ComposeDialog({ mode, isDesktop, onDismiss, onChoosePers
   const title = isGroup ? "New group" : "New message";
   const search = query.trim().toLowerCase();
   const matches = messagePeople.filter(person => `${person.name} ${person.role}`.toLowerCase().includes(search));
+  const [lookup, setLookup] = useState<{ query: string; matches?: MessagePerson[] }>();
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    if (!live) return;
+    const controller = new AbortController();
+    const delay = window.setTimeout(() => {
+      void loadContacts(query, controller.signal).then(people => {
+        if (!controller.signal.aborted) setLookup({ query, matches: people });
+      }).catch(() => {
+        if (!controller.signal.aborted) setLookup({ query });
+      });
+    }, 200);
+    return () => { window.clearTimeout(delay); controller.abort(); };
+  }, [live, query, attempt]);
+  let contactState: ReactNode;
+  if (live && lookup?.query !== query) contactState = <p role="status">Loading people…</p>;
+  else if (live && !lookup?.matches) contactState = (
+    <div role="alert">Could not load people. <Button variant="secondary" onPress={() => { setLookup(undefined); setAttempt(value => value + 1); }}>Try again</Button></div>
+  );
+  const visiblePeople = live ? (lookup?.query === query ? lookup.matches ?? [] : []) : matches;
   const selectedPeople = messagePeople.filter(person => memberIds.includes(person.id));
 
   const content = (
@@ -88,7 +110,7 @@ export default function ComposeDialog({ mode, isDesktop, onDismiss, onChoosePers
         )}
         {!isGroup && <span className={sectionTitle}>People</span>}
         <ul aria-label={isGroup ? "Choose group members" : "People"} className="m-0 list-none p-0">
-          {matches.map(person => (
+          {visiblePeople.map(person => (
             <li key={person.id}>
               {isGroup ? (
                 <div className="flex min-h-14 items-center gap-2 py-2">
@@ -104,7 +126,8 @@ export default function ComposeDialog({ mode, isDesktop, onDismiss, onChoosePers
             </li>
           ))}
         </ul>
-        {matches.length === 0 && <p className={`m-0 py-4 text-center ${identityRole}`}>No people found.</p>}
+        {contactState}
+        {!contactState && visiblePeople.length === 0 && <p className={`m-0 py-4 text-center ${identityRole}`}>No people found.</p>}
         {isGroup && (
           <div className="flex flex-wrap items-center justify-between gap-3 pb-2">
             <span className={identityRole}>{memberIds.length + 1} total members including you</span>

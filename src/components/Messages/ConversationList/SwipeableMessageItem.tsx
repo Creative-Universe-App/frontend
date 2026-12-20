@@ -28,7 +28,7 @@ const SNAP_THRESHOLD = 0.35;
 const rowSurface = style({ backgroundColor: "layer-2" });
 
 function SwipeableMessageItem({ item, isSelected, isDesktop, isOpen, onOpenChange, onOpen, onAction }: SwipeableMessageItemProps) {
-  const width = ACTION_WIDTH * (item.isArchived ? 2 : 3);
+  const width = ACTION_WIDTH * (item.live ? 1 : item.isArchived ? 2 : 3);
   const [dragOffset, setDragOffset] = useState<number | null>(null);
   const gesture = useRef<Gesture | null>(null);
   const suppressPress = useRef(false);

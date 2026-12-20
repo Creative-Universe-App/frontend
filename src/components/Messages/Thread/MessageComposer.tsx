@@ -18,7 +18,8 @@ import css from "./MessageComposer.module.css";
 
 interface MessageComposerProps {
   name: string;
-  onSend: (text: string, attachments?: MessageAttachment[], replyToId?: string) => void;
+  onSend: (text: string, attachments?: MessageAttachment[], replyToId?: string, sendId?: string) => void | Promise<void>;
+  live?: boolean;
   composition: MessageComposition | null;
   mentionPeople: MessagePerson[];
   onCancelComposition: () => void;
@@ -70,7 +71,11 @@ const footerSurface = style({ backgroundColor: "layer-2" });
 const suggestionSurface = style({ backgroundColor: "gray-100" });
 const selectedSuggestion = style({ backgroundColor: "gray-200", borderRadius: "sm" });
 
-export default function MessageComposer({ name, onSend, composition, mentionPeople, onCancelComposition, onEditText, onSaveEdit }: MessageComposerProps) {
+export default function MessageComposer({ name, onSend, live, composition, mentionPeople, onCancelComposition, onEditText, onSaveEdit }: MessageComposerProps) {
+  const [pending, setPending] = useState(false);
+  const [sendError, setSendError] = useState("");
+  const sending = useRef(false);
+  const attempt = useRef<{ text: string; attachmentId?: string; id: string } | null>(null);
   const [draft, setDraft] = useState("");
   const [mobileAttachmentOpen, setMobileAttachmentOpen] = useState(false);
   const attachmentPanelId = useId();
@@ -195,14 +200,34 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
     requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }));
   }
 
-  function send() {
+  async function send() {
     const text = value.trim();
-    if (!canSend) return;
+    if (!canSend || sending.current) return;
     setMobileAttachmentOpen(false);
     if (composition?.kind === "edit") {
       onSaveEdit(composition.message.id, text);
     } else {
-      onSend(text, attachments, composition?.message.id);
+      if (live) {
+        const attachmentId = attachments[0]?.id;
+        if (attempt.current?.text !== text || attempt.current.attachmentId !== attachmentId) {
+          attempt.current = { text, attachmentId, id: crypto.randomUUID() };
+        }
+        sending.current = true;
+        setPending(true);
+        setSendError("");
+        try {
+          await onSend(text, attachments, undefined, attempt.current.id);
+          attempt.current = null;
+        } catch (error) {
+          setSendError(error instanceof Error ? error.message : "Could not send the message.");
+          return;
+        } finally {
+          sending.current = false;
+          setPending(false);
+        }
+      } else {
+        onSend(text, attachments, composition?.message.id);
+      }
       setDraft("");
       setAttachments([]);
       onCancelComposition();
@@ -223,12 +248,18 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
   }
 
   function selectFiles(files: FileList | null) {
-    if (!files?.length) return;
+    if (sending.current || !files?.length) return;
     const selected = Array.from(files, file => ({ id: crypto.randomUUID(), file }));
-    setAttachments(current => [...current, ...selected]);
+    if (live && (files.length !== 1 || files[0].size > 20 * 1024 * 1024)) {
+      setSendError("Choose one attachment up to 20 MB.");
+      return;
+    }
+    setSendError("");
+    setAttachments(current => live ? selected : [...current, ...selected]);
   }
 
   function removeAttachment(id: string) {
+    if (sending.current) return;
     setAttachments(current => current.filter(item => item.id !== id));
     inputRef.current?.focus({ preventScroll: true });
   }
@@ -271,6 +302,7 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
 
   return (
     <footer className={`shrink-0 border-0 px-4 pb-[max(12px,env(safe-area-inset-bottom))] md:px-6 ${footerSurface}`}>
+      {sendError && <p role="alert" className="pb-2">{sendError}</p>}
       <form
         className="w-full"
         onSubmit={event => { event.preventDefault(); send(); }}
@@ -393,7 +425,7 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
                   type="file"
                   hidden
                   accept="image/*,video/*"
-                  multiple
+                  multiple={!live}
                   onClick={event => event.stopPropagation()}
                   onChange={event => selectFiles(event.currentTarget.files)}
                 />
@@ -401,7 +433,7 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
                   ref={filePicker}
                   type="file"
                   hidden
-                  multiple
+                  multiple={!live}
                   onClick={event => event.stopPropagation()}
                   onChange={event => selectFiles(event.currentTarget.files)}
                 />
@@ -416,6 +448,7 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
               <TextArea
                 ref={inputRef}
                 rows={1}
+                readOnly={pending}
                 placeholder={editing ? "Edit message..." : "Write a message..."}
                 onSelect={event => { setCursor(event.currentTarget.selectionStart); setActiveMention(0); }}
                 onKeyDown={handleKeyDown}
@@ -423,7 +456,7 @@ export default function MessageComposer({ name, onSend, composition, mentionPeop
               />
             </TextField>
             <div className={`flex min-h-10 min-w-10 shrink-0 items-center justify-center ${css.action}`}>
-              <Button variant="primary" size="M" type="submit" aria-label={editing ? "Save edit" : "Send message"} isDisabled={!canSend} UNSAFE_className={css.sendButton}>
+              <Button variant="primary" size="M" type="submit" aria-label={editing ? "Save edit" : "Send message"} isDisabled={!canSend} isPending={pending} UNSAFE_className={css.sendButton}>
                 {editing ? <Checkmark /> : <Send />}
               </Button>
             </div>

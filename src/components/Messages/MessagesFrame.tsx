@@ -5,6 +5,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { AppShell } from "@/components/Layout";
 import MessagesPage from "./MessagesPage";
 import { useConversationContent } from "./ConversationList/useConversationContent";
+import { ToastQueue } from "@react-spectrum/s2/Toast";
+import LiveMessageThread from "./Thread/LiveMessageThread";
 import MessageThread from "./Thread/MessageThread";
 import { useMessages } from "./messages.state";
 import type { ConversationAction, Conversation, MessageAttachment, MessagePerson } from "./messages.types";
@@ -35,9 +37,10 @@ export default function MessagesFrame() {
   const {
     conversations, archivedConversations, markRead, sendMessage, editMessage, togglePin, setArchived,
     deleteConversation, createDirectConversation, createGroupConversation,
+    live, loading, loadError, refreshInbox, canCompose, openDirect,
   } = useMessages();
   const allConversations = useMemo(() => [...conversations, ...archivedConversations], [conversations, archivedConversations]);
-  const recipient = messagePeople.find(person => person.id === params.get("recipient"));
+  const recipient = !live ? messagePeople.find(person => person.id === params.get("recipient")) : undefined;
   const selected = allConversations.find(item => item.id === params.get("conversation"))
     ?? (recipient ? allConversations.find(item => item.id === recipient.id && !item.isGroup) ?? createDirectDraft(recipient) : undefined);
   const isDirectDraft = Boolean(recipient && selected && !allConversations.some(item => item.id === selected.id));
@@ -170,14 +173,23 @@ export default function MessagesFrame() {
     router.push(`/messages?conversation=${encodeURIComponent(id)}`, { scroll: false });
   }, [markRead, selectedId, focusThread, router]);
 
-  const startDirectMessage = useCallback((person: MessagePerson) => {
+  const startDirectMessage = useCallback(async (person: MessagePerson) => {
+    if (openDirect) {
+      try {
+        const id = await openDirect(person);
+        openConversation(id);
+      } catch (error) {
+        ToastQueue.negative(error instanceof Error ? error.message : "Could not start conversation.");
+      }
+      return;
+    }
     const existing = allConversations.find(item => item.id === person.id && !item.isGroup);
     if (existing) {
       openConversation(existing.id);
       return;
     }
     router.push(`/messages?recipient=${encodeURIComponent(person.id)}`, { scroll: false });
-  }, [allConversations, openConversation, router]);
+  }, [allConversations, openConversation, openDirect, router]);
 
   const startGroup = useCallback((name: string, memberIds: string[]) => {
     const id = createGroupConversation(name, memberIds);
@@ -185,28 +197,29 @@ export default function MessagesFrame() {
     return Boolean(id);
   }, [createGroupConversation, router]);
 
-  function sendActiveMessage(text: string, attachments: MessageAttachment[] = [], replyToId?: string) {
+  function sendActiveMessage(text: string, attachments: MessageAttachment[] = [], replyToId?: string, sendId?: string) {
     if (isDirectDraft && recipient) {
       createDirectConversation(recipient, text, attachments);
       router.replace(`/messages?conversation=${encodeURIComponent(recipient.id)}`, { scroll: false });
     } else if (active) {
-      sendMessage(active.id, text, attachments, replyToId);
+      return sendMessage(active.id, text, attachments, replyToId, sendId);
     }
   }
 
-  const handleConversationAction = useCallback((action: ConversationAction, item: Conversation) => {
+  const handleConversationAction = useCallback(async (action: ConversationAction, item: Conversation) => {
     if (action === "pin") {
       togglePin(item.id);
       return;
     }
-    if (action === "archive") setArchived(item.id, !item.isArchived);
+    if (action === "archive") await setArchived(item.id, !item.isArchived);
     else deleteConversation(item.id);
 
     if (selectedId === item.id) router.replace("/messages", { scroll: false });
     requestAnimationFrame(() => listHeading.current?.focus({ preventScroll: true }));
   }, [togglePin, setArchived, deleteConversation, selectedId, router]);
 
-  const conversationContent = useConversationContent({ items: conversations, archivedItems: archivedConversations, activeId: selectedId ?? (isDesktop ? activeId : undefined), onOpen: openConversation, onAction: handleConversationAction, onStartDirect: startDirectMessage, onCreateGroup: startGroup, isDesktop, headingRef: listHeading });
+  const conversationContent = useConversationContent({ items: conversations, archivedItems: archivedConversations, activeId: selectedId ?? (isDesktop ? activeId : undefined), onOpen: openConversation, onAction: handleConversationAction, onStartDirect: startDirectMessage, onCreateGroup: startGroup, isDesktop, headingRef: listHeading, live, loading, loadError, refreshInbox, canCompose });
+  const Thread = live ? LiveMessageThread : MessageThread;
 
   return (
     <AppShell hideNavbarOnMobile={Boolean(selected)} className={listShell}>
@@ -217,7 +230,7 @@ export default function MessagesFrame() {
           threadRef={threadPanel}
           list={conversationContent}
           showThread={showThread}
-          thread={active ? <MessageThread key={active.id} conversation={active} headingRef={threadHeading} onBack={() => router.push("/messages", { scroll: false })} onSend={sendActiveMessage} onEdit={(id, text) => editMessage(active.id, id, text)} onAction={handleConversationAction} isDraft={isDirectDraft} /> : null}
+          thread={active ? <Thread key={active.id} conversation={active} headingRef={threadHeading} onBack={() => router.push("/messages", { scroll: false })} onSend={sendActiveMessage} onEdit={(id, text) => editMessage(active.id, id, text)} onAction={(action, item) => { void handleConversationAction(action, item).catch(() => {}); }} isDraft={isDirectDraft} /> : null}
         />
       </div>
     </AppShell>

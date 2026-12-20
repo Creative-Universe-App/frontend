@@ -15,6 +15,7 @@ interface MessageActionsProps {
 function getActions(item: Conversation) {
   const pin = { id: "pin" as const, label: item.isPinned ? "Unpin" : "Pin", Icon: item.isPinned ? PinOff : PinOn };
   const archive = { id: "archive" as const, label: item.isArchived ? "Unarchive" : "Archive", Icon: Archive };
+  if (item.live) return [archive];
   const remove = { id: "delete" as const, label: "Delete", Icon: Delete };
   return item.isArchived ? [archive, remove] : [pin, archive, remove];
 }

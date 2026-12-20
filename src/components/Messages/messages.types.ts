@@ -1,6 +1,6 @@
 export interface MessageAttachment {
   id: string;
-  file: File;
+  file: File | { name: string; size: number; type: ""; downloadUrl: string };
 }
 
 export interface ThreadMessage {
@@ -28,6 +28,8 @@ export interface Conversation {
   time: string;
   isRead: boolean;
   isGroup?: boolean;
+  contactId?: string;
+  live?: boolean;
   memberIds?: string[];
   isPinned?: boolean;
   isArchived?: boolean;

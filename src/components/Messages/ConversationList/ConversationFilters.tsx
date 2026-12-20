@@ -10,6 +10,7 @@ export const filters = [
 ] as const;
 
 interface ConversationFiltersProps {
+  live?: boolean;
   query: string;
   onQueryChange: (value: string) => void;
   selectedFilter: string;
@@ -23,8 +24,9 @@ interface ConversationFiltersProps {
 const fieldWidth = style({ width: "full" });
 const filtersHeader = `shrink-0 pb-0.5 ${style({ backgroundColor: "layer-2" })}`;
 
-export default function ConversationFilters({ query, onQueryChange, selectedFilter, onFilterChange, header, searchSize = "M", tabAction, children }: ConversationFiltersProps) {
-  const search = <SearchField aria-label="Search conversations" placeholder="Search messages" size={searchSize} value={query} onChange={onQueryChange} styles={fieldWidth} />;
+export default function ConversationFilters({ live, query, onQueryChange, selectedFilter, onFilterChange, header, searchSize = "M", tabAction, children }: ConversationFiltersProps) {
+  const visibleFilters = live ? filters.filter(filter => filter.id === "all" || filter.id === "archived") : filters;
+  const search = <SearchField aria-label="Search conversations" placeholder={live ? "Search by contact name" : "Search messages"} size={searchSize} value={query} onChange={onQueryChange} styles={fieldWidth} />;
   return (
     <div className={styles.root}>
       <Tabs aria-label="Conversation filters" selectedKey={selectedFilter} onSelectionChange={key => onFilterChange(String(key))} styles={fieldWidth}>
@@ -35,12 +37,12 @@ export default function ConversationFilters({ query, onQueryChange, selectedFilt
             <div className="flex items-center gap-2 px-4">
               {tabAction && <div className="shrink-0">{tabAction}</div>}
               <div className="min-w-0 flex-1 overflow-x-auto">
-                <TabList>{filters.map(filter => <Tab key={filter.id} id={filter.id}>{filter.label}</Tab>)}</TabList>
+                <TabList>{visibleFilters.map(filter => <Tab key={filter.id} id={filter.id}>{filter.label}</Tab>)}</TabList>
               </div>
             </div>
           </div>
         </div>
-        {filters.map(filter => <TabPanel key={filter.id} id={filter.id}>{selectedFilter === filter.id && children}</TabPanel>)}
+        {visibleFilters.map(filter => <TabPanel key={filter.id} id={filter.id}>{selectedFilter === filter.id && children}</TabPanel>)}
       </Tabs>
     </div>
   );

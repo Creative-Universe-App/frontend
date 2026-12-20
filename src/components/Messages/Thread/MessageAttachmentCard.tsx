@@ -26,7 +26,7 @@ const surface = style({
 const thumbnail = style({ backgroundColor: "gray-200", borderRadius: "sm" });
 const imageTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"]);
 
-function getFileIcon(file: File) {
+function getFileIcon(file: Pick<File, "name" | "type">) {
   const extension = file.name.split(".").pop()?.toLowerCase() ?? "";
   if (file.type.startsWith("audio/")) return <MusicNote styles={fileIcon} />;
   if (file.type.startsWith("video/")) return <Video styles={fileIcon} />;
@@ -64,7 +64,7 @@ export default function MessageAttachmentCard({ attachment, onRemove, inBubble =
 
   useEffect(() => {
     const image = imageRef.current;
-    if (!isImage || !image) return;
+    if (!(file instanceof File) || !isImage || !image) return;
     const url = URL.createObjectURL(file);
     image.hidden = false;
     image.src = url;
@@ -94,6 +94,10 @@ export default function MessageAttachmentCard({ attachment, onRemove, inBubble =
       </div>
       {onRemove ? (
         <CloseButton size="M" aria-label={`Remove ${file.name}`} onPress={onRemove} />
+      ) : "downloadUrl" in file ? (
+        <a className="inline-flex min-h-10 min-w-10 items-center justify-center" href={file.downloadUrl} download aria-label={`Download ${file.name}`}>
+          <Download />
+        </a>
       ) : (
         <ActionButton size="M" isQuiet aria-label={`Download ${file.name}`} onPress={() => downloadFile(file)}>
           <Download />

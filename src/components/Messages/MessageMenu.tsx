@@ -21,7 +21,7 @@ interface MessageMenuProps {
 
 export default function MessageMenu({ onPress }: MessageMenuProps) {
   const router = useRouter();
-  const { conversations, markRead } = useMessages();
+  const { conversations, markRead, refreshInbox } = useMessages();
   const [isOpen, setOpen] = useState(false);
   const unreadConversations = conversations.filter(item => !item.isRead);
   const unreadCount = unreadConversations.length;
@@ -35,7 +35,10 @@ export default function MessageMenu({ onPress }: MessageMenuProps) {
   return (
     <DialogTrigger isOpen={isOpen} onOpenChange={open => {
       setOpen(open);
-      if (open) onPress?.();
+      if (open) {
+        refreshInbox?.();
+        onPress?.();
+      }
     }}>
       <TooltipTrigger placement="bottom">
         <ActionButton size="M" isQuiet aria-label={`Messages, ${unreadCount} unread`}>
