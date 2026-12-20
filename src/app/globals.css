@@ -39,3 +39,13 @@
     --s2-font-size-base: 14;
   }
 }
+
+/* Keep the desktop SideNav width transition, and opt out of Spectrum's
+   inline snapshot names so Chromium delivers clicks to the live navbar. */
+@media (width >= 768px) {
+  :root:has(.app-frame-with-sidebar [data-app-side-nav]),
+  body:has(.app-frame-with-sidebar [data-app-side-nav]),
+  .app-frame-with-sidebar [data-app-side-nav] * {
+    view-transition-name: none !important;
+  }
+}
