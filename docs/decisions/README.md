@@ -78,11 +78,13 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-066 | [AppSideNav Surfaces](DD-066-app-side-nav-surfaces.md) | System | Approved |
 | DD-067 | [Fixed Navigation Rail Items](DD-067-fixed-navigation-rail-items.md) | System | Approved |
 | DD-068 | [Content Only Layout](DD-068-content-only-layout.md) | System | Approved |
+| DD-069 | [Viewport Breakpoints](DD-069-viewport-breakpoints.md) | System | Approved |
 
 ## Keyword Index
 
 | Keyword | Decision | Scope |
 |---|---|---|
+| `viewport-breakpoints` | [DD-069: Viewport Breakpoints](DD-069-viewport-breakpoints.md) | Responsive layout and QA across all viewport widths. |
 | `viewport-scale` | [DD-032: Global Viewport Scale](DD-032-global-viewport-scale.md) | Application-wide component scale; mobile font-base 14 trial, desktop unchanged, compact menu exception. |
 
 ## Decision Status

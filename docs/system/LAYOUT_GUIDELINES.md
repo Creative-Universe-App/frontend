@@ -124,16 +124,19 @@ Daftarkan variant awal di [konfigurasi frame Portal](../../src/app/(portal)/fram
 
 ## 3. Responsive Grid
 
-Gunakan default breakpoint Tailwind CSS.
+Gunakan lima breakpoint berikut untuk seluruh halaman dan komponen frontend sesuai [DD-069](../decisions/DD-069-viewport-breakpoints.md). Rentang mengikuti lebar viewport dalam piksel CSS.
 
-| Breakpoint | Min. Width | Columns | Margin | Gutter |
-|---|---:|---:|---:|---:|
-| Base | 0px | 4 | 16px | 16px |
-| sm | 640px | 4 | 16px | 16px |
-| md | 768px | 8 | 24px | 16px |
-| lg | 1024px | 12 | 24px | 24px |
-| xl | 1280px | 12 | 32px | 24px |
-| 2xl | 1536px | 12 | 32px | 24px |
+| Breakpoint | Lebar viewport | Columns | Margin | Gutter |
+|---|---|---:|---:|---:|
+| Base / mobile | `width < 768px` | 4 | 16px | 16px |
+| `md` | `768px ≤ width < 1024px` | 8 | 24px | 16px |
+| `lg` | `1024px ≤ width < 1280px` | 12 | 24px | 24px |
+| `xl` | `1280px ≤ width < 1536px` | 12 | 32px | 24px |
+| `2xl` | `width ≥ 1536px` | 12 | 32px | 24px |
+
+Gunakan class tanpa prefix untuk Base. Override `md:`, `lg:`, `xl:` dan `2xl:` berlaku sejak batas bawah masing-masing dan diwariskan ke ukuran yang lebih lebar sampai ditimpa. Jangan gunakan `sm:` untuk perubahan layout pada 640px. Lebar tersebut masih termasuk Base.
+
+Untuk QA, periksa kelima rentang dan transisi pada 767/768, 1023/1024, 1279/1280 dan 1535/1536px. Pastikan CSS dan logika tampilan menggunakan batas yang sama.
 
 - Gunakan fluid columns berdasarkan lebar content area.
 - Container mengatur margin; Grid mengatur columns dan gutter.
@@ -234,7 +237,7 @@ Gunakan komponen yang tersedia. Implementasikan komponen tambahan hanya apabila 
 
 Gunakan reference frame berikut:
 
-`390px, 768px, 1280px, 1440px, 1920px`
+`390px, 768px, 1024px, 1280px, 1440px, 1536px, 1920px`
 
 Gunakan stretch columns sesuai responsive grid. Reference frame bukan batas ukuran viewport yang didukung.
 
