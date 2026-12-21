@@ -79,6 +79,7 @@ Catat keputusan desain signifikan yang telah disetujui Project Owner. Klasifikas
 | DD-067 | [Fixed Navigation Rail Items](DD-067-fixed-navigation-rail-items.md) | System | Approved |
 | DD-068 | [Content Only Layout](DD-068-content-only-layout.md) | System | Approved |
 | DD-069 | [Viewport Breakpoints](DD-069-viewport-breakpoints.md) | System | Approved |
+| DD-070 | [SideNav ODCS per role](DD-070-odcs-role-navigation.md) | Feature | Approved |
 
 ## Keyword Index
 

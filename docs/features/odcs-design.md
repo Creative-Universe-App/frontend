@@ -10,6 +10,10 @@ Buka `/playground/odcs`. **Client** melihat daftar request Design dan Video di w
 
 Route review memakai AppShell dan navigasi tab dalam satu workspace. Katalog, estimasi dan akun adalah data sintetis. Perubahan tersimpan dalam memori selama halaman terbuka dan kembali ke contoh semula setelah reload. Jalur API, rute produk, dan diskusi belum diaktifkan pada preview ini.
 
+Sidebar memakai layout `header-side` dan konfigurasi dari [odcs.navigation.ts](../../src/components/ODCS/odcs.navigation.ts). Pilih satu dari tujuh role melalui kontrol pratinjau. Daftar brief, draft dan antrean Design memakai data simulasi yang sudah ada. Menu lain membuka halaman pratinjau sesuai labelnya sampai konten tersedia.
+
+SPV Design memiliki **New Request** khusus Design. **New Task** untuk Designer mengikuti flag izin `canCreateDesignTask`, dengan nilai awal false sampai tersedia sumber izin. Aksinya menampilkan pemberitahuan bahwa form masih dijadwalkan. **New Request** untuk Manager tampil nonaktif sampai cakupannya dikonfirmasi. Kebutuhan **My Tasks** untuk Manager masih terbuka.
+
 ## Peta view dan akses
 
 | View | Siapa dan cara masuk | Isi dan aksi utama |

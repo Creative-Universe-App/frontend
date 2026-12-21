@@ -27,8 +27,9 @@ function validLink(value: string) {
   }
 }
 
-export default function RequestEditor({ request, onSave, onSubmit }: {
+export default function RequestEditor({ request, designOnly, onSave, onSubmit }: {
   request: OdcsRequest;
+  designOnly?: boolean;
   onSave: (request: OdcsRequest) => void;
   onSubmit: (request: OdcsRequest) => void;
 }) {
@@ -84,7 +85,7 @@ export default function RequestEditor({ request, onSave, onSubmit }: {
                   setErrors({});
                 }}>
                 <PickerItem id="design">Design</PickerItem>
-                <PickerItem id="video">Video</PickerItem>
+                {!designOnly && <PickerItem id="video">Video</PickerItem>}
               </Picker>
               <Picker label={brief.type === "video" ? "Format video" : "Kategori pekerjaan"} selectedKey={brief.category || null} placeholder="Pilih kategori"
                 isRequired isDisabled={!config} isInvalid={!!errors.category} errorMessage={errors.category} styles={full}
