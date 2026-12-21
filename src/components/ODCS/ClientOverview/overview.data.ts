@@ -53,4 +53,11 @@ export const draftItems = [
 ];
 
 // Need Attention counts client actions and can overlap with lifecycle statuses.
-export const distribution = { total: 24, active: 12, completed: 9, cancelled: 3 } as const;
+export const distribution = {
+  service: [
+    { label: "Design", value: 10 }, { label: "Video", value: 8 }, { label: "Photo", value: 6 },
+  ],
+  status: [
+    { label: "Active", value: 12 }, { label: "Completed", value: 9 }, { label: "Cancelled", value: 3 },
+  ],
+} as const;
