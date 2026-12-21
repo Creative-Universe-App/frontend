@@ -1,5 +1,25 @@
 import { portalSessionChangeKey, readPortalBootstrap, rememberBootstrappedSessionChange } from "@/lib/portalBootstrap";
 
+const portalRoleHintKey = "creative-universe:portal-role-hint";
+
+export function readPortalRoleHint(): string | undefined {
+  try {
+    const hint = JSON.parse(sessionStorage.getItem(portalRoleHintKey) ?? "null");
+    if (typeof hint?.role === "string" && hint.sessionChange === readPortalSessionChange()) return hint.role;
+  } catch {
+    // The role hint is optional and never grants access.
+  }
+}
+
+export function rememberPortalRoleHint(role: string | null): void {
+  try {
+    if (role === null) sessionStorage.removeItem(portalRoleHintKey);
+    else sessionStorage.setItem(portalRoleHintKey, JSON.stringify({ role, sessionChange: readPortalSessionChange() }));
+  } catch {
+    // Session verification still works without storage.
+  }
+}
+
 export function readPortalSessionChange(): string | null {
   try {
     return window.localStorage.getItem(portalSessionChangeKey);

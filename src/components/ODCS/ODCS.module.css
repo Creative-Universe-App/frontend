@@ -131,3 +131,12 @@
 @media (width >= 1280px) {
   .page { padding-inline: 32px; }
 }
+
+.productPage {
+  width: 100%;
+  padding-inline: 16px;
+}
+
+@media (width >= 1536px) {
+  .productPage { padding-inline: 32px; }
+}

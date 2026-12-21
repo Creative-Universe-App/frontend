@@ -10,6 +10,10 @@ Irisan pertama memuat daftar dan detail request Design serta membuat atau menyun
 
 ## Peta view dan akses
 
+Setiap item SideNav membuka view di `/odcs` lewat hash yang sesuai. Menu yang belum memiliki integrasi menampilkan pratinjau frontend: tujuan view dan struktur informasi, tanpa data contoh atau aksi yang belum tersedia. Daftar dan editor Design yang sudah terhubung tetap memakai data Laravel.
+
+Di development terintegrasi (Laravel lokal atau staging), Next.js membaca sesi Laravel saat menyiapkan `/odcs`. Sesi yang sudah selesai onboarding mendapat seluruh item sesuai role di HTML awal, tanpa menunggu request data Design atau hidrasi. Jika pembacaan awal gagal, frontend memakai petunjuk role tersimpan pada tab atau menunggu verifikasi tanpa menampilkan daftar parsial. Role awal hanya mengatur tampilan; data dan aksi tetap memakai jalur verifikasi Laravel yang ada. Penyajian static export tidak diubah pada tahap ini.
+
 | View | Siapa dan cara masuk | Isi dan aksi utama |
 |---|---|---|
 | Workspace Design | Pengorder dari Home atau navigasi ODCS. Designer membuka pekerjaan yang ditugaskan kepadanya. | Pengorder melihat **Draft** dan **Request saya**, dengan aksi **Buat request**. Designer melihat **Perlu diperiksa** dan **Antrean saya**. Tampilkan judul, kategori, status, target jika tersedia, dan waktu pembaruan. Draft hanya menampilkan data ringkas yang tersedia. |

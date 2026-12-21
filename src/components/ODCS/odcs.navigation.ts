@@ -49,7 +49,7 @@ export const sectionIcons = {
   Production: Filmstrip,
 };
 
-type Section = keyof typeof sectionIcons;
+export type Section = keyof typeof sectionIcons;
 const workspace: Section[] = ["Overview", "My Tasks", "Schedule"];
 const management: Section[] = ["Reports", "Settings"];
 

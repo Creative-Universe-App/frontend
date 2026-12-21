@@ -1,18 +1,22 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useContext, useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
 import Add from "@react-spectrum/s2/icons/Add";
 import { Button } from "@react-spectrum/s2/Button";
 import { TextField } from "@react-spectrum/s2/TextField";
 import { TextArea } from "@react-spectrum/s2/TextArea";
 import { ProgressCircle } from "@react-spectrum/s2/ProgressCircle";
 import { SideNavSection } from "@react-spectrum/s2/SideNav";
+import { RouterProvider } from "react-aria-components";
 import { ActionItem, NavigationItem, SideNavSectionDivider } from "@/components/AppSideNav";
 import { Layout } from "@/components/Layout";
+import { SharedSideNavContext } from "@/components/Layout/AppShell";
 import { PageHeader } from "@/components/PageHeader";
+import { readPortalRoleHint } from "@/lib/portalSession";
 import { usePrototypeRole } from "@/providers/PrototypeRoleProvider";
 import { designApi, type DesignEntry, type DesignPage } from "./odcs.api";
-import { navigation, sectionHref, sectionIcons, type NavigationRole } from "./odcs.navigation";
+import { navigation, sectionHref, sectionIcons, type NavigationRole, type Section } from "./odcs.navigation";
+import { ODCSSectionPreview } from "./ODCSSectionPreview";
 import css from "./ODCS.module.css";
 
 const roles: Record<string, NavigationRole> = {
@@ -20,6 +24,13 @@ const roles: Record<string, NavigationRole> = {
   creative_video: "video", creative_video_analyst: "analyst",
   content_creator: "creator", spv: "supervisor", manager: "manager",
 };
+
+const emptyNavigation: Record<string, Section[]> = {};
+
+function subscribeToSessionChanges(notify: () => void) {
+  window.addEventListener("storage", notify);
+  return () => window.removeEventListener("storage", notify);
+}
 
 function designSource(role: NavigationRole, section: string) {
   if (section === "Drafts" && role === "client") return "drafts";
@@ -33,18 +44,19 @@ function message(error: unknown) {
   return error instanceof Error ? error.message : "Permintaan ODCS gagal.";
 }
 
-export default function ODCSWorkspace() {
+export default function ODCSWorkspace({ initialPortalRole }: { initialPortalRole: string | null }) {
   const { portalRole } = usePrototypeRole();
-  const role = portalRole ? roles[portalRole] : undefined;
-  return role ? <Workspace key={portalRole} role={role} /> : (
-    <Layout variant="header-side" contentLayout="single">
-      <ProgressCircle aria-label="Memuat sesi ODCS" isIndeterminate />
-    </Layout>
-  );
+  const verifiedRole = portalRole ? roles[portalRole] : undefined;
+  const hint = useSyncExternalStore(subscribeToSessionChanges, readPortalRoleHint, () => undefined);
+  const initialRole = initialPortalRole ?? hint;
+  const role = verifiedRole ?? (portalRole === null && initialRole && Object.hasOwn(roles, initialRole) ? roles[initialRole] : undefined);
+  return <Workspace key={role ?? "default"} role={role} verifiedRole={verifiedRole} />;
 }
 
-function Workspace({ role }: { role: NavigationRole }) {
-  const [section, setSection] = useState("Overview");
+function Workspace({ role, verifiedRole }: { role?: NavigationRole; verifiedRole?: NavigationRole }) {
+  const sideNav = useContext(SharedSideNavContext);
+  const showNavigationTooltips = sideNav?.isCollapsed === true && !sideNav.isMobile;
+  const [section, setSection] = useState<Section>("Overview");
   const [showSupervisorDrafts, setShowSupervisorDrafts] = useState(false);
   const [page, setPage] = useState(1);
   const [refresh, setRefresh] = useState(0);
@@ -55,15 +67,17 @@ function Workspace({ role }: { role: NavigationRole }) {
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
-  const supervisorRequests = role === "supervisor" && section === "My Requests";
-  const source = supervisorRequests && showSupervisorDrafts ? "drafts" : designSource(role, section);
+  const groups = role ? navigation[role] : emptyNavigation;
+  const supervisorRequests = verifiedRole === "supervisor" && section === "My Requests";
+  const source = !verifiedRole ? undefined : supervisorRequests && showSupervisorDrafts ? "drafts" : designSource(verifiedRole, section);
   const listKey = JSON.stringify([section, source, page, refresh]);
   const list = loaded?.key === listKey ? loaded.data : undefined;
-  const canCreate = role === "client" || role === "supervisor";
+  const canOpenDraft = role === "client" || role === "supervisor";
+  const canSaveDraft = verifiedRole === "client" || verifiedRole === "supervisor";
 
   useEffect(() => {
     function readSection() {
-      const next = Object.values(navigation[role]).flat()
+      const next = Object.values(groups).flat()
         .find(label => sectionHref(label) === window.location.hash) ?? "Overview";
       setSection(next);
       setPage(1);
@@ -78,7 +92,7 @@ function Workspace({ role }: { role: NavigationRole }) {
       window.cancelAnimationFrame(frame);
       window.removeEventListener("hashchange", readSection);
     };
-  }, [role]);
+  }, [groups]);
 
   useEffect(() => {
     if (!source) return;
@@ -111,7 +125,7 @@ function Workspace({ role }: { role: NavigationRole }) {
 
   async function saveDraft(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!draft || saving) return;
+    if (!canSaveDraft || !draft || saving) return;
     setSaving(true);
     setError("");
     try {
@@ -133,29 +147,32 @@ function Workspace({ role }: { role: NavigationRole }) {
   }
 
   return (
+    <RouterProvider navigate={href => {
+      if (href.startsWith("#odcs-")) window.location.hash = href;
+    }}>
     <Layout variant="header-side" contentLayout="single" sideNav={{
       label: "Navigasi ODCS",
       width: 208,
-      selectedRoute: draft || entry ? null : sectionHref(section),
-      topContent: canCreate || role === "manager" ? <ActionItem icon={<Add />} label="New Request"
-        isDisabled={!canCreate || saving || loadingEntry || !!draft} onPress={() => {
+      selectedRoute: !role || draft || entry ? null : sectionHref(section),
+      topContent: canOpenDraft || role === "manager" ? <ActionItem icon={<Add />} label="New Request"
+        isDisabled={!canOpenDraft || saving || loadingEntry || !!draft} onPress={() => {
           setError("");
           setEntry(undefined);
           setSaved(false);
           setDraft({ key: crypto.randomUUID(), title: "", brief: "" });
         }} /> : undefined,
-      children: Object.entries(navigation[role]).map(([group, items]) => (
+      children: Object.entries(groups).map(([group, items]) => (
         <SideNavSection key={group} aria-label={group}>
           {group !== "Workspace" && <SideNavSectionDivider label={group.toUpperCase()} />}
           {items.map(label => {
             const Icon = sectionIcons[label];
             return <NavigationItem key={label} id={sectionHref(label)} href={sectionHref(label)} label={label}
-              icon={<Icon />} showTooltip isDisabled={saving || loadingEntry} />;
+              icon={<Icon />} showTooltip={showNavigationTooltips} isDisabled={saving || loadingEntry} />;
           })}
         </SideNavSection>
       )),
     }}>
-      <div className={css.page} lang="id">
+      <div className={`${css.page} ${css.productPage}`} lang="id">
         <PageHeader title={draft ? "Draft Design" : entry ? entry.title ?? "Request Design" : section}
           subtitle={role === "manager" ? "Cakupan New Request menunggu konfirmasi." : undefined} />
         {error && <p className={css.notice} role="alert">{error}</p>}
@@ -166,12 +183,13 @@ function Workspace({ role }: { role: NavigationRole }) {
             <TextArea label="Brief" value={draft.brief} isDisabled={saving}
               onChange={brief => { setSaved(false); setDraft({ ...draft, brief }); }} />
             <div className="flex flex-wrap gap-2">
-              <Button type="submit" variant="accent" isPending={saving}>Simpan draft</Button>
+              <Button type="submit" variant="accent" isDisabled={!canSaveDraft} isPending={saving}>Simpan draft</Button>
               <Button variant="secondary" isDisabled={saving} onPress={() => { setDraft(undefined); setError(""); }}>Kembali</Button>
             </div>
+            {!verifiedRole && <p role="status">Sesi sedang diverifikasi sebelum draft bisa disimpan.</p>}
             {saved && <p role="status">Draft Design #{draft.id} tersimpan.</p>}
           </form>
-        ) : entry ? (
+        ) : !verifiedRole ? <ProgressCircle aria-label="Memuat sesi ODCS" isIndeterminate /> : entry ? (
           <section className="flex flex-col items-start gap-4">
             <p className="whitespace-pre-wrap">{entry.brief || "Brief kosong."}</p>
             <Button variant="secondary" onPress={() => { setEntry(undefined); setError(""); }}>Kembali</Button>
@@ -198,8 +216,9 @@ function Workspace({ role }: { role: NavigationRole }) {
               <Button variant="secondary" isDisabled={page === list.last_page} onPress={() => { setPage(page + 1); }}>Berikutnya</Button>
             </div>}
           </section>
-        ) : <p>{section} belum terhubung ke API ODCS.</p>}
+        ) : <ODCSSectionPreview section={section} />}
       </div>
     </Layout>
+    </RouterProvider>
   );
 }

@@ -5,7 +5,7 @@ import { portalSessionTimeoutMs, readPortalBootstrap } from "@/lib/portalBootstr
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import type { HomeRole } from "@/components/Home";
-import { portalSessionScope } from "@/lib/portalSession";
+import { portalSessionScope, readPortalSessionChange, rememberPortalRoleHint } from "@/lib/portalSession";
 
 const homeRoles = new Map<string, HomeRole>([
   ["admin", "admin"],
@@ -57,6 +57,7 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
       if (disposed || activeRequest || document.visibilityState !== "visible" || !navigator.onLine) return;
       clearTimeout(retry);
       const controller = new AbortController();
+      const sessionChange = readPortalSessionChange();
       activeRequest = controller;
       let deadline: ReturnType<typeof setTimeout> | undefined;
       try {
@@ -71,6 +72,7 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
         controller.signal.throwIfAborted();
 
         if (response.status === 401 || response.status === 403) {
+          rememberPortalRoleHint(null);
           setResult(null);
           if (scope === "/") router.replace("/login");
           return;
@@ -80,6 +82,7 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
         const session: { state?: unknown; role?: unknown } = await response.json();
         controller.signal.throwIfAborted();
         if (session.state === "onboarding_required" || session.state === "pending") {
+          rememberPortalRoleHint(null);
           setResult(null);
           if (scope === "/") {
             router.replace(session.state === "pending" ? "/onboarding/status" : "/onboarding");
@@ -90,6 +93,7 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
         const portalRole = typeof session.role === "string" ? session.role : "";
         const role = homeRoles.get(portalRole);
         if (session.state !== "completed" || !role) throw new Error("Unexpected session");
+        if (sessionChange === readPortalSessionChange()) rememberPortalRoleHint(portalRole);
         retryDelay = 1_000;
         setResult({ scope, role, portalRole });
       } catch {

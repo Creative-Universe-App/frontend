@@ -24,7 +24,7 @@ export function NavigationItem({ id, icon, label, showTooltip, isDisabled, href,
     <SideNavItem id={id} href={href} textValue={label} isDisabled={isDisabled} hasChildItems={hasChildItems}>
       <SideNavItemContent>
         {link && showTooltip ? (
-          <TooltipTrigger placement="end" isDisabled={isDisabled}>
+          <TooltipTrigger placement="end" delay={350} isDisabled={isDisabled}>
             {link}
             <Tooltip>{label}</Tooltip>
           </TooltipTrigger>
