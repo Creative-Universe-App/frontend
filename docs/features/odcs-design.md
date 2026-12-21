@@ -12,7 +12,13 @@ Irisan pertama memuat daftar dan detail request Design serta membuat atau menyun
 
 Setiap item SideNav membuka view di `/odcs` lewat hash yang sesuai. Menu yang belum memiliki integrasi menampilkan pratinjau frontend: tujuan view dan struktur informasi, tanpa data contoh atau aksi yang belum tersedia. Daftar dan editor Design yang sudah terhubung tetap memakai data Laravel.
 
+Untuk role pengguna biasa (Client di ODCS), **Overview** menampilkan Summary Matrix, Need Attention, Upcoming, Request Distribution, Recent Deliveries, Recent Activity, dan Draft Request dengan data contoh, bukan data akun. Diagram menunjukkan distribusi status contoh. **My Requests** dan **Drafts** punya pengantar dan keadaan kosong yang berbeda. Sumber data, sesi, dan izin tetap sama.
+
+Pada `/odcs#odcs-overview`, Client tetap dapat memulai draft Design lewat **New Request** di sidebar. Produksi (Video dan Foto) belum terhubung dan tidak diberi aksi pengajuan atau tautan baru.
+
 Di development terintegrasi (Laravel lokal atau staging), Next.js membaca sesi Laravel saat menyiapkan `/odcs`. Sesi yang sudah selesai onboarding mendapat seluruh item sesuai role di HTML awal, tanpa menunggu request data Design atau hidrasi. Jika pembacaan awal gagal, frontend memakai petunjuk role tersimpan pada tab atau menunggu verifikasi tanpa menampilkan daftar parsial. Role awal hanya mengatur tampilan; data dan aksi tetap memakai jalur verifikasi Laravel yang ada. Penyajian static export tidak diubah pada tahap ini.
+
+Gateway staging meneruskan path dan query API Design; rewrite loopback bawaan Next.js tidak mencakup `/api/portal/odcs/*`.
 
 | View | Siapa dan cara masuk | Isi dan aksi utama |
 |---|---|---|
