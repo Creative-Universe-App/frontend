@@ -2,17 +2,11 @@
 
 **Status usulan untuk review.** Irisan pertama mencakup satu brief Design internal dari draft sampai ACC. Gunakan nama kategori, Designer, dan tanggal sintetis untuk membaca wireframe. Rancangan mengembangkan FE-08/FE-09 dan mengikuti pemisahan ACC brief dari persetujuan hasil. [Alur Draft → Submit → ACC](../../../docs/knowledge/odcs-design-draft-submit-acc.md)
 
-## Pratinjau interaktif
+## Route produk
 
-Buka `/playground/odcs`. **Client** melihat daftar request Design dan Video di workspace yang sama. Pilihan jenis request ada pada langkah pertama formulir **Buat request**.
+Buka `/odcs` dengan sesi Portal yang sudah selesai onboarding. Sidebar memakai layout `header-side` dan role dari sesi Laravel. Tautan playground lama mengarah ke route produk.
 
-**Creative Designer** dapat memeriksa brief Design yang ditugaskan, mengembalikannya ke Client, atau memberi ACC. **Creative Video** melihat brief Video yang ditugaskan dan antrean pra-produksi. Pada request Video, detail menampilkan ACC Client dan Manager untuk versi brief yang sama. Client dapat memberi ACC pada contoh **Video teaser peluncuran**. Contoh **Video profil studio** memperlihatkan brief yang sudah mendapat kedua ACC.
-
-Route review memakai AppShell dan navigasi tab dalam satu workspace. Katalog, estimasi dan akun adalah data sintetis. Perubahan tersimpan dalam memori selama halaman terbuka dan kembali ke contoh semula setelah reload. Jalur API, rute produk, dan diskusi belum diaktifkan pada preview ini.
-
-Sidebar memakai layout `header-side` dan konfigurasi dari [odcs.navigation.ts](../../src/components/ODCS/odcs.navigation.ts). Pilih satu dari tujuh role melalui kontrol pratinjau. Daftar brief, draft dan antrean Design memakai data simulasi yang sudah ada. Menu lain membuka halaman pratinjau sesuai labelnya sampai konten tersedia.
-
-SPV Design memiliki **New Request** khusus Design. **New Task** untuk Designer mengikuti flag izin `canCreateDesignTask`, dengan nilai awal false sampai tersedia sumber izin. Aksinya menampilkan pemberitahuan bahwa form masih dijadwalkan. **New Request** untuk Manager tampil nonaktif sampai cakupannya dikonfirmasi. Kebutuhan **My Tasks** untuk Manager masih terbuka.
+Irisan pertama memuat daftar dan detail request Design serta membuat atau menyunting draft Design lewat API Laravel. Client membuka draft dari sidebar. SPV Design membuat draft Design dari **New Request**. Tombol Manager menunggu konfirmasi cakupan. **New Task** menunggu izin dan alur pembuatan task. Menu yang masih dijadwalkan menampilkan statusnya. Submit, ACC dan workflow Video belum terhubung dalam UI ini.
 
 ## Peta view dan akses
 

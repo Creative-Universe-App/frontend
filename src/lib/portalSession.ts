@@ -19,7 +19,7 @@ export function notifyPortalSessionChanged(): void {
 }
 
 export function portalSessionScope(pathname: string): string {
-  return pathname === "/messages" || pathname === "/notifications" || pathname === "/account" || pathname.startsWith("/account/") ? "/" : pathname;
+  return pathname === "/odcs" || pathname === "/messages" || pathname === "/notifications" || pathname === "/account" || pathname.startsWith("/account/") ? "/" : pathname;
 }
 
 function requestPortalCsrf() {

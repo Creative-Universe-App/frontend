@@ -6,7 +6,13 @@ export const settingsFrame = {
   sideNav: { stateControl: "hamburger" },
 } as const satisfies SharedFrameConfig;
 
+const odcsFrame = {
+  variant: "header-side",
+  sideNav: { stateControl: "hamburger", minimizedStyle: "full" },
+} as const satisfies SharedFrameConfig;
+
 const initialFrames: Partial<Record<string, SharedFrameConfig>> = {
+  "/odcs": odcsFrame,
   "/account": profileFrame,
   "/notifications": profileFrame,
   "/account/settings": settingsFrame,

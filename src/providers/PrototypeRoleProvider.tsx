@@ -20,6 +20,7 @@ const homeRoles = new Map<string, HomeRole>([
 
 const PrototypeRoleContext = createContext<{
   role: HomeRole | null;
+  portalRole: string | null;
   sessionStatus: "checking" | "authenticated";
 } | null>(null);
 
@@ -35,6 +36,7 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
   const [result, setResult] = useState<{
     scope: string;
     role: HomeRole;
+    portalRole: string;
   } | null>(null);
   const [previousScope, setPreviousScope] = useState(scope);
   if (scope !== previousScope) {
@@ -85,10 +87,11 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
           return;
         }
 
-        const role = typeof session.role === "string" ? homeRoles.get(session.role) : undefined;
+        const portalRole = typeof session.role === "string" ? session.role : "";
+        const role = homeRoles.get(portalRole);
         if (session.state !== "completed" || !role) throw new Error("Unexpected session");
         retryDelay = 1_000;
-        setResult({ scope, role });
+        setResult({ scope, role, portalRole });
       } catch {
         if (!disposed && navigator.onLine) {
           retry = setTimeout(() => void checkSession(), retryDelay);
@@ -117,6 +120,7 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
   return (
     <PrototypeRoleContext.Provider value={{
       role,
+      portalRole: result?.scope === scope ? result.portalRole : null,
       sessionStatus: role ? "authenticated" : "checking",
     }}>
       {children}

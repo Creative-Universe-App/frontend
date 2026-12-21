@@ -1,3 +1,4 @@
+import { useRouter } from "next/navigation";
 import { Button } from "react-aria-components";
 import Briefcase from "@react-spectrum/s2/icons/Briefcase";
 import ChartBarVert from "@react-spectrum/s2/icons/ChartBarVert";
@@ -41,6 +42,7 @@ const iconSurface = style<{ isHovered: boolean; isPressed: boolean }>({
 const shortcutIcon = iconStyle({ size: "L", color: "neutral" });
 
 export default function WorkspaceShortcuts({ id, title, actions }: { id: string; title: string; actions: readonly WorkspaceAction[] }) {
+  const router = useRouter();
   if (!actions.length) return null;
   return (
     <CompactSection headingId={id} title={title}>
@@ -50,7 +52,7 @@ export default function WorkspaceShortcuts({ id, title, actions }: { id: string;
           return (
             <li key={action.id} className="min-w-0 md:w-[84px]">
               <WorkspacePreview title={action.title} description={action.description}>
-                <Button className={state => `flex h-full w-full flex-col items-center gap-1 border-0 bg-transparent p-0 text-center shadow-none ${buttonStyle(state)}`}>
+                <Button onPress={action.id === "odcs" ? () => router.push("/odcs") : undefined} className={state => `flex h-full w-full flex-col items-center gap-1 border-0 bg-transparent p-0 text-center shadow-none ${buttonStyle(state)}`}>
                   {state => <>
                     <span className={`flex h-11 w-11 items-center justify-center ${iconSurface(state)}`}><Icon aria-hidden="true" styles={shortcutIcon} /></span>
                     <span className={`max-w-full [overflow-wrap:anywhere] ${labelStyle}`}>{action.title}</span>
