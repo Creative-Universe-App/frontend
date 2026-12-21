@@ -13,6 +13,7 @@ Baca hanya dokumentasi fitur yang relevan dengan tugas. Dokumen fitur melengkapi
 | Crea AI | [Initial chat workspace](crea-ai.md) | [CreaAI](../../src/components/CreaAI/) |
 | Home | [Role-based personalization](home-role-personalization.md) | [Home](../../src/components/Home/), [OperationalAttention](../../src/components/OperationalAttention/) |
 | Messages | [Route and workspace organization](messages.md) | [Messages](../../src/components/Messages/) |
+| ODCS Design | [Rancangan view brief internal](odcs-design.md) | [Alur Draft → Submit → ACC](../../../docs/knowledge/odcs-design-draft-submit-acc.md) |
 | Notifications | [Full notifications page](notifications.md) | [Notifications](../../src/components/Notifications/) |
 | Mobile performance | [Optimization and validation](mobile-performance.md) | Home, Navbar, Messages, Notifications |
 | AppShowcase | [Implementation notes](app-showcase.md) | [AppShowcase](../../src/components/Home/AppShowcase/), [ShowcaseCards](../../src/components/ShowcaseCards/) |
