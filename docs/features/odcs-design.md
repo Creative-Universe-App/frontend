@@ -2,6 +2,12 @@
 
 **Status usulan untuk review.** Irisan pertama mencakup satu brief Design internal dari draft sampai ACC. Gunakan nama kategori, Designer, dan tanggal sintetis untuk membaca wireframe. Rancangan mengembangkan FE-08/FE-09 dan mengikuti pemisahan ACC brief dari persetujuan hasil. [Alur Draft → Submit → ACC](../../../docs/knowledge/odcs-design-draft-submit-acc.md)
 
+## Pratinjau interaktif
+
+Buka `/playground/odcs-design`. Pilih **Pengorder** untuk membuat atau melanjutkan draft, atau **Designer** untuk mengembalikan dan menerima brief sesuai penugasan simulasi. Gunakan contoh **Materi kampanye awal tahun** untuk pemeriksaan dan **Poster program loyalitas** untuk melihat koreksi. Pada detail, ganti peran untuk melanjutkan skenario pada request yang sama.
+
+Route review memakai AppShell dan navigasi tab dalam satu workspace. Katalog, estimasi dan akun adalah data sintetis. Perubahan tersimpan dalam memori selama halaman terbuka dan kembali ke contoh semula setelah reload. Jalur API, rute produk, dan diskusi belum diaktifkan pada preview ini.
+
 ## Peta view dan akses
 
 | View | Siapa dan cara masuk | Isi dan aksi utama |
