@@ -14,6 +14,7 @@ import { SharedSideNavContext } from "@/components/Layout/AppShell";
 import { PageHeader } from "@/components/PageHeader";
 import { readPortalRoleHint } from "@/lib/portalSession";
 import { usePrototypeRole } from "@/providers/PrototypeRoleProvider";
+import { ClientOverview } from "./ClientOverview";
 import { designApi, type DesignEntry, type DesignPage } from "./odcs.api";
 import { navigation, sectionHref, sectionIcons, type NavigationRole, type Section } from "./odcs.navigation";
 import { ODCSSectionPreview } from "./ODCSSectionPreview";
@@ -34,7 +35,7 @@ function subscribeToSessionChanges(notify: () => void) {
 
 function designSource(role: NavigationRole, section: string) {
   if (section === "Drafts" && role === "client") return "drafts";
-  if (section === "My Requests" || (section === "Overview" && ["client", "design", "supervisor", "manager"].includes(role))) return "requests";
+  if (section === "My Requests" || (section === "Overview" && ["design", "supervisor", "manager"].includes(role))) return "requests";
   if (role === "design" && section === "Brief Review") return "requests?status=pending";
   if (role === "design" && section === "My Tasks") return "requests";
   if (role === "design" && section === "Queue") return "requests?status=queued";
@@ -108,13 +109,13 @@ function Workspace({ role, verifiedRole }: { role?: NavigationRole; verifiedRole
     return () => controller.abort();
   }, [source, page, listKey]);
 
-  async function openEntry(id: number) {
+  async function openEntry(id: number, kind: "drafts" | "requests" = source === "drafts" ? "drafts" : "requests") {
     setError("");
     setLoadingEntry(true);
     setSaved(false);
     try {
-      const item = await designApi<DesignEntry>(`${source === "drafts" ? "drafts" : "requests"}/${id}`);
-      if (source === "drafts") setDraft({ id, revision: item.revision, title: item.title ?? "", brief: item.brief ?? "" });
+      const item = await designApi<DesignEntry>(`${kind}/${id}`);
+      if (kind === "drafts") setDraft({ id, revision: item.revision, title: item.title ?? "", brief: item.brief ?? "" });
       else setEntry(item);
     } catch (reason) {
       setError(message(reason));
@@ -189,6 +190,10 @@ function Workspace({ role, verifiedRole }: { role?: NavigationRole; verifiedRole
             {!verifiedRole && <p role="status">Sesi sedang diverifikasi sebelum draft bisa disimpan.</p>}
             {saved && <p role="status">Draft Design #{draft.id} tersimpan.</p>}
           </form>
+        ) : role === "client" && section === "Overview" && !entry ? (
+          <ClientOverview isVerified={verifiedRole === "client"}
+            onResumeDraft={id => { if (verifiedRole === "client") void openEntry(id, "drafts"); }}
+            onOpenRequest={id => { if (verifiedRole === "client") void openEntry(id, "requests"); }} />
         ) : !verifiedRole ? <ProgressCircle aria-label="Memuat sesi ODCS" isIndeterminate /> : entry ? (
           <section className="flex flex-col items-start gap-4">
             <p className="whitespace-pre-wrap">{entry.brief || "Brief kosong."}</p>

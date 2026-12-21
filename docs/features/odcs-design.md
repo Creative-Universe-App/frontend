@@ -12,7 +12,11 @@ Irisan pertama memuat daftar dan detail request Design serta membuat atau menyun
 
 Setiap item SideNav membuka view di `/odcs` lewat hash yang sesuai. Menu yang belum memiliki integrasi menampilkan pratinjau frontend: tujuan view dan struktur informasi, tanpa data contoh atau aksi yang belum tersedia. Daftar dan editor Design yang sudah terhubung tetap memakai data Laravel.
 
+Pada `/odcs#odcs-overview`, Client memulai draft Design lewat **New Request** yang sudah ada. Setelah sesi Portal terverifikasi, Overview menampilkan draft privat yang terakhir diubah dan membuka editor yang sama dengan **Drafts**. Ringkasan hanya mengambil request milik akun dengan status `returned` atau `orderer_review`, lalu menampilkan maksimal enam request menurut ID terbaru. Status review tidak menjamin waktu review masih berlaku. Status `handoff` tidak dimasukkan karena daftar tidak memuat mode serah terima yang menentukan siapa yang mengonfirmasi. Baris membuka detail Design yang sudah ada, bukan aksi mengirim ulang, meninjau hasil, atau mengonfirmasi penerimaan. Draft dan ringkasan membedakan proses muat, gagal dengan opsi muat ulang, dan data kosong. Produksi (Video dan Foto) belum terhubung dan tidak diberi aksi pengajuan atau tautan baru.
+
 Di development terintegrasi (Laravel lokal atau staging), Next.js membaca sesi Laravel saat menyiapkan `/odcs`. Sesi yang sudah selesai onboarding mendapat seluruh item sesuai role di HTML awal, tanpa menunggu request data Design atau hidrasi. Jika pembacaan awal gagal, frontend memakai petunjuk role tersimpan pada tab atau menunggu verifikasi tanpa menampilkan daftar parsial. Role awal hanya mengatur tampilan; data dan aksi tetap memakai jalur verifikasi Laravel yang ada. Penyajian static export tidak diubah pada tahap ini.
+
+Data Overview bergantung pada jalur API Design yang sudah ada. Gateway staging meneruskan path dan query; rewrite loopback bawaan Next.js tidak mencakup `/api/portal/odcs/*`. Jika API tidak tersedia, Overview menampilkan gagal muat, bukan data kosong atau fixture.
 
 | View | Siapa dan cara masuk | Isi dan aksi utama |
 |---|---|---|
