@@ -18,7 +18,7 @@ export default function ClientOverview() {
       <RequestDistribution />
     </div>
     <RecentDeliveries />
-    <RecentActivity />
     <DraftRequests />
+    <RecentActivity />
   </>;
 }

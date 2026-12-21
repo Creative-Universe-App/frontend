@@ -152,6 +152,7 @@
 }
 
 .clientOverviewPage {
+  container-type: inline-size;
   padding: 16px;
   padding-block-end: calc(16px + env(safe-area-inset-bottom));
 }

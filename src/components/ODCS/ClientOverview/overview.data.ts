@@ -40,17 +40,11 @@ export const deliveryItems = [
 ] as const;
 
 export const activityItems = [
-  { title: "Status Updates", description: "Desain katalog masuk tahap review · 21 Des" },
-  { title: "Brief Approvals", description: "Brief desain kampanye disetujui · 20 Des" },
-  { title: "Revisions", description: "Revisi banner promosi diperbarui · 19 Des" },
-  { title: "Deliveries", description: "Desain media sosial diserahkan · 20 Des" },
-];
-
-export const draftItems = [
-  { title: "Desain materi peluncuran", description: "Draft Design · Diperbarui 21 Des" },
-  { title: "Konten media sosial", description: "Draft Design · Diperbarui 19 Des" },
-  { title: "Banner promosi toko", description: "Draft Design · Diperbarui 17 Des" },
-];
+  { id: "activity-1", kind: "status", description: "Status diperbarui: masuk tahap review", request: "Desain katalog", timestamp: "2026-12-21T02:30:00Z" },
+  { id: "activity-2", kind: "approval", description: "Brief disetujui", request: "Desain kampanye akhir tahun", timestamp: "2026-12-20T03:15:00Z" },
+  { id: "activity-3", kind: "revision", description: "Revisi diperbarui", request: "Banner promosi", timestamp: "2026-12-19T07:00:00Z" },
+  { id: "activity-4", kind: "delivery", description: "Hasil diserahkan", request: "Desain media sosial", timestamp: "2026-12-20T08:00:00Z" },
+] as const;
 
 // Need Attention counts client actions and can overlap with lifecycle statuses.
 export const distribution = {

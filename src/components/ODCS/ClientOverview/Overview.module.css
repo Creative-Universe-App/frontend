@@ -10,19 +10,30 @@
 .actionableRow { gap: 8px; flex-wrap: wrap; }
 .actionableRow .attentionText { flex: 1 1 12rem; }
 .activeHeader { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
-.activeList { margin: 0; padding: 0; list-style: none; }
+.activeList { container-type: inline-size; margin: 0; padding: 0; list-style: none; }
 .activeRow { display: grid; grid-template-columns: minmax(12rem, 2fr) minmax(8rem, 1fr) minmax(10rem, 1.2fr) minmax(8rem, 1fr); align-items: center; gap: 12px; padding: 12px 16px; }
 .activeRow + .activeRow { border-top: 1px solid var(--s2-gray-200, #e1e1e1); }
 .activeCell { display: flex; min-width: 0; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
+.draftRow { display: grid; grid-template-columns: minmax(12rem, 2fr) minmax(8rem, 1fr) minmax(8rem, 1fr) auto; align-items: center; gap: 12px; padding: 12px 16px; }
+.draftRow + .draftRow { border-top: 1px solid var(--s2-gray-200, #e1e1e1); }
+@container (width < 640px) { .activeRow, .draftRow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .draftRow a { justify-self: start; } }
+@container (width < 320px) { .activeRow, .draftRow { grid-template-columns: minmax(0, 1fr); } }
 .deliveryRow { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 8px 12px; }
 .deliveryRow + .deliveryRow { border-top: 1px solid var(--s2-gray-200, #e1e1e1); }
 .deliveryThumbnail { display: grid; place-items: center; flex: 0 0 48px; height: 48px; }
 .deliveryInfo { display: flex; flex: 1 1 10rem; min-width: 0; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
 .deliveryDate { flex: 0 0 auto; }
+.timelineList { list-style: none; margin: 0; padding: 0; }
+.timelineItem { position: relative; display: flex; align-items: flex-start; gap: 12px; min-width: 0; padding: 10px 12px; }
+.timelineItem + .timelineItem { border-top: 1px solid var(--s2-gray-200, #e1e1e1); }
+.timelineItem:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 27px; top: 42px; bottom: -10px; border-inline-start: 1px solid var(--s2-gray-300, #ccc); }
+.timelineIcon { display: flex; flex: 0 0 32px; height: 32px; align-items: center; justify-content: center; }
+.timelineContent { display: flex; flex: 1 1 auto; min-width: 0; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
+.timelineTime { flex: 0 0 auto; text-align: end; }
+@media (width < 600px) { .timelineItem { flex-wrap: wrap; } .timelineContent { flex: 1 1 calc(100% - 44px); } .timelineTime { margin-inline-start: 44px; } }
 @media (width < 600px) { .deliveryRow { flex-wrap: wrap; } .deliveryInfo { flex: 1 1 calc(100% - 60px); } .deliveryDate { margin-inline-start: 60px; } }
-@media (width < 768px) { .activeRow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (width < 360px) { .activeRow { grid-template-columns: minmax(0, 1fr); } }
 .overviewColumns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+@container (width < 720px) { .overviewColumns { grid-template-columns: minmax(0, 1fr); } }
 .distributionPanel { display: flex; flex: 1; align-items: center; gap: 24px; padding: 20px; }
 .distributionChart { display: grid; place-items: center; flex: none; width: 128px; height: 128px; border-radius: 50%; background: conic-gradient(var(--chart-active) 0 var(--active-end), var(--chart-completed) var(--active-end) var(--completed-end), var(--chart-cancelled) var(--completed-end) 100%); }
 .distributionCenter { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; }

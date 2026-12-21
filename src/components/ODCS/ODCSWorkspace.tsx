@@ -64,6 +64,7 @@ function Workspace({ role, verifiedRole }: { role?: NavigationRole; verifiedRole
   const showNavigationTooltips = sideNav?.isCollapsed === true && !sideNav.isMobile;
   const [section, setSection] = useState<Section>("Overview");
   const [overviewRequestId, setOverviewRequestId] = useState<string>();
+  const [overviewDraftId, setOverviewDraftId] = useState<string>();
   const [showSupervisorDrafts, setShowSupervisorDrafts] = useState(false);
   const [page, setPage] = useState(1);
   const [refresh, setRefresh] = useState(0);
@@ -93,6 +94,7 @@ function Workspace({ role, verifiedRole }: { role?: NavigationRole; verifiedRole
       const next = Object.values(groups).flat()
         .find(label => sectionHref(label) === hash) ?? "Overview";
       setOverviewRequestId(next === "My Requests" ? new URLSearchParams(query).get("request") ?? undefined : undefined);
+      setOverviewDraftId(next === "Drafts" ? new URLSearchParams(query).get("draft") ?? undefined : undefined);
       setSection(next);
       setPage(1);
       setShowSupervisorDrafts(false);
@@ -204,7 +206,7 @@ function Workspace({ role, verifiedRole }: { role?: NavigationRole; verifiedRole
             {!verifiedRole && <p role="status">Sesi sedang diverifikasi sebelum draft bisa disimpan.</p>}
             {saved && <p role="status">Draft Design #{draft.id} tersimpan.</p>}
           </form>
-        ) : emptyClientRequests ? <MyRequests key={overviewRequestId ?? "list"} initialRequestId={overviewRequestId} /> : emptyClientDrafts ? <ClientDrafts /> : emptyClientOverview ? <ClientOverview /> : !verifiedRole ? <ProgressCircle aria-label="Memuat sesi ODCS" isIndeterminate /> : entry ? (
+        ) : emptyClientRequests ? <MyRequests key={overviewRequestId ?? "list"} initialRequestId={overviewRequestId} /> : emptyClientDrafts ? <ClientDrafts key={overviewDraftId ?? "list"} initialDraftId={overviewDraftId} /> : emptyClientOverview ? <ClientOverview /> : !verifiedRole ? <ProgressCircle aria-label="Memuat sesi ODCS" isIndeterminate /> : entry ? (
           <section className="flex flex-col items-start gap-4">
             <p className="whitespace-pre-wrap">{entry.brief || "Brief kosong."}</p>
             <Button variant="secondary" onPress={() => { setEntry(undefined); setError(""); }}>Kembali</Button>
