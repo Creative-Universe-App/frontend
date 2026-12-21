@@ -2,16 +2,10 @@
 
 import { useContext, useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
 import Add from "@react-spectrum/s2/icons/Add";
-import FileUser from "@react-spectrum/s2/icons/FileUser";
-import ReviewLink from "@react-spectrum/s2/icons/ReviewLink";
-import { CompactSection } from "@/components/SectionHeader";
-import Upcoming from "@/components/Home/Upcoming";
 import { Button } from "@react-spectrum/s2/Button";
 import { TextField } from "@react-spectrum/s2/TextField";
 import { TextArea } from "@react-spectrum/s2/TextArea";
 import { ProgressCircle } from "@react-spectrum/s2/ProgressCircle";
-import { Card } from "@react-spectrum/s2/Card";
-import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { SideNavSection } from "@react-spectrum/s2/SideNav";
 import { RouterProvider } from "react-aria-components";
 import { ActionItem, NavigationItem, SideNavSectionDivider } from "@/components/AppSideNav";
@@ -25,6 +19,7 @@ import { navigation, sectionHref, sectionIcons, type NavigationRole, type Sectio
 import { ODCSSectionPreview } from "./ODCSSectionPreview";
 import MyRequests from "./MyRequests";
 import ClientDrafts from "./ClientDrafts";
+import ClientOverview from "./ClientOverview/index";
 import css from "./ODCS.module.css";
 
 const roles: Record<string, NavigationRole> = {
@@ -206,115 +201,7 @@ function Workspace({ role, verifiedRole }: { role?: NavigationRole; verifiedRole
             {!verifiedRole && <p role="status">Sesi sedang diverifikasi sebelum draft bisa disimpan.</p>}
             {saved && <p role="status">Draft Design #{draft.id} tersimpan.</p>}
           </form>
-        ) : emptyClientRequests ? <MyRequests /> : emptyClientDrafts ? <ClientDrafts /> : emptyClientOverview ? (<>
-          <CompactSection headingId="client-summary-heading" title="Summary Matrix">
-            <p className={style({ font: "ui-sm", color: "neutral-subdued" })}>Data contoh untuk pratinjau.</p>
-            <div className={css.summaryGrid}>
-              {[["Total Requests", "24"], ["Active Request", "12"], ["Need Attention", "3"], ["Completed Request", "9"]].map(([label, value]) => (
-                <div key={label} className={style({ borderWidth: 1, borderStyle: "solid", borderColor: { default: "gray-200", forcedColors: "ButtonBorder" }, borderRadius: "default", backgroundColor: "base" })}>
-                <Card size="L" density="compact" variant="quiet" styles={style({ width: "full", alignSelf: "stretch" })}>
-                  <div className={css.summaryCard}>
-                    <span className={style({ font: "ui" })}>{label}</span>
-                    <span className={style({ font: "heading-xl", color: "neutral" })}>{value}</span>
-                    <span className={style({ font: "ui-xs", color: "neutral-subdued" })}>Request</span>
-                  </div>
-                </Card>
-                </div>
-              ))}
-            </div>
-          </CompactSection>
-          <CompactSection headingId="odcs-attention-heading" title="Need Attention">
-            <div className={style({ borderWidth: 1, borderStyle: "solid", borderColor: { default: "gray-200", forcedColors: "ButtonBorder" }, borderRadius: "default", backgroundColor: "base" })}>
-              <ul className={css.attentionList} aria-labelledby="odcs-attention-heading">
-                {[["Brief Corrections", "Revisi brief desain kampanye"], ["Result Reviews", "Review hasil desain katalog"], ["Pending Client Actions", "Konfirmasi penerimaan materi promosi"]].map(([label, description], index) => (
-                  <li className={css.attentionRow} key={label}>
-                    <span className={css.attentionIcon} aria-hidden="true">{index === 1 ? <ReviewLink /> : <FileUser />}</span>
-                    <span className={css.attentionText}>
-                      <span className={style({ font: "ui" })}>{label}</span>
-                      <span className={style({ font: "ui-xs", color: "neutral-subdued" })}>{description}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </CompactSection>
-          <div className={css.overviewColumns}>
-            <Upcoming id="odcs-upcoming-heading" items={[
-              { id: "deliveries", title: "Upcoming Deliveries", description: "Materi promosi", schedule: { day: "24 Des", time: "10.00" } },
-              { id: "reviews", title: "Upcoming Reviews", description: "Desain katalog", schedule: { day: "26 Des", time: "14.00" } },
-              { id: "deadlines", title: "Approaching Deadlines", description: "Brief desain kampanye", schedule: { day: "29 Des", time: "17.00" } },
-            ]} />
-            <CompactSection headingId="odcs-distribution-heading" title="Request Distribution">
-              <div className={`${css.distributionPanel} ${style({ borderWidth: 1, borderStyle: "solid", borderColor: { default: "gray-200", forcedColors: "ButtonBorder" }, borderRadius: "default", backgroundColor: "base" })}`}>
-                <div className={`${css.distributionChart} ${style({ "--chart-active": { type: "backgroundColor", value: "blue-900" }, "--chart-completed": { type: "backgroundColor", value: "blue-600" }, "--chart-attention": { type: "backgroundColor", value: "blue-300" } })}`} role="img" aria-label="Distribusi status contoh: 12 aktif, 9 selesai, 3 perlu perhatian">
-                  <span className={`${css.distributionCenter} ${style({ backgroundColor: "base", font: "ui-sm", color: "neutral-subdued" })}`} aria-hidden="true">24 total</span>
-                </div>
-                <div className={css.distributionText}>
-                  <p className={style({ font: "ui", fontWeight: "medium" })}>Berdasarkan status</p>
-                  <ul className={`${css.distributionLegend} ${style({ font: "ui-sm", color: "neutral-subdued" })}`}>
-                    <li><span className={style({ backgroundColor: "blue-900" })} />Active · 12</li>
-                    <li><span className={style({ backgroundColor: "blue-600" })} />Completed · 9</li>
-                    <li><span className={style({ backgroundColor: "blue-300" })} />Need Attention · 3</li>
-                  </ul>
-                </div>
-              </div>
-            </CompactSection>
-          </div>
-          <CompactSection headingId="odcs-deliveries-heading" title="Recent Deliveries">
-            <div className={style({ borderWidth: 1, borderStyle: "solid", borderColor: { default: "gray-200", forcedColors: "ButtonBorder" }, borderRadius: "default", backgroundColor: "base" })}>
-              <ul className={css.attentionList} aria-labelledby="odcs-deliveries-heading">
-                {[["Desain media sosial", "Materi kampanye akhir tahun · 20 Des"], ["Katalog produk", "Desain katalog digital · 18 Des"], ["Banner promosi", "Materi promosi toko · 15 Des"]].map(([title, description]) => (
-                  <li className={css.attentionRow} key={title}>
-                    <span className={css.attentionIcon} aria-hidden="true"><FileUser /></span>
-                    <span className={css.attentionText}>
-                      <span className={style({ font: "ui" })}>{title}</span>
-                      <span className={style({ font: "ui-xs", color: "neutral-subdued" })}>{description}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </CompactSection>
-          <CompactSection headingId="odcs-activity-heading" title="Recent Activity">
-            <div className={style({ borderWidth: 1, borderStyle: "solid", borderColor: { default: "gray-200", forcedColors: "ButtonBorder" }, borderRadius: "default", backgroundColor: "base" })}>
-              <ul className={css.attentionList} aria-labelledby="odcs-activity-heading">
-                {[
-                  ["Status Updates", "Desain katalog masuk tahap review · 21 Des"],
-                  ["Brief Approvals", "Brief desain kampanye disetujui · 20 Des"],
-                  ["Revisions", "Revisi banner promosi diperbarui · 19 Des"],
-                  ["Deliveries", "Desain media sosial diserahkan · 20 Des"],
-                ].map(([title, description]) => (
-                  <li className={css.attentionRow} key={title}>
-                    <span className={css.attentionIcon} aria-hidden="true"><FileUser /></span>
-                    <span className={css.attentionText}>
-                      <span className={style({ font: "ui" })}>{title}</span>
-                      <span className={style({ font: "ui-xs", color: "neutral-subdued" })}>{description}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </CompactSection>
-          <CompactSection headingId="odcs-draft-summary-heading" title="Draft Request">
-            <div className={style({ borderWidth: 1, borderStyle: "solid", borderColor: { default: "gray-200", forcedColors: "ButtonBorder" }, borderRadius: "default", backgroundColor: "base" })}>
-              <ul className={css.attentionList} aria-labelledby="odcs-draft-summary-heading">
-                {[
-                  ["Desain materi peluncuran", "Draft Design · Diperbarui 21 Des"],
-                  ["Konten media sosial", "Draft Design · Diperbarui 19 Des"],
-                  ["Banner promosi toko", "Draft Design · Diperbarui 17 Des"],
-                ].map(([title, description]) => (
-                  <li className={css.attentionRow} key={title}>
-                    <span className={css.attentionIcon} aria-hidden="true"><FileUser /></span>
-                    <span className={css.attentionText}>
-                      <span className={style({ font: "ui" })}>{title}</span>
-                      <span className={style({ font: "ui-xs", color: "neutral-subdued" })}>{description}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </CompactSection>
-        </>) : !verifiedRole ? <ProgressCircle aria-label="Memuat sesi ODCS" isIndeterminate /> : entry ? (
+        ) : emptyClientRequests ? <MyRequests /> : emptyClientDrafts ? <ClientDrafts /> : emptyClientOverview ? <ClientOverview /> : !verifiedRole ? <ProgressCircle aria-label="Memuat sesi ODCS" isIndeterminate /> : entry ? (
           <section className="flex flex-col items-start gap-4">
             <p className="whitespace-pre-wrap">{entry.brief || "Brief kosong."}</p>
             <Button variant="secondary" onPress={() => { setEntry(undefined); setError(""); }}>Kembali</Button>
