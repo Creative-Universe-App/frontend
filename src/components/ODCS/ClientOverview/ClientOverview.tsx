@@ -1,4 +1,5 @@
 import DraftRequests from "./DraftRequests";
+import ActiveRequests from "./ActiveRequests";
 import NeedAttention from "./NeedAttention";
 import RecentActivity from "./RecentActivity";
 import RecentDeliveries from "./RecentDeliveries";
@@ -11,6 +12,7 @@ export default function ClientOverview() {
   return <>
     <SummaryMetrics />
     <NeedAttention />
+    <ActiveRequests />
     <div className={css.overviewColumns}>
       <UpcomingRequests />
       <RequestDistribution />

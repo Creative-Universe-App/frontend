@@ -27,7 +27,7 @@
   border-radius: 12px;
   background: light-dark(#f1eef9, #2a2439);
 }
-.page h2:not(#client-summary-heading):not(#odcs-attention-heading):not(#odcs-upcoming-heading):not(#odcs-distribution-heading):not(#odcs-deliveries-heading):not(#odcs-activity-heading):not(#odcs-draft-summary-heading) { font-size: 1.125rem; font-weight: 700; }
+.page h2:not(#client-summary-heading):not(#odcs-attention-heading):not(#odcs-active-heading):not(#odcs-upcoming-heading):not(#odcs-distribution-heading):not(#odcs-deliveries-heading):not(#odcs-activity-heading):not(#odcs-draft-summary-heading) { font-size: 1.125rem; font-weight: 700; }
 .page h3 { font-size: 1rem; font-weight: 650; }
 .page p, .page dd { overflow-wrap: anywhere; }
 

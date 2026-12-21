@@ -11,6 +11,13 @@ export const attentionItems = [
   { id: "REQ-018", name: "Foto materi promosi", service: "Photo", action: "Konfirmasi penerimaan" },
 ] as const;
 
+// Illustrative service-specific stages, not a measurement of real progress.
+export const activeRequests = [
+  { id: "REQ-024", name: "Desain kampanye akhir tahun", service: "Design", assignee: "Rina Putri", status: "Active", stage: "Koreksi brief", target: "29 Des 2026" },
+  { id: "REQ-023", name: "Video profil produk", service: "Video", assignee: "Dimas Pratama", status: "Active", stage: "Review hasil video", target: "30 Des 2026" },
+  { id: "REQ-018", name: "Foto materi promosi", service: "Photo", assignee: "Nadia Sari", status: "Active", stage: "Konfirmasi hasil foto", target: "27 Des 2026" },
+] as const;
+
 export const upcomingItems = [
   { id: "deliveries", title: "Upcoming Deliveries", description: "Materi promosi", schedule: { day: "24 Des", time: "10.00" } },
   { id: "reviews", title: "Upcoming Reviews", description: "Desain katalog", schedule: { day: "26 Des", time: "14.00" } },
