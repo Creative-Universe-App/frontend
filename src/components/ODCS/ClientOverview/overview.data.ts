@@ -34,10 +34,10 @@ export const upcomingAgenda: readonly UpcomingAgenda[] = [
 ];
 
 export const deliveryItems = [
-  { title: "Desain media sosial", description: "Materi kampanye akhir tahun · 20 Des" },
-  { title: "Katalog produk", description: "Desain katalog digital · 18 Des" },
-  { title: "Banner promosi", description: "Materi promosi toko · 15 Des" },
-];
+  { id: "DEL-003", name: "Desain media sosial", service: "Design", date: "20 Des 2026", result: "Materi desain untuk kampanye media sosial." },
+  { id: "DEL-002", name: "Katalog produk", service: "Photo", date: "18 Des 2026", result: "Foto produk untuk katalog digital." },
+  { id: "DEL-001", name: "Video acara internal", service: "Video", date: "10 Des 2026", result: "Video dokumentasi acara internal." },
+] as const;
 
 export const activityItems = [
   { title: "Status Updates", description: "Desain katalog masuk tahap review · 21 Des" },
