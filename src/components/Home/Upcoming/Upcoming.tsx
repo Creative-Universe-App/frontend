@@ -11,13 +11,17 @@ const listStyle = style({
   borderRadius: "default",
 });
 
-export default function Upcoming({ id, items }: { id: string; items: readonly UpcomingEntry[] }) {
+export default function Upcoming({ id, items, datePosition = "trailing" }: {
+  id: string;
+  items: readonly UpcomingEntry[];
+  datePosition?: "leading" | "trailing";
+}) {
   if (!items.length) return null;
 
   return (
     <CompactSection headingId={id} title="Upcoming">
-      <ul className={`m-0 list-none p-2 ${listStyle}`}>
-        {items.map(item => <UpcomingItem key={item.id} item={item} />)}
+      <ul className={`m-0 list-none ${datePosition === "leading" ? "p-0" : "p-2"} ${listStyle}`}>
+        {items.map(item => <UpcomingItem key={item.id} item={item} datePosition={datePosition} />)}
       </ul>
     </CompactSection>
   );

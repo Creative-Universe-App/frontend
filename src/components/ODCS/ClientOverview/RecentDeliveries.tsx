@@ -6,25 +6,26 @@ import { Dialog, DialogTrigger, Heading, Content } from "@react-spectrum/s2/Dial
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { CompactSection } from "@/components/SectionHeader";
 import { deliveryItems } from "./overview.data";
+import { overviewSurface } from "./overview.styles";
 import css from "./Overview.module.css";
 
 const icons = { Design: FileText, Video: Filmstrip, Photo: Camera };
 
 export default function RecentDeliveries() {
   return <CompactSection headingId="odcs-deliveries-heading" title="Recent Deliveries">
-    <div className={style({ borderWidth: 1, borderStyle: "solid", borderColor: { default: "gray-200", forcedColors: "ButtonBorder" }, borderRadius: "default", backgroundColor: "base" })}>
-      <ul className={css.attentionList} aria-labelledby="odcs-deliveries-heading">
+    <div className={overviewSurface}>
+      <ul className={css.deliveryList} aria-labelledby="odcs-deliveries-heading">
         {deliveryItems.map(item => {
           const Icon = icons[item.service];
           return <li className={css.deliveryRow} key={item.id}>
             <span className={`${css.deliveryThumbnail} ${style({ backgroundColor: "gray-100", borderRadius: "default", color: "neutral-subdued" })}`} aria-hidden="true"><Icon /></span>
             <span className={css.deliveryInfo}>
-              <span className={style({ font: "ui" })}>{item.name}</span>
+              <span className={style({ font: "ui", fontWeight: "medium" })}>{item.name}</span>
               <span className={style({ font: "ui-xs", color: "neutral-subdued" })}>{item.service}</span>
             </span>
             <span className={`${css.deliveryDate} ${style({ font: "ui-sm", color: "neutral-subdued" })}`}><span className="sr-only">Delivery Date: </span>{item.date}</span>
             <DialogTrigger>
-              <Button variant="secondary" size="S" aria-label={`Lihat hasil ${item.name}`}>Lihat hasil</Button>
+              <Button variant="secondary" fillStyle="outline" size="S" aria-label={`Lihat hasil ${item.name}`}>Lihat hasil</Button>
               <Dialog size="S" isDismissible>
                 <Heading slot="title">Detail hasil</Heading>
                 <Content>

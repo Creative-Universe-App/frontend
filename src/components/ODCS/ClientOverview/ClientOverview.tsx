@@ -9,7 +9,7 @@ import SummaryMetrics from "./SummaryMetrics";
 import css from "./Overview.module.css";
 
 export default function ClientOverview() {
-  return <>
+  return <div className={css.overviewSections}>
     <SummaryMetrics />
     <NeedAttention />
     <ActiveRequests />
@@ -20,5 +20,5 @@ export default function ClientOverview() {
     <RecentDeliveries />
     <DraftRequests />
     <RecentActivity />
-  </>;
+  </div>;
 }
