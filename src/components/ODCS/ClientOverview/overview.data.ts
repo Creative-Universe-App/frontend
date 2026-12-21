@@ -18,10 +18,19 @@ export const activeRequests = [
   { id: "REQ-018", name: "Foto materi promosi", service: "Photo", assignee: "Nadia Sari", status: "Active", stage: "Konfirmasi hasil foto", target: "27 Des 2026" },
 ] as const;
 
-export const upcomingItems = [
-  { id: "deliveries", title: "Upcoming Deliveries", description: "Materi promosi", schedule: { day: "24 Des", time: "10.00" } },
-  { id: "reviews", title: "Upcoming Reviews", description: "Desain katalog", schedule: { day: "26 Des", time: "14.00" } },
-  { id: "deadlines", title: "Approaching Deadlines", description: "Brief desain kampanye", schedule: { day: "29 Des", time: "17.00" } },
+type UpcomingAgenda = {
+  id: string;
+  name: string;
+  service: "Design" | "Video" | "Photo";
+  kind: "Produksi" | "Review" | "Deadline" | "Delivery";
+  schedule: { day: string; time: string };
+};
+
+export const upcomingAgenda: readonly UpcomingAgenda[] = [
+  { id: "production", name: "Sesi foto katalog baru", service: "Photo", kind: "Produksi", schedule: { day: "24 Des", time: "10.00" } },
+  { id: "review", name: "Video profil produk", service: "Video", kind: "Review", schedule: { day: "26 Des", time: "14.00" } },
+  { id: "delivery", name: "Foto materi promosi", service: "Photo", kind: "Delivery", schedule: { day: "27 Des", time: "10.00" } },
+  { id: "deadline", name: "Desain kampanye akhir tahun", service: "Design", kind: "Deadline", schedule: { day: "29 Des", time: "17.00" } },
 ];
 
 export const deliveryItems = [
