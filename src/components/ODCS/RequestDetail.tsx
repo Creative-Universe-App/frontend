@@ -9,26 +9,31 @@ import { Tabs, Tab, TabList, TabPanel } from "@react-spectrum/s2/Tabs";
 import { TextArea } from "@react-spectrum/s2/TextArea";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { PageHeader } from "@/components/PageHeader";
-import { categoryLabel, dateLabel, ordererName, referenceLinks, statusLabels, targetLabel, type DesignRequest } from "./design.data";
-import css from "./ODCSDesign.module.css";
+import { categoryLabel, dateLabel, clientName, referenceLinks, requestStatus, requestTypes, targetLabel, type OdcsRequest } from "./odcs.data";
+import css from "./ODCS.module.css";
 
 const full = style({ width: "full" });
 
-export default function DesignDetail({ request, canReview, canEdit, onEdit, onDecision }: {
-  request: DesignRequest;
+export default function RequestDetail({ request, canReview, canEdit, canApproveVideo, onEdit, onDecision, onApproveVideo }: {
+  request: OdcsRequest;
   canReview: boolean;
   canEdit: boolean;
+  canApproveVideo: boolean;
+  onApproveVideo: () => void;
   onEdit: () => void;
   onDecision: (reason?: string) => void;
 }) {
   const [reason, setReason] = useState("");
   const { brief, status, versions } = request;
 
+  const config = brief.type ? requestTypes[brief.type] : undefined;
+  const badge = requestStatus(request);
+
   return (
     <>
-      <PageHeader title={brief.title} subtitle={`${request.id} · Versi brief ${versions.length}`}
+      <PageHeader title={brief.title} subtitle={`${request.id} · ${config?.label} · Versi brief ${versions.length}`}
         headingRowClassName={css.headingRow}
-        action={<Badge variant={statusLabels[status].color} fillStyle="subtle">{statusLabels[status].label}</Badge>} />
+        action={<Badge variant={badge.color} fillStyle="subtle">{badge.label}</Badge>} />
       {request.returnReason && <p className={css.notice}><strong>Alasan pengembalian</strong> · {request.returnReason}</p>}
       <div className={css.detail}>
         <section className={css.detailMain} aria-label="Brief dan riwayat">
@@ -75,16 +80,31 @@ export default function DesignDetail({ request, canReview, canEdit, onEdit, onDe
           <h2 id="design-summary">Ringkasan</h2>
           <dl>
             <div><dt>Target</dt><dd>{targetLabel(brief)}</dd></div>
-            <div><dt>Kategori</dt><dd>{categoryLabel(brief.category)}</dd></div>
-            <div><dt>Pengorder</dt><dd>{ordererName}</dd></div>
-            <div><dt>Designer</dt><dd>{brief.designer}</dd></div>
-            {status === "queued" && <div><dt>Versi diterima</dt><dd>Versi {versions.length}</dd></div>}
+            <div><dt>Kategori</dt><dd>{categoryLabel(brief)}</dd></div>
+            <div><dt>Client</dt><dd>{clientName}</dd></div>
+            <div><dt>{config?.creativeLabel}</dt><dd>{brief.assignee}</dd></div>
+            {brief.type === "video" && (
+              <>
+                <div><dt>ACC Client</dt><dd>{request.clientApproved ? `Versi ${versions.length}` : "Menunggu"}</dd></div>
+                <div><dt>ACC Manager</dt><dd>{status === "queued" ? `Versi ${versions.length}` : "Menunggu"}</dd></div>
+              </>
+            )}
+            {brief.type === "design" && status === "queued" && <div><dt>Versi diterima</dt><dd>Versi {versions.length}</dd></div>}
           </dl>
         </aside>
       </div>
-      {(canReview || canEdit) && (
+      {(canReview || canEdit || canApproveVideo) && (
         <div className={css.detailActions}>
           {canEdit && <Button variant="accent" onPress={onEdit}>Perbaiki brief</Button>}
+          {canApproveVideo && (
+            <DialogTrigger>
+              <Button variant="accent">ACC Client</Button>
+              <AlertDialog title="Setujui brief video?" variant="confirmation" cancelLabel="Batal" primaryActionLabel="ACC Client"
+                onPrimaryAction={onApproveVideo}>
+                ACC Client berlaku untuk versi {versions.length}. Brief juga memerlukan ACC Manager sebelum pra-produksi.
+              </AlertDialog>
+            </DialogTrigger>
+          )}
           {canReview && (
             <>
               <DialogTrigger onOpenChange={open => { if (!open) setReason(""); }}>
@@ -93,7 +113,7 @@ export default function DesignDetail({ request, canReview, canEdit, onEdit, onDe
                   <>
                     <Heading slot="title">Kembalikan brief</Heading>
                     <Content>
-                      <TextArea label="Alasan pengembalian" description="Jelaskan apa yang perlu dilengkapi oleh Pengorder."
+                      <TextArea label="Alasan pengembalian" description="Jelaskan apa yang perlu dilengkapi oleh Client."
                         isRequired maxLength={4000} value={reason} onChange={setReason} styles={full} />
                     </Content>
                     <ButtonGroup>

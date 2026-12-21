@@ -4,7 +4,9 @@
 
 ## Pratinjau interaktif
 
-Buka `/playground/odcs-design`. Pilih **Pengorder** untuk membuat atau melanjutkan draft, atau **Designer** untuk mengembalikan dan menerima brief sesuai penugasan simulasi. Gunakan contoh **Materi kampanye awal tahun** untuk pemeriksaan dan **Poster program loyalitas** untuk melihat koreksi. Pada detail, ganti peran untuk melanjutkan skenario pada request yang sama.
+Buka `/playground/odcs`. **Client** melihat daftar request Design dan Video di workspace yang sama. Pilihan jenis request ada pada langkah pertama formulir **Buat request**.
+
+**Creative Designer** dapat memeriksa brief Design yang ditugaskan, mengembalikannya ke Client, atau memberi ACC. **Creative Video** melihat brief Video yang ditugaskan dan antrean pra-produksi. Pada request Video, detail menampilkan ACC Client dan Manager untuk versi brief yang sama. Client dapat memberi ACC pada contoh **Video teaser peluncuran**. Contoh **Video profil studio** memperlihatkan brief yang sudah mendapat kedua ACC.
 
 Route review memakai AppShell dan navigasi tab dalam satu workspace. Katalog, estimasi dan akun adalah data sintetis. Perubahan tersimpan dalam memori selama halaman terbuka dan kembali ke contoh semula setelah reload. Jalur API, rute produk, dan diskusi belum diaktifkan pada preview ini.
 

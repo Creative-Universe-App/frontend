@@ -6,26 +6,27 @@ import { Button } from "@react-spectrum/s2/Button";
 import { Picker, PickerItem } from "@react-spectrum/s2/Picker";
 import { Tabs, TabList, Tab, TabPanel } from "@react-spectrum/s2/Tabs";
 import File from "@react-spectrum/s2/icons/File";
-import { categoryLabel, dateLabel, statusLabels, targetLabel, type DesignRequest, type DesignRole } from "./design.data";
-import css from "./ODCSDesign.module.css";
+import { categoryLabel, dateLabel, requestStatus, requestTypes, statusLabels, targetLabel, type OdcsRequest, type Role } from "./odcs.data";
+import css from "./ODCS.module.css";
 
 const tabs = {
-  orderer: [{ id: "requests", label: "Request saya" }, { id: "draft", label: "Draft" }],
-  designer: [{ id: "pending", label: "Perlu diperiksa" }, { id: "queued", label: "Antrean saya" }],
+  client: [{ id: "requests", label: "Request saya" }, { id: "draft", label: "Draft" }],
+  design: [{ id: "pending", label: "Perlu diperiksa" }, { id: "queued", label: "Antrean saya" }],
+  video: [{ id: "pending", label: "Menunggu ACC" }, { id: "queued", label: "Antrean saya" }],
 };
 
-export default function DesignWorkspace({ requests, role, selectedTab, onTabChange, onOpen }: {
-  requests: DesignRequest[];
-  role: DesignRole;
+export default function Workspace({ requests, role, selectedTab, onTabChange, onOpen }: {
+  requests: OdcsRequest[];
+  role: Role;
   selectedTab: string;
   onTabChange: (tab: string) => void;
-  onOpen: (request: DesignRequest) => void;
+  onOpen: (request: OdcsRequest) => void;
 }) {
   const [filter, setFilter] = useState("all");
   const activeTabs = tabs[role];
 
   return (
-    <Tabs aria-label="Daftar ODCS Design" selectedKey={selectedTab} onSelectionChange={key => onTabChange(String(key))}>
+    <Tabs aria-label="Daftar ODCS" selectedKey={selectedTab} onSelectionChange={key => onTabChange(String(key))}>
       <TabList>{activeTabs.map(tab => <Tab key={tab.id} id={tab.id}>{tab.label}</Tab>)}</TabList>
       {activeTabs.map(tab => {
         const items = requests.filter(request => tab.id === "requests"
@@ -39,7 +40,7 @@ export default function DesignWorkspace({ requests, role, selectedTab, onTabChan
                 {tab.id === "requests" && (
                   <Picker aria-label="Filter status" selectedKey={filter} onSelectionChange={key => setFilter(String(key))}>
                     <PickerItem id="all">Semua status</PickerItem>
-                    {(["pending", "returned", "queued"] as const).map(status => <PickerItem key={status} id={status}>{statusLabels[status].label}</PickerItem>)}
+                    {(["pending", "returned", "queued"] as const).map(status => <PickerItem key={status} id={status}>{status === "pending" ? "Menunggu tindakan" : statusLabels[status].label}</PickerItem>)}
                   </Picker>
                 )}
               </div>
@@ -51,16 +52,18 @@ export default function DesignWorkspace({ requests, role, selectedTab, onTabChan
                   <ul className={css.list}>
                     {items.map(request => {
                       const title = request.brief.title || "Draft tanpa judul";
+                      const status = requestStatus(request);
+                      const type = request.brief.type;
                       return (
                         <li className={css.listRow} key={request.id}>
                           <div className={css.rowIdentity}>
                             <div className={css.fileIcon}><File /></div>
                             <div>
                               <h3>{title}</h3>
-                              <p>{request.id}{request.brief.category && ` · ${categoryLabel(request.brief.category)}`}</p>
+                              <p>{request.id}{type && ` · ${requestTypes[type].label}`}{request.brief.category && ` · ${categoryLabel(request.brief)}`}</p>
                             </div>
                           </div>
-                          <div className={css.rowStatus}><Badge fillStyle="subtle" variant={statusLabels[request.status].color}>{statusLabels[request.status].label}</Badge></div>
+                          <div className={css.rowStatus}><Badge fillStyle="subtle" variant={status.color}>{status.label}</Badge></div>
                           <div className={css.rowTarget}>{request.status === "draft" ? "—" : targetLabel(request.brief)}</div>
                           <div className={css.rowUpdated}>{dateLabel(request.updated)}</div>
                           <div className={css.rowAction}>

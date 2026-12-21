@@ -5,7 +5,7 @@ import { Link } from "@react-spectrum/s2/Link";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 
 const pages = [
-  { label: "ODCS Design", href: "/playground/odcs-design" },
+  { label: "ODCS", href: "/playground/odcs" },
   { label: "Components", href: "/playground/components" },
   { label: "Typography", href: "/playground/typography" },
   { label: "Navbar", href: "/playground/navbar" },

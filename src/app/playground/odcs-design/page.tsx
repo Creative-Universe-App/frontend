@@ -1,10 +1,5 @@
-import type { Metadata } from "next";
-import ODCSDesignPreview from "@/components/ODCSDesign/ODCSDesignPreview";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "ODCS Design · Pratinjau",
-};
-
-export default function ODCSDesignPlaygroundPage() {
-  return <ODCSDesignPreview />;
+export default function LegacyOdcsPlaygroundPage() {
+  redirect("/playground/odcs");
 }

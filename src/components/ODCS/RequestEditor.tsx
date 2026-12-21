@@ -9,14 +9,14 @@ import { TextArea } from "@react-spectrum/s2/TextArea";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { PageHeader } from "@/components/PageHeader";
 import {
-  categories, categoryLabel, dateLabel, designers, earliestDate, referenceLinks, targetLabel,
-  type DesignBrief, type DesignRequest, type DraftStep,
-} from "./design.data";
-import css from "./ODCSDesign.module.css";
+  categoryLabel, dateLabel, earliestDate, referenceLinks, requestTypes, targetLabel,
+  type Brief, type OdcsRequest, type DraftStep, type RequestType,
+} from "./odcs.data";
+import css from "./ODCS.module.css";
 
 const full = style({ width: "full" });
-const steps = ["Kategori dan Designer", "Brief", "Target dan review"];
-type Errors = Partial<Record<keyof DesignBrief, string>>;
+const steps = ["Jenis request dan penugasan", "Brief", "Target dan review"];
+type Errors = Partial<Record<keyof Brief, string>>;
 
 function validLink(value: string) {
   try {
@@ -27,18 +27,19 @@ function validLink(value: string) {
   }
 }
 
-export default function DesignEditor({ request, onSave, onSubmit }: {
-  request: DesignRequest;
-  onSave: (request: DesignRequest) => void;
-  onSubmit: (request: DesignRequest) => void;
+export default function RequestEditor({ request, onSave, onSubmit }: {
+  request: OdcsRequest;
+  onSave: (request: OdcsRequest) => void;
+  onSubmit: (request: OdcsRequest) => void;
 }) {
   const correction = request.status === "returned";
   const [brief, setBrief] = useState(request.brief);
   const [step, setStep] = useState<DraftStep>(correction ? 1 : request.step);
   const [errors, setErrors] = useState<Errors>({});
+  const config = brief.type ? requestTypes[brief.type] : undefined;
   const current = { ...request, brief, step };
 
-  function change<K extends keyof DesignBrief>(key: K, value: DesignBrief[K]) {
+  function change<K extends keyof Brief>(key: K, value: Brief[K]) {
     setBrief(previous => ({ ...previous, [key]: value }));
     setErrors(previous => ({ ...previous, [key]: undefined }));
   }
@@ -46,8 +47,9 @@ export default function DesignEditor({ request, onSave, onSubmit }: {
   function advance() {
     const nextErrors: Errors = {};
     if (step === 0) {
-      if (!brief.category) nextErrors.category = "Pilih kategori pekerjaan.";
-      if (!brief.designer) nextErrors.designer = "Pilih Designer.";
+      if (!brief.type) nextErrors.type = "Pilih jenis request.";
+      if (brief.type && !brief.category) nextErrors.category = "Pilih kategori pekerjaan.";
+      if (brief.category && !brief.assignee) nextErrors.assignee = "Pilih penanggung jawab.";
     }
     if (step === 1) {
       if (!brief.title.trim()) nextErrors.title = "Masukkan judul brief.";
@@ -65,7 +67,7 @@ export default function DesignEditor({ request, onSave, onSubmit }: {
 
   return (
     <>
-      <PageHeader title={correction ? "Perbaiki brief" : "Buat request Design"} subtitle={correction ? request.id : undefined} />
+      <PageHeader title={correction ? "Perbaiki brief" : "Buat request"} subtitle={correction ? request.id : undefined} />
       {correction && <p className={css.notice}>Alasan pengembalian · {request.returnReason}</p>}
       <div className={css.editor}>
         <ol className={css.steps} aria-label="Langkah request">
@@ -75,18 +77,27 @@ export default function DesignEditor({ request, onSave, onSubmit }: {
           <h2 id="design-step">{steps[step]}</h2>
           {step === 0 && (
             <>
-              <Picker label="Kategori pekerjaan" selectedKey={brief.category || null} placeholder="Pilih kategori"
-                isRequired isInvalid={!!errors.category} errorMessage={errors.category} styles={full}
+              <Picker label="Jenis request" selectedKey={brief.type || null} placeholder="Pilih jenis request"
+                isRequired isInvalid={!!errors.type} errorMessage={errors.type} styles={full}
                 onSelectionChange={key => {
-                  setBrief(previous => ({ ...previous, category: String(key), designer: "" }));
-                  setErrors(previous => ({ ...previous, category: undefined, designer: undefined }));
+                  setBrief(previous => ({ ...previous, type: key as RequestType, category: "", assignee: "" }));
+                  setErrors({});
                 }}>
-                {categories.map(category => <PickerItem key={category.id} id={category.id}>{category.label}</PickerItem>)}
+                <PickerItem id="design">Design</PickerItem>
+                <PickerItem id="video">Video</PickerItem>
               </Picker>
-              <Picker label="Designer" selectedKey={brief.designer || null} placeholder="Pilih Designer"
-                isRequired isDisabled={!brief.category} isInvalid={!!errors.designer} errorMessage={errors.designer}
-                styles={full} onSelectionChange={key => change("designer", String(key))}>
-                {designers.map(designer => <PickerItem key={designer} id={designer}>{designer}</PickerItem>)}
+              <Picker label={brief.type === "video" ? "Format video" : "Kategori pekerjaan"} selectedKey={brief.category || null} placeholder="Pilih kategori"
+                isRequired isDisabled={!config} isInvalid={!!errors.category} errorMessage={errors.category} styles={full}
+                onSelectionChange={key => {
+                  setBrief(previous => ({ ...previous, category: String(key), assignee: "" }));
+                  setErrors(previous => ({ ...previous, category: undefined, assignee: undefined }));
+                }}>
+                {config?.categories.map(category => <PickerItem key={category.id} id={category.id}>{category.label}</PickerItem>)}
+              </Picker>
+              <Picker label={config?.creativeLabel ?? "Penanggung jawab"} selectedKey={brief.assignee || null} placeholder="Pilih penanggung jawab"
+                isRequired isDisabled={!brief.category} isInvalid={!!errors.assignee} errorMessage={errors.assignee}
+                styles={full} onSelectionChange={key => change("assignee", String(key))}>
+                {config?.assignees.map(assignee => <PickerItem key={assignee} id={assignee}>{assignee}</PickerItem>)}
               </Picker>
             </>
           )}
@@ -95,7 +106,7 @@ export default function DesignEditor({ request, onSave, onSubmit }: {
               <TextField label="Judul" value={brief.title} onChange={value => change("title", value)} isRequired maxLength={255}
                 isInvalid={!!errors.title} errorMessage={errors.title} styles={full} />
               <TextArea label="Uraian brief" value={brief.brief} onChange={value => change("brief", value)} isRequired
-                description="Sebutkan tujuan, keluaran yang diperlukan, dan konteks."
+                description={brief.type === "video" ? "Sebutkan tujuan, durasi, kanal publikasi, dan keluaran video." : "Sebutkan tujuan, keluaran yang diperlukan, dan konteks."}
                 isInvalid={!!errors.brief} errorMessage={errors.brief} styles={full} />
               <TextArea label="Tautan referensi (opsional)" description="Satu tautan HTTP atau HTTPS per baris."
                 value={brief.references} onChange={value => change("references", value)}
@@ -120,8 +131,8 @@ export default function DesignEditor({ request, onSave, onSubmit }: {
               <dl className={css.summary}>
                 <div><dt>Estimasi paling awal</dt><dd>{dateLabel(earliestDate)}</dd></div>
                 <div><dt>Target</dt><dd>{targetLabel(brief)}</dd></div>
-                <div><dt>Kategori</dt><dd>{categoryLabel(brief.category)}</dd></div>
-                <div><dt>Designer</dt><dd>{brief.designer}</dd></div>
+                <div><dt>Kategori</dt><dd>{categoryLabel(brief)}</dd></div>
+                <div><dt>{config?.creativeLabel}</dt><dd>{brief.assignee}</dd></div>
               </dl>
               <div className={css.briefPreview}><h3>{brief.title}</h3><p>{brief.brief}</p>
                 {referenceLinks(brief.references).length > 0 && (
