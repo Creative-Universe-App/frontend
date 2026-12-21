@@ -1,5 +1,8 @@
 export const summaryMetrics = [
-  ["Total Requests", "24"], ["Active Request", "12"], ["Need Attention", "3"], ["Completed Request", "9"],
+  { id: "total", label: "Total Requests", value: 24 },
+  { id: "active", label: "Active Requests", value: 12 },
+  { id: "attention", label: "Need Attention", value: 3 },
+  { id: "completed", label: "Completed Requests", value: 9 },
 ] as const;
 
 export const attentionItems = [
@@ -33,4 +36,5 @@ export const draftItems = [
   { title: "Banner promosi toko", description: "Draft Design · Diperbarui 17 Des" },
 ];
 
-export const distribution = { total: 24, active: 12, completed: 9, attention: 3 } as const;
+// Need Attention counts client actions and can overlap with lifecycle statuses.
+export const distribution = { total: 24, active: 12, completed: 9, cancelled: 3 } as const;

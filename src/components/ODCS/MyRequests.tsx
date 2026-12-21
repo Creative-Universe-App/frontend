@@ -10,15 +10,15 @@ import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { InformationTable } from "@/components/InformationTable";
 import css from "./MyRequests.module.css";
 
-type Request = { id: string; name: string; type: string; assignee: string; status: string; submitted: string; target: string; updated: string; brief: string };
+type Request = { id: string; name: string; type: string; assignee: string; status: string; needsAttention?: boolean; submitted: string; target: string; updated: string; brief: string };
 const requests: Request[] = [
-  { id: "REQ-024", name: "Desain kampanye akhir tahun", type: "Design", assignee: "Rina Putri", status: "Need Attention", submitted: "2026-12-08", target: "2026-12-29", updated: "2026-12-21", brief: "Materi desain untuk kampanye akhir tahun." },
+  { id: "REQ-024", name: "Desain kampanye akhir tahun", type: "Design", assignee: "Rina Putri", status: "Active", needsAttention: true, submitted: "2026-12-08", target: "2026-12-29", updated: "2026-12-21", brief: "Materi desain untuk kampanye akhir tahun." },
   { id: "REQ-023", name: "Video profil produk", type: "Video", assignee: "Dimas Pratama", status: "Active", submitted: "2026-12-07", target: "2026-12-30", updated: "2026-12-20", brief: "Video pengenalan produk untuk kanal digital." },
   { id: "REQ-022", name: "Foto katalog produk", type: "Photo", assignee: "Nadia Sari", status: "Completed", submitted: "2026-11-30", target: "2026-12-18", updated: "2026-12-18", brief: "Foto produk untuk katalog digital." },
   { id: "REQ-021", name: "Banner promosi toko", type: "Design", assignee: "Rina Putri", status: "Cancelled", submitted: "2026-11-27", target: "2026-12-17", updated: "2026-12-15", brief: "Banner promosi untuk toko." },
   { id: "REQ-020", name: "Konten media sosial", type: "Design", assignee: "Belum ditugaskan", status: "Active", submitted: "2026-11-25", target: "2027-01-05", updated: "2026-12-14", brief: "Paket konten media sosial untuk peluncuran." },
   { id: "REQ-019", name: "Video acara internal", type: "Video", assignee: "Dimas Pratama", status: "Completed", submitted: "2026-11-20", target: "2026-12-10", updated: "2026-12-10", brief: "Dokumentasi acara internal." },
-  { id: "REQ-018", name: "Foto materi promosi", type: "Photo", assignee: "Nadia Sari", status: "Need Attention", submitted: "2026-11-19", target: "2026-12-27", updated: "2026-12-09", brief: "Foto untuk materi promosi terbaru." },
+  { id: "REQ-018", name: "Foto materi promosi", type: "Photo", assignee: "Nadia Sari", status: "Active", needsAttention: true, submitted: "2026-11-19", target: "2026-12-27", updated: "2026-12-09", brief: "Foto untuk materi promosi terbaru." },
 ];
 const services = ["All", "Design", "Video", "Photo"];
 const statuses = ["All", "Active", "Need Attention", "Completed", "Cancelled"];
@@ -41,8 +41,8 @@ export default function MyRequests() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState("5");
   const [selected, setSelected] = useState<Request>();
-  const filtered = requests.map(row => cancelled.includes(row.id) ? { ...row, status: "Cancelled" } : row).filter(row =>
-    (tab === "All" || row.type === tab) && (status === "All" || row.status === status) &&
+  const filtered = requests.map(row => cancelled.includes(row.id) ? { ...row, status: "Cancelled", needsAttention: false } : row).filter(row =>
+    (tab === "All" || row.type === tab) && (status === "All" || (status === "Need Attention" ? row.needsAttention : row.status === status)) &&
     (assignee === "All" || row.assignee === assignee) && (category === "All" || categories[row.id] === category) &&
     (!from || row.submitted >= from) && (!until || row.submitted <= until) &&
     `${row.id} ${row.name}`.toLowerCase().includes(query.trim().toLowerCase())
@@ -63,7 +63,7 @@ export default function MyRequests() {
   const content = <div className={css.content}>
     <p className={style({ font: "body-sm", color: "neutral-subdued" })}>Data contoh untuk pratinjau.</p>
     <div className={css.toolbar}>
-      <Picker label="Status" selectedKey={status} onSelectionChange={key => { setStatus(String(key)); reset(); }}>{statuses.map(item => <PickerItem id={item} key={item}>{item}</PickerItem>)}</Picker>
+      <Picker label="Status / tindakan" selectedKey={status} onSelectionChange={key => { setStatus(String(key)); reset(); }}>{statuses.map(item => <PickerItem id={item} key={item}>{item === "Need Attention" ? "Need Attention · tindakan" : item}</PickerItem>)}</Picker>
       <SearchField aria-label="Search by title or ID" placeholder="Search title or ID" value={query} onChange={value => { setQuery(value); reset(); }} />
       <Picker label="Sort" selectedKey={sort} onSelectionChange={key => { setSort(String(key)); reset(); }}><PickerItem id="newest">Newest</PickerItem><PickerItem id="oldest">Oldest</PickerItem><PickerItem id="target">Target Date</PickerItem><PickerItem id="updated">Last Updated</PickerItem></Picker>
     </div>
@@ -86,7 +86,7 @@ export default function MyRequests() {
       <div className={css.toolbar}><Button variant="negative" onPress={() => { setCancelled(current => [...current, cancelCandidate.id]); setPreview(undefined); setCancelCandidate(undefined); }}>Batalkan request contoh</Button><Button variant="secondary" onPress={() => setCancelCandidate(undefined)}>Kembali</Button></div>
     </section>}
     {rows.length ? <InformationTable label="Request list" columns={columns} showMobileLabels rows={rows.map(row => ({ id: row.id, cells: {
-      "Request ID": row.id, "Request Name": row.name, Type: row.type, Assignee: row.assignee, Status: row.status, "Submitted Date": date(row.submitted), "Target Date": date(row.target), "Last Updated": date(row.updated), Actions: <ActionMenu isQuiet aria-label={`Actions for ${row.name}`}><MenuItem id="preview" onAction={() => setPreview(row)}>Quick Preview</MenuItem><MenuItem id="details" onAction={() => setSelected(row)}>View Detail</MenuItem><MenuItem id="discussion" isDisabled>Open Discussion (belum tersedia)</MenuItem><MenuItem id="cancel" isDisabled={row.status === "Cancelled" || row.status === "Completed"} onAction={() => setCancelCandidate(row)}>Cancel Request (contoh)</MenuItem></ActionMenu>,
+      "Request ID": row.id, "Request Name": row.name, Type: row.type, Assignee: row.assignee, Status: row.needsAttention ? <span>{row.status} · Perlu tindakan</span> : row.status, "Submitted Date": date(row.submitted), "Target Date": date(row.target), "Last Updated": date(row.updated), Actions: <ActionMenu isQuiet aria-label={`Actions for ${row.name}`}><MenuItem id="preview" onAction={() => setPreview(row)}>Quick Preview</MenuItem><MenuItem id="details" onAction={() => setSelected(row)}>View Detail</MenuItem><MenuItem id="discussion" isDisabled>Open Discussion (belum tersedia)</MenuItem><MenuItem id="cancel" isDisabled={row.status === "Cancelled" || row.status === "Completed"} onAction={() => setCancelCandidate(row)}>Cancel Request (contoh)</MenuItem></ActionMenu>,
     } }))} /> : <p role="status" className={style({ font: "body" })}>Tidak ada request yang cocok dengan filter.</p>}
     <div className={css.pagination}>
       <span className={style({ font: "body-sm" })}>{filtered.length} request · Halaman {currentPage} dari {totalPages}</span>

@@ -1,6 +1,7 @@
 .summaryGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 12px; }
-.summaryCard { display: flex; min-width: 0; min-height: 120px; padding: 16px; flex-direction: column; align-items: flex-start; gap: 4px; }
-.summaryCard > :nth-child(2) { margin-block: auto; }
+.summaryCard { display: flex; min-width: 0; min-height: 96px; padding: 16px; flex-direction: column; align-items: flex-start; gap: 4px; }
+.metricHeading { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+.metricHeading > span:last-child { display: flex; flex: none; align-items: center; }
 .attentionList { margin: 0; padding: 0; list-style: none; }
 .attentionRow { display: flex; align-items: center; min-width: 0; min-height: 48px; padding: 8px; }
 .attentionRow + .attentionRow { border-top: 1px solid var(--s2-gray-200, #e1e1e1); }
@@ -8,7 +9,7 @@
 .attentionText { display: flex; min-width: 0; min-height: 32px; flex-direction: column; justify-content: center; }
 .overviewColumns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .distributionPanel { display: flex; flex: 1; align-items: center; gap: 24px; padding: 20px; }
-.distributionChart { display: grid; place-items: center; flex: none; width: 128px; height: 128px; border-radius: 50%; background: conic-gradient(var(--chart-active) 0 var(--active-end), var(--chart-completed) var(--active-end) var(--completed-end), var(--chart-attention) var(--completed-end) 100%); }
+.distributionChart { display: grid; place-items: center; flex: none; width: 128px; height: 128px; border-radius: 50%; background: conic-gradient(var(--chart-active) 0 var(--active-end), var(--chart-completed) var(--active-end) var(--completed-end), var(--chart-cancelled) var(--completed-end) 100%); }
 .distributionCenter { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; }
 .distributionText { display: flex; min-width: 0; flex-direction: column; gap: 4px; }
 .distributionLegend { display: flex; flex-direction: column; gap: 4px; list-style: none; margin: 4px 0 0; padding: 0; }

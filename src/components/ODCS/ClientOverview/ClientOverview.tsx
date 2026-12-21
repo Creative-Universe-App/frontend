@@ -4,12 +4,12 @@ import RecentActivity from "./RecentActivity";
 import RecentDeliveries from "./RecentDeliveries";
 import UpcomingRequests from "./UpcomingRequests";
 import RequestDistribution from "./RequestDistribution";
-import SummaryMatrix from "./SummaryMatrix";
+import SummaryMetrics from "./SummaryMetrics";
 import css from "./Overview.module.css";
 
 export default function ClientOverview() {
   return <>
-    <SummaryMatrix />
+    <SummaryMetrics />
     <NeedAttention />
     <div className={css.overviewColumns}>
       <UpcomingRequests />
