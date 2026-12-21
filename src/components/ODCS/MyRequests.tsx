@@ -13,7 +13,7 @@ import css from "./MyRequests.module.css";
 type Request = { id: string; name: string; type: string; assignee: string; status: string; needsAttention?: boolean; submitted: string; target: string; updated: string; brief: string };
 const requests: Request[] = [
   { id: "REQ-024", name: "Desain kampanye akhir tahun", type: "Design", assignee: "Rina Putri", status: "Active", needsAttention: true, submitted: "2026-12-08", target: "2026-12-29", updated: "2026-12-21", brief: "Materi desain untuk kampanye akhir tahun." },
-  { id: "REQ-023", name: "Video profil produk", type: "Video", assignee: "Dimas Pratama", status: "Active", submitted: "2026-12-07", target: "2026-12-30", updated: "2026-12-20", brief: "Video pengenalan produk untuk kanal digital." },
+  { id: "REQ-023", name: "Video profil produk", type: "Video", assignee: "Dimas Pratama", status: "Active", needsAttention: true, submitted: "2026-12-07", target: "2026-12-30", updated: "2026-12-20", brief: "Video pengenalan produk untuk kanal digital." },
   { id: "REQ-022", name: "Foto katalog produk", type: "Photo", assignee: "Nadia Sari", status: "Completed", submitted: "2026-11-30", target: "2026-12-18", updated: "2026-12-18", brief: "Foto produk untuk katalog digital." },
   { id: "REQ-021", name: "Banner promosi toko", type: "Design", assignee: "Rina Putri", status: "Cancelled", submitted: "2026-11-27", target: "2026-12-17", updated: "2026-12-15", brief: "Banner promosi untuk toko." },
   { id: "REQ-020", name: "Konten media sosial", type: "Design", assignee: "Belum ditugaskan", status: "Active", submitted: "2026-11-25", target: "2027-01-05", updated: "2026-12-14", brief: "Paket konten media sosial untuk peluncuran." },
@@ -26,7 +26,7 @@ const categories: Record<string, string> = { "REQ-024": "Campaign", "REQ-023": "
 const columns = ["Request ID", "Request Name", "Type", "Assignee", "Status", "Submitted Date", "Target Date", "Last Updated", "Actions"].map(label => ({ id: label, label, isAction: label === "Actions" }));
 const date = (value: string) => new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${value}T00:00:00Z`));
 
-export default function MyRequests() {
+export default function MyRequests({ initialRequestId }: { initialRequestId?: string }) {
   const [tab, setTab] = useState("All");
   const [status, setStatus] = useState("All");
   const [assignee, setAssignee] = useState("All");
@@ -40,7 +40,7 @@ export default function MyRequests() {
   const [sort, setSort] = useState("newest");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState("5");
-  const [selected, setSelected] = useState<Request>();
+  const [selected, setSelected] = useState<Request | undefined>(() => requests.find(row => row.id === initialRequestId));
   const filtered = requests.map(row => cancelled.includes(row.id) ? { ...row, status: "Cancelled", needsAttention: false } : row).filter(row =>
     (tab === "All" || row.type === tab) && (status === "All" || (status === "Need Attention" ? row.needsAttention : row.status === status)) &&
     (assignee === "All" || row.assignee === assignee) && (category === "All" || categories[row.id] === category) &&
@@ -52,7 +52,10 @@ export default function MyRequests() {
   const rows = filtered.slice((currentPage - 1) * Number(pageSize), currentPage * Number(pageSize));
   const reset = () => setPage(1);
   if (selected) return <section className={css.detail} aria-labelledby="request-detail-title">
-    <Button variant="secondary" onPress={() => setSelected(undefined)}>Kembali ke My Requests</Button>
+    <Button variant="secondary" onPress={() => {
+      setSelected(undefined);
+      if (initialRequestId) window.location.hash = "#odcs-my-requests";
+    }}>Kembali ke My Requests</Button>
     <h2 id="request-detail-title" className={style({ font: "heading" })}>{selected.name}</h2>
     <p className={style({ font: "body-sm", color: "neutral-subdued" })}>Data contoh · {selected.id}</p>
     <dl className={css.detailGrid}>

@@ -6,9 +6,9 @@ export const summaryMetrics = [
 ] as const;
 
 export const attentionItems = [
-  { title: "Brief Corrections", description: "Revisi brief desain kampanye", icon: "file" },
-  { title: "Result Reviews", description: "Review hasil desain katalog", icon: "review" },
-  { title: "Pending Client Actions", description: "Konfirmasi penerimaan materi promosi", icon: "file" },
+  { id: "REQ-024", name: "Desain kampanye akhir tahun", service: "Design", action: "Perbaiki brief" },
+  { id: "REQ-023", name: "Video profil produk", service: "Video", action: "Tinjau hasil" },
+  { id: "REQ-018", name: "Foto materi promosi", service: "Photo", action: "Konfirmasi penerimaan" },
 ] as const;
 
 export const upcomingItems = [
