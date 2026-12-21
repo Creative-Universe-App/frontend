@@ -88,6 +88,11 @@
   row-gap: 16px;
 }
 
+/* The top action already supplies the gap before the first section. */
+.desktop.inset:not(.fixedRail) > .hasTopContent {
+  --first-section-rail-inset: 0px;
+}
+
 /* Desktop fixed rail geometry shared by both item presentations. */
 .desktop.fixedRail > .sized[data-side-panel-collapsed] > div:first-child {
   row-gap: 8px;
@@ -329,7 +334,7 @@
 }
 
 .desktop.inset > .sized[data-side-panel-collapsed] [role="treegrid"] > [role="rowgroup"]:first-child:has(> [role="row"] > [role="rowheader"]) {
-  padding-block-start: 12px;
+  padding-block-start: var(--first-section-rail-inset, 12px);
 }
 
 .desktop.inset > .sized[data-side-panel-collapsed] [role="rowgroup"]:has(> [role="row"] > [role="rowheader"]) {
@@ -350,7 +355,7 @@
 }
 
 .desktop.inset > .sized[data-side-panel-collapsed] [role="treegrid"] > [role="rowgroup"]:first-child:has(> [role="row"] > [role="rowheader"])::before {
-  top: 20px;
+  top: calc(8px + var(--first-section-rail-inset, 12px));
 }
 
 @keyframes section-divider-fade {

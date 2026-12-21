@@ -12,7 +12,7 @@ import { Layout } from "@/components/Layout";
 import { PageHeader } from "@/components/PageHeader";
 import { usePrototypeRole } from "@/providers/PrototypeRoleProvider";
 import { designApi, type DesignEntry, type DesignPage } from "./odcs.api";
-import { navigation, sectionHref, type NavigationRole } from "./odcs.navigation";
+import { navigation, sectionHref, sectionIcons, type NavigationRole } from "./odcs.navigation";
 import css from "./ODCS.module.css";
 
 const roles: Record<string, NavigationRole> = {
@@ -135,8 +135,7 @@ function Workspace({ role }: { role: NavigationRole }) {
   return (
     <Layout variant="header-side" contentLayout="single" sideNav={{
       label: "Navigasi ODCS",
-      stateControl: "hamburger",
-      minimizedStyle: "full",
+      width: 208,
       selectedRoute: draft || entry ? null : sectionHref(section),
       topContent: canCreate || role === "manager" ? <ActionItem icon={<Add />} label="New Request"
         isDisabled={!canCreate || saving || loadingEntry || !!draft} onPress={() => {
@@ -147,9 +146,12 @@ function Workspace({ role }: { role: NavigationRole }) {
         }} /> : undefined,
       children: Object.entries(navigation[role]).map(([group, items]) => (
         <SideNavSection key={group} aria-label={group}>
-          <SideNavSectionDivider label={group.toUpperCase()} />
-          {items.map(label => <NavigationItem key={label} id={sectionHref(label)} href={sectionHref(label)} label={label}
-            isDisabled={saving || loadingEntry} />)}
+          {group !== "Workspace" && <SideNavSectionDivider label={group.toUpperCase()} />}
+          {items.map(label => {
+            const Icon = sectionIcons[label];
+            return <NavigationItem key={label} id={sectionHref(label)} href={sectionHref(label)} label={label}
+              icon={<Icon />} showTooltip isDisabled={saving || loadingEntry} />;
+          })}
         </SideNavSection>
       )),
     }}>

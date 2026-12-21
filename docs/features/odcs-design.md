@@ -4,7 +4,7 @@
 
 ## Route produk
 
-Buka `/odcs` dengan sesi Portal yang sudah selesai onboarding. Sidebar memakai layout `header-side` dan role dari sesi Laravel. Tautan playground lama mengarah ke route produk.
+Buka `/odcs` dengan sesi Portal yang sudah selesai onboarding. Sidebar memakai layout `header-side` dan role dari sesi Laravel. Ikuti contoh expandable sidebar di `/playground/sidenav`: lebar desktop 208 px saat terbuka, `NavigationItem` bersama dengan ikon Spectrum 2, dan toggle di dalam panel. Hamburger di Navbar tetap khusus mobile untuk membuka drawer. Tautan playground ODCS lama mengarah ke route produk.
 
 Irisan pertama memuat daftar dan detail request Design serta membuat atau menyunting draft Design lewat API Laravel. Client membuka draft dari sidebar. SPV Design membuat draft Design dari **New Request**. Tombol Manager menunggu konfirmasi cakupan. **New Task** menunggu izin dan alur pembuatan task. Menu yang masih dijadwalkan menampilkan statusnya. Submit, ACC dan workflow Video belum terhubung dalam UI ini.
 

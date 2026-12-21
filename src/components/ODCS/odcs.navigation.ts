@@ -1,3 +1,17 @@
+import Camera from "@react-spectrum/s2/icons/Camera";
+import ChartBarVert from "@react-spectrum/s2/icons/ChartBarVert";
+import Checkmark from "@react-spectrum/s2/icons/Checkmark";
+import Edit from "@react-spectrum/s2/icons/Edit";
+import File from "@react-spectrum/s2/icons/File";
+import FileText from "@react-spectrum/s2/icons/FileText";
+import Filmstrip from "@react-spectrum/s2/icons/Filmstrip";
+import Folder from "@react-spectrum/s2/icons/Folder";
+import History from "@react-spectrum/s2/icons/History";
+import Image from "@react-spectrum/s2/icons/Image";
+import ListBulleted from "@react-spectrum/s2/icons/ListBulleted";
+import ReviewLink from "@react-spectrum/s2/icons/ReviewLink";
+import Settings from "@react-spectrum/s2/icons/Settings";
+import UserGroup from "@react-spectrum/s2/icons/UserGroup";
 import type { Role } from "./odcs.data";
 
 export const roleLabels = {
@@ -12,10 +26,34 @@ export const roleLabels = {
 
 export type NavigationRole = keyof typeof roleLabels;
 
-const workspace = ["Overview", "My Tasks", "Schedule"];
-const management = ["Reports", "Settings"];
+export const sectionIcons = {
+  Overview: File,
+  "My Requests": FileText,
+  Drafts: File,
+  "My Tasks": ListBulleted,
+  Schedule: History,
+  "Brief Review": ReviewLink,
+  Queue: ListBulleted,
+  Revisions: Edit,
+  Shooting: Camera,
+  Editing: Filmstrip,
+  Scripting: FileText,
+  Timeline: History,
+  Storyboard: Image,
+  "Team Tasks": UserGroup,
+  Reviews: ReviewLink,
+  Approvals: Checkmark,
+  Reports: ChartBarVert,
+  Settings,
+  "All Requests": Folder,
+  Production: Filmstrip,
+};
 
-export const navigation: Record<NavigationRole, Record<string, string[]>> = {
+type Section = keyof typeof sectionIcons;
+const workspace: Section[] = ["Overview", "My Tasks", "Schedule"];
+const management: Section[] = ["Reports", "Settings"];
+
+export const navigation: Record<NavigationRole, Record<string, Section[]>> = {
   client: { Workspace: ["Overview", "My Requests", "Drafts"] },
   design: { Workspace: workspace, Production: ["Brief Review", "Queue", "Revisions"] },
   video: { Workspace: workspace, Production: ["Shooting", "Editing", "Revisions"] },

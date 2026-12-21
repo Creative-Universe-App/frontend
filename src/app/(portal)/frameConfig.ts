@@ -8,7 +8,6 @@ export const settingsFrame = {
 
 const odcsFrame = {
   variant: "header-side",
-  sideNav: { stateControl: "hamburger", minimizedStyle: "full" },
 } as const satisfies SharedFrameConfig;
 
 const initialFrames: Partial<Record<string, SharedFrameConfig>> = {
