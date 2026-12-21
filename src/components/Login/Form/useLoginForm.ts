@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useTransition, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { portalBootstrapLifetimeMs, prepareSessionAfterLogin } from "@/lib/portalBootstrap";
-import { portalCsrfToken, preparePortalCsrf } from "@/lib/portalSession";
+import { notifyPortalSessionChanged, portalCsrfToken, preparePortalCsrf } from "@/lib/portalSession";
 
 const destinations = {
   completed: "/",
@@ -94,6 +94,7 @@ export function useLoginForm(preview: boolean) {
       if (state !== "completed" && state !== "onboarding_required" && state !== "pending") {
         throw new Error("Unexpected login state");
       }
+      notifyPortalSessionChanged();
       if (state === "completed") prepareSessionAfterLogin();
       startNavigation(() => router.replace(destinations[state]));
     } catch {

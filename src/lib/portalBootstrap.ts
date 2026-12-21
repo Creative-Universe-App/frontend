@@ -3,6 +3,7 @@ type PortalEndpoint = "/api/portal/account" | "/api/portal/session" | "/api/port
 type PortalBootstrap = {
   pathname: string;
   startedAt: number;
+  sessionChange?: string | null;
   requests: Partial<Record<PortalEndpoint, Promise<Response | null>>>;
 };
 
@@ -11,6 +12,7 @@ let postLoginSession: { startedAt: number; response: Promise<Response | null> } 
 
 export const portalSessionTimeoutMs = 4_000;
 export const portalBootstrapLifetimeMs = 30_000;
+export const portalSessionChangeKey = "creative-universe:portal-session-change";
 const postLoginSessionTimeoutMs = 8_000;
 
 export function prepareSessionAfterLogin() {
@@ -34,6 +36,8 @@ export const portalBootstrapScript = `(() => {
   const login = pathname === "/login";
   if ((!login && !account && pathname !== "/" && pathname !== "/account/settings" && pathname !== "/notifications" && pathname !== "/messages") || window.__portalBootstrap) return;
 
+  let sessionChange;
+  try { sessionChange = localStorage.getItem(${JSON.stringify(portalSessionChangeKey)}); } catch {}
   const options = { headers: { Accept: "application/json" }, cache: "no-store" };
   const requests = {};
   if (login) {
@@ -47,8 +51,17 @@ export const portalBootstrapScript = `(() => {
   if (account) {
     requests["/api/portal/account"] = fetch("/api/portal/account", options).catch(() => null);
   }
-  window.__portalBootstrap = { pathname, startedAt: Date.now(), requests };
+  window.__portalBootstrap = { pathname, startedAt: Date.now(), requests, sessionChange };
 })();`;
+
+export function readBootstrappedSessionChange(): string | null | undefined {
+  return (window as PortalWindow).__portalBootstrap?.sessionChange;
+}
+
+export function rememberBootstrappedSessionChange(change: string): void {
+  const bootstrap = (window as PortalWindow).__portalBootstrap;
+  if (bootstrap) bootstrap.sessionChange = change;
+}
 
 export async function readPortalBootstrap(endpoint: PortalEndpoint, signal?: AbortSignal | null) {
   const prepared = endpoint === "/api/portal/session" && window.location.pathname === "/" ? postLoginSession : undefined;

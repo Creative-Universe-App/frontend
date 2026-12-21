@@ -1,4 +1,22 @@
-import { readPortalBootstrap } from "@/lib/portalBootstrap";
+import { portalSessionChangeKey, readPortalBootstrap, rememberBootstrappedSessionChange } from "@/lib/portalBootstrap";
+
+export function readPortalSessionChange(): string | null {
+  try {
+    return window.localStorage.getItem(portalSessionChangeKey);
+  } catch {
+    return null;
+  }
+}
+
+export function notifyPortalSessionChanged(): void {
+  try {
+    const change = `${Date.now()}:${Math.random()}`;
+    window.localStorage.setItem(portalSessionChangeKey, change);
+    rememberBootstrappedSessionChange(change);
+  } catch {
+    // Session commands still work when browser storage is unavailable.
+  }
+}
 
 export function portalSessionScope(pathname: string): string {
   return pathname === "/messages" || pathname === "/notifications" || pathname === "/account" || pathname.startsWith("/account/") ? "/" : pathname;
@@ -40,6 +58,7 @@ export async function signOutOfPortal(): Promise<void> {
   if (response.status !== 204 && response.status !== 401) {
     throw new Error("Portal sign-out failed");
   }
+  notifyPortalSessionChanged();
 }
 
 export type OnboardingDepartment = { code: string; name: string };
