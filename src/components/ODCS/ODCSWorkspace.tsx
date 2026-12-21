@@ -23,6 +23,8 @@ import { usePrototypeRole } from "@/providers/PrototypeRoleProvider";
 import { designApi, type DesignEntry, type DesignPage } from "./odcs.api";
 import { navigation, sectionHref, sectionIcons, type NavigationRole, type Section } from "./odcs.navigation";
 import { ODCSSectionPreview } from "./ODCSSectionPreview";
+import MyRequests from "./MyRequests";
+import ClientDrafts from "./ClientDrafts";
 import css from "./ODCS.module.css";
 
 const roles: Record<string, NavigationRole> = {
@@ -33,8 +35,8 @@ const roles: Record<string, NavigationRole> = {
 
 const emptyNavigation: Record<string, Section[]> = {};
 const clientSectionCopy = {
-  "My Requests": { description: "Pantau status request Design yang sudah kamu ajukan.", list: "Request saya" },
-  Drafts: { description: "Lanjutkan brief Design yang masih kamu siapkan.", list: "Draft saya" },
+  "My Requests": { description: "Pantau dan kelola semua request yang sudah kamu ajukan.", list: "Request saya" },
+  Drafts: { description: "Lanjutkan request yang masih kamu siapkan.", list: "Draft saya" },
 };
 
 function subscribeToSessionChanges(notify: () => void) {
@@ -43,8 +45,7 @@ function subscribeToSessionChanges(notify: () => void) {
 }
 
 function designSource(role: NavigationRole, section: string) {
-  if (section === "Drafts" && role === "client") return "drafts";
-  if (section === "My Requests" || (section === "Overview" && ["design", "supervisor", "manager"].includes(role))) return "requests";
+  if ((section === "My Requests" && role !== "client") || (section === "Overview" && ["design", "supervisor", "manager"].includes(role))) return "requests";
   if (role === "design" && section === "Brief Review") return "requests?status=pending";
   if (role === "design" && section === "My Tasks") return "requests";
   if (role === "design" && section === "Queue") return "requests?status=queued";
@@ -85,6 +86,8 @@ function Workspace({ role, verifiedRole }: { role?: NavigationRole; verifiedRole
   const canOpenDraft = role === "client" || role === "supervisor";
   const canSaveDraft = verifiedRole === "client" || verifiedRole === "supervisor";
   const emptyClientOverview = role === "client" && section === "Overview" && !draft && !entry;
+  const emptyClientRequests = role === "client" && section === "My Requests" && !draft && !entry;
+  const emptyClientDrafts = role === "client" && section === "Drafts" && !draft && !entry;
   const clientCopy = role === "client" && !draft && !entry && Object.hasOwn(clientSectionCopy, section)
     ? clientSectionCopy[section as keyof typeof clientSectionCopy] : undefined;
 
@@ -185,11 +188,11 @@ function Workspace({ role, verifiedRole }: { role?: NavigationRole; verifiedRole
         </SideNavSection>
       )),
     }}>
-      <div className={`${css.page} ${css.productPage}${emptyClientOverview ? ` ${css.clientOverviewPage}` : ""}`} lang="id">
+      <div className={`${css.page} ${css.productPage}${emptyClientOverview || emptyClientRequests || emptyClientDrafts ? ` ${css.clientOverviewPage}` : ""}`} lang="id">
         <PageHeader title={draft ? "Draft Design" : entry ? entry.title ?? "Request Design" : section}
           subtitle={role === "client" && draft ? "Siapkan judul dan brief sebelum melanjutkan request Design."
             : emptyClientOverview ? "Pantau dan kelola request kamu di ODCS." : clientCopy?.description ?? (role === "manager" ? "Cakupan New Request menunggu konfirmasi." : undefined)} />
-        {!emptyClientOverview && error && <p className={css.notice} role="alert">{error}</p>}
+        {!emptyClientOverview && !emptyClientRequests && !emptyClientDrafts && error && <p className={css.notice} role="alert">{error}</p>}
         {loadingEntry ? <ProgressCircle aria-label="Memuat detail" isIndeterminate /> : draft ? (
           <form className={role === "client" ? `${css.editor} ${css.editorBody}` : "flex flex-col items-start gap-4"} onSubmit={saveDraft}>
             <TextField label="Judul" isRequired maxLength={255} value={draft.title} isDisabled={saving}
@@ -203,7 +206,7 @@ function Workspace({ role, verifiedRole }: { role?: NavigationRole; verifiedRole
             {!verifiedRole && <p role="status">Sesi sedang diverifikasi sebelum draft bisa disimpan.</p>}
             {saved && <p role="status">Draft Design #{draft.id} tersimpan.</p>}
           </form>
-        ) : emptyClientOverview ? (<>
+        ) : emptyClientRequests ? <MyRequests /> : emptyClientDrafts ? <ClientDrafts /> : emptyClientOverview ? (<>
           <CompactSection headingId="client-summary-heading" title="Summary Matrix">
             <p className={style({ font: "ui-sm", color: "neutral-subdued" })}>Data contoh untuk pratinjau.</p>
             <div className={css.summaryGrid}>
