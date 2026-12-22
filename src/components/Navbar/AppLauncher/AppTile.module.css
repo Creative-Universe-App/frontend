@@ -28,12 +28,18 @@
 
 .icon {
   box-sizing: border-box;
-  display: block;
+  display: grid;
+  place-items: center;
   width: 3rem;
   height: 3rem;
   max-width: 100%;
   flex-shrink: 0;
   object-fit: contain;
+  border-radius: 0.75rem;
+  background: #4b48c9;
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 700;
 }
 
 .label {

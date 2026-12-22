@@ -4,7 +4,6 @@ import styles from "./AppTile.module.css";
 
 interface AppTileProps {
   label: string;
-  iconSrc: string;
   href: string;
 }
 
@@ -19,14 +18,12 @@ const gridLinkStyle = style({
   disableTapHighlight: true,
 });
 
-export default function AppTile({ label, iconSrc, href }: AppTileProps) {
+export default function AppTile({ label, href }: AppTileProps) {
   return (
     <li className={`app-item ${styles.item} ${gridItemStyle}`}>
       <Link className={state => `app-tile ${styles.tile} ${gridLinkStyle(state)}`}
-        aria-label={label} href={href} target="_blank" rel="noopener noreferrer">
-        {/* Original reference artwork from the supplied Adobe markup. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={`app-icon ${styles.icon}`} src={iconSrc} alt="" width={48} height={48} />
+        aria-label={label} href={href}>
+        <span className={`app-icon ${styles.icon}`} aria-hidden="true">O</span>
         <span className={`app-label ${styles.label}`}>{label}</span>
       </Link>
     </li>
