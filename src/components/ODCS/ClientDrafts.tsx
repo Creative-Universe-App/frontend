@@ -10,7 +10,9 @@ import { TextField } from "@react-spectrum/s2/TextField";
 import { TextArea } from "@react-spectrum/s2/TextArea";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { InformationTable } from "@/components/InformationTable";
-import css from "./MyRequests.module.css";
+import layout from "./ClientCollection.module.css";
+import css from "./ClientDrafts.module.css";
+import CollectionPagination from "./CollectionPagination";
 import { clientDraftExamples, draftCompleteness, draftDate, type ClientDraft } from "./clientDrafts.data";
 
 
@@ -40,7 +42,7 @@ export default function ClientDrafts({ initialDraftId }: { initialDraftId?: stri
   const pages = Math.max(1, Math.ceil(filtered.length / Number(pageSize)));
   const currentPage = Math.min(page, pages);
   const rows = filtered.slice((currentPage - 1) * Number(pageSize), currentPage * Number(pageSize));
-  if (editing) return <section className={css.detail} aria-labelledby="draft-editor-title">
+  if (editing) return <section className={layout.detail} aria-labelledby="draft-editor-title">
     <Button variant="secondary" onPress={() => { setEditing(undefined); setSaved(false); if (initialDraftId) window.history.replaceState(window.history.state, "", "#odcs-drafts"); }}>Kembali ke Drafts</Button>
     <h2 id="draft-editor-title" className={style({ font: "heading" })}>Edit Draft</h2>
     <p className={style({ font: "body-sm", color: "neutral-subdued" })}>Data contoh · perubahan hanya disimpan selama tab Drafts terbuka.</p>
@@ -53,24 +55,25 @@ export default function ClientDrafts({ initialDraftId }: { initialDraftId?: stri
       {saved && <p role="status" className={style({ font: "body-sm" })}>Draft contoh tersimpan sementara di tab Drafts.</p>}
     </form>
   </section>;
-  const content = <div className={css.content}>
+  const content = <div className={layout.content}>
     <p className={style({ font: "body-sm", color: "neutral-subdued" })}>Data contoh untuk pratinjau.</p>
-    <div className={css.toolbar}>
+    <div className={layout.toolbar}>
       <SearchField aria-label="Search draft titles" placeholder="Search draft titles" value={query} onChange={value => { setQuery(value); reset(); }} />
       <Picker label="Category" selectedKey={category} onSelectionChange={key => { setCategory(String(key)); reset(); }}><PickerItem id="All">All</PickerItem>{categories.map(item => <PickerItem id={item} key={item}>{item}</PickerItem>)}</Picker>
       <Picker label="Completeness" selectedKey={complete} onSelectionChange={key => { setComplete(String(key)); reset(); }}><PickerItem id="All">All</PickerItem><PickerItem id="Complete">Complete</PickerItem><PickerItem id="Incomplete">Incomplete</PickerItem></Picker>
       <Picker label="Sort" selectedKey={sort} onSelectionChange={key => { setSort(String(key)); reset(); }}><PickerItem id="updated">Last Updated</PickerItem><PickerItem id="newest">Newest</PickerItem><PickerItem id="oldest">Oldest</PickerItem></Picker>
     </div>
-    <div className={css.toolbar}>
-      <label className={style({ font: "ui-sm" })}>Created from <input className={css.dateInput} type="date" value={from} max={until || undefined} onChange={event => { setFrom(event.target.value); reset(); }} /></label>
-      <label className={style({ font: "ui-sm" })}>Created until <input className={css.dateInput} type="date" value={until} min={from || undefined} onChange={event => { setUntil(event.target.value); reset(); }} /></label>
+    <div className={layout.toolbar}>
+      <label className={style({ font: "ui-sm" })}>Created from <input className={layout.dateInput} type="date" value={from} max={until || undefined} onChange={event => { setFrom(event.target.value); reset(); }} /></label>
+      <label className={style({ font: "ui-sm" })}>Created until <input className={layout.dateInput} type="date" value={until} min={from || undefined} onChange={event => { setUntil(event.target.value); reset(); }} /></label>
       <Button variant="secondary" onPress={() => { setQuery(""); setCategory("All"); setComplete("All"); setFrom(""); setUntil(""); reset(); }}>Reset filters</Button>
     </div>
-    {deleting && <section className={css.preview} role="alert" aria-label="Konfirmasi hapus draft contoh"><p className={style({ font: "body" })}>Hapus draft contoh “{deleting.name}”? Perubahan hanya berlaku di halaman ini.</p><div className={css.toolbar}><Button variant="negative" onPress={() => { setDrafts(current => current.filter(draft => draft.id !== deleting.id)); setDeleting(undefined); }}>Hapus draft contoh</Button><Button variant="secondary" onPress={() => setDeleting(undefined)}>Batal</Button></div></section>}
+    {deleting && <section className={layout.preview} role="alert" aria-label="Konfirmasi hapus draft contoh"><p className={style({ font: "body" })}>Hapus draft contoh “{deleting.name}”? Perubahan hanya berlaku di halaman ini.</p><div className={layout.toolbar}><Button variant="negative" onPress={() => { setDrafts(current => current.filter(draft => draft.id !== deleting.id)); setDeleting(undefined); }}>Hapus draft contoh</Button><Button variant="secondary" onPress={() => setDeleting(undefined)}>Batal</Button></div></section>}
     {rows.length ? <InformationTable label="Draft collection" columns={columns} showMobileLabels rows={rows.map(draft => ({ id: draft.id, cells: {
       "Request Name": draft.name, Type: draft.type, Category: draft.category, Completeness: `${draftCompleteness(draft)}%`, "Created Date": draftDate(draft.created), "Last Updated": draftDate(draft.updated), Actions: <div className={css.draftActions}><Button variant="secondary" size="S" onPress={() => setEditing({ ...draft })}>Continue Editing</Button><ActionMenu isQuiet aria-label={`Actions for ${draft.name}`}><MenuItem id="delete" onAction={() => setDeleting(draft)}>Delete Draft</MenuItem></ActionMenu></div>,
     } }))} /> : <p role="status" className={style({ font: "body" })}>Tidak ada draft yang cocok dengan filter.</p>}
-    <div className={css.pagination}><span className={style({ font: "body-sm" })}>{filtered.length} draft · Halaman {currentPage} dari {pages}</span><Picker label="Items per page" selectedKey={pageSize} onSelectionChange={key => { setPageSize(String(key)); reset(); }}><PickerItem id="5">5</PickerItem><PickerItem id="10">10</PickerItem><PickerItem id="20">20</PickerItem></Picker><Button variant="secondary" isDisabled={currentPage <= 1} onPress={() => setPage(currentPage - 1)}>Sebelumnya</Button><Button variant="secondary" isDisabled={currentPage >= pages} onPress={() => setPage(currentPage + 1)}>Berikutnya</Button></div>
+    <CollectionPagination count={filtered.length} itemLabel="draft" currentPage={currentPage} totalPages={pages}
+      pageSize={pageSize} onPageChange={setPage} onPageSizeChange={size => { setPageSize(size); reset(); }} />
   </div>;
   return <Tabs aria-label="Draft service" selectedKey={service} onSelectionChange={key => { setService(String(key)); setDeleting(undefined); reset(); }} styles={style({ width: "full" })}><TabList>{services.map(item => <Tab id={item} key={item}>{item}</Tab>)}</TabList>{services.map(item => <TabPanel id={item} key={item}>{content}</TabPanel>)}</Tabs>;
 }

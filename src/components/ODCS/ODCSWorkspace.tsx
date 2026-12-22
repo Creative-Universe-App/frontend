@@ -17,7 +17,7 @@ import { usePrototypeRole } from "@/providers/PrototypeRoleProvider";
 import { designApi, type DesignEntry, type DesignPage } from "./odcs.api";
 import { navigation, sectionHref, sectionIcons, type NavigationRole, type Section } from "./odcs.navigation";
 import { ODCSSectionPreview } from "./ODCSSectionPreview";
-import MyRequests from "./MyRequests";
+import MyRequests from "./MyRequests/index";
 import ClientDrafts from "./ClientDrafts";
 import ClientOverview from "./ClientOverview/index";
 import css from "./ODCS.module.css";
@@ -206,7 +206,7 @@ function Workspace({ role, verifiedRole }: { role?: NavigationRole; verifiedRole
             {!verifiedRole && <p role="status">Sesi sedang diverifikasi sebelum draft bisa disimpan.</p>}
             {saved && <p role="status">Draft Design #{draft.id} tersimpan.</p>}
           </form>
-        ) : emptyClientRequests ? <MyRequests key={overviewRequestId ?? "list"} initialRequestId={overviewRequestId} /> : emptyClientDrafts ? <ClientDrafts key={overviewDraftId ?? "list"} initialDraftId={overviewDraftId} /> : emptyClientOverview ? <ClientOverview /> : !verifiedRole ? <ProgressCircle aria-label="Memuat sesi ODCS" isIndeterminate /> : entry ? (
+        ) : emptyClientRequests ? <MyRequests key={overviewRequestId ?? "list"} initialRequestId={overviewRequestId} onCreateRequest={canOpenDraft ? () => { setError(""); setEntry(undefined); setSaved(false); setDraft({ key: crypto.randomUUID(), title: "", brief: "" }); } : undefined} /> : emptyClientDrafts ? <ClientDrafts key={overviewDraftId ?? "list"} initialDraftId={overviewDraftId} /> : emptyClientOverview ? <ClientOverview /> : !verifiedRole ? <ProgressCircle aria-label="Memuat sesi ODCS" isIndeterminate /> : entry ? (
           <section className="flex flex-col items-start gap-4">
             <p className="whitespace-pre-wrap">{entry.brief || "Brief kosong."}</p>
             <Button variant="secondary" onPress={() => { setEntry(undefined); setError(""); }}>Kembali</Button>

@@ -1,0 +1,2 @@
+.draftActions { display: flex; align-items: center; gap: 4px; }
+.draftForm { display: flex; width: min(100%, 40rem); flex-direction: column; align-items: flex-start; gap: 16px; }

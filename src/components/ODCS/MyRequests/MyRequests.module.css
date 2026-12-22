@@ -1,0 +1,50 @@
+.detailGrid { display: grid; width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 20px; }
+.detailGrid div { display: flex; flex-direction: column; gap: 4px; }
+.detailGrid dd { margin: 0; }
+.collectionToolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.search { flex: 0 1 16rem; min-width: 0; }
+.statusFilter { width: 10rem; max-width: 100%; }
+.sortControl { width: 8rem; max-width: 100%; }
+.viewSwitcher { margin-inline-start: auto; }
+.filterFields { display: grid; gap: 12px; min-width: 0; }
+.dateRange { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.dateRange legend { margin-block-end: 4px; }
+.dateRange input { width: 100%; min-width: 0; padding-inline: 4px; }
+.filterActions { display: flex; justify-content: flex-end; }
+.requestList { list-style: none; margin: 0; padding: 0; border: 1px solid var(--s2-gray-200, #e1e1e1); }
+.requestListRow { display: grid; gap: 8px; padding: 12px; }
+.requestListRow + .requestListRow { border-top: 1px solid var(--s2-gray-200, #e1e1e1); }
+.requestListHeader { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.requestListHeader p { margin: 0; }
+.requestListDetails { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: 8px 12px; margin: 0; }
+.requestListDetails dd { margin: 0; }
+.requestIdentity, .requestStatus { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.assignee { display: flex; align-items: center; gap: 8px; }
+.assigneeInitials { display: inline-grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 50%; }
+.statusBadge { display: flex; max-width: 100%; min-width: 0; }
+.requestTarget { white-space: nowrap; }
+@container (width < 680px) { .search { flex: 1 1 100%; } }
+@container (width < 400px) { .statusFilter { flex: 1 1 60%; } .sortControl { flex: 1 1 8rem; } }
+.board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.boardColumn { display: grid; align-content: start; gap: 8px; padding: 12px; border: 1px solid var(--s2-gray-200, #e1e1e1); border-radius: 4px; min-width: 0; }
+.boardColumn h3 { margin: 0; }
+.boardCard { display: grid; gap: 4px; padding: 8px; border: 1px solid var(--s2-gray-200, #e1e1e1); border-radius: 4px; overflow-wrap: anywhere; }
+.calendarHeader { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.calendarHeader h3 { margin: 0 auto 0 0; }
+.calendarGrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; margin-top: 8px; }
+.calendarDay { min-height: 72px; padding: 6px; border: 1px solid var(--s2-gray-200, #e1e1e1); overflow-wrap: anywhere; }
+.calendarWeekday { text-align: center; }
+.calendarEvent { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 12px; }
+@container (width < 650px) {
+  .board { grid-template-columns: 1fr; }
+  .calendarGrid { grid-template-columns: 1fr; }
+  .calendarWeekday, .calendarBlank, .calendarDay[data-has-requests="false"] { display: none; }
+  .calendarDay { min-height: auto; }
+}
+@container (width < 420px) {
+  .assignee { gap: 4px; align-items: flex-start; }
+  .assigneeInitials { width: 20px; height: 20px; }
+  .requestTarget { white-space: normal; }
+}
+.emptyState { display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; padding: 32px 12px; border: 1px solid var(--s2-gray-200, #e1e1e1); border-radius: 4px; }
+.emptyState :is(h3, p) { margin: 0; }
