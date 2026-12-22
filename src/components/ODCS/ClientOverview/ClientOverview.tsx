@@ -1,7 +1,6 @@
 import DraftRequests from "./DraftRequests";
 import ActiveRequests from "./ActiveRequests";
 import NeedAttention from "./NeedAttention";
-import RecentActivity from "./RecentActivity";
 import RecentDeliveries from "./RecentDeliveries";
 import UpcomingRequests from "./UpcomingRequests";
 import RequestDistribution from "./RequestDistribution";
@@ -19,6 +18,5 @@ export default function ClientOverview() {
     </div>
     <RecentDeliveries />
     <DraftRequests />
-    <RecentActivity />
   </div>;
 }

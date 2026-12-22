@@ -1,7 +1,8 @@
 import FileText from "@react-spectrum/s2/icons/FileText";
 import Filmstrip from "@react-spectrum/s2/icons/Filmstrip";
 import Camera from "@react-spectrum/s2/icons/Camera";
-import { Button } from "@react-spectrum/s2/Button";
+import { Button } from "react-aria-components";
+import { Button as SpectrumButton } from "@react-spectrum/s2/Button";
 import { Dialog, DialogTrigger, Heading, Content } from "@react-spectrum/s2/Dialog";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { CompactSection } from "@/components/SectionHeader";
@@ -13,19 +14,19 @@ const icons = { Design: FileText, Video: Filmstrip, Photo: Camera };
 
 export default function RecentDeliveries() {
   return <CompactSection headingId="odcs-deliveries-heading" title="Recent Deliveries">
-    <div className={overviewSurface}>
+    <div className={`${css.deliveryContainer} ${overviewSurface}`}>
       <ul className={css.deliveryList} aria-labelledby="odcs-deliveries-heading">
         {deliveryItems.map(item => {
           const Icon = icons[item.service];
-          return <li className={css.deliveryRow} key={item.id}>
-            <span className={`${css.deliveryThumbnail} ${style({ backgroundColor: "gray-100", borderRadius: "default", color: "neutral-subdued" })}`} aria-hidden="true"><Icon /></span>
-            <span className={css.deliveryInfo}>
-              <span className={style({ font: "ui", fontWeight: "medium" })}>{item.name}</span>
-              <span className={style({ font: "ui-xs", color: "neutral-subdued" })}>{item.service}</span>
-            </span>
-            <span className={`${css.deliveryDate} ${style({ font: "ui-sm", color: "neutral-subdued" })}`}><span className="sr-only">Delivery Date: </span>{item.date}</span>
+          return <li key={item.id}>
             <DialogTrigger>
-              <Button variant="secondary" fillStyle="outline" size="S" aria-label={`Lihat hasil ${item.name}`}>Lihat hasil</Button>
+              <Button className={css.deliveryCard} aria-label={`Lihat hasil ${item.name}`}>
+                <span className={`${css.deliveryThumbnail} ${style({ backgroundColor: "gray-100", borderRadius: "default", color: "neutral-subdued" })}`} aria-hidden="true"><Icon /></span>
+                <span className={css.deliveryInfo}>
+                  <span className={style({ font: "ui", fontWeight: "medium" })}>{item.name}</span>
+                  <span className={style({ font: "ui-xs", color: "neutral-subdued" })}>{item.service} · {item.date}</span>
+                </span>
+              </Button>
               <Dialog size="S" isDismissible>
                 <Heading slot="title">Detail hasil</Heading>
                 <Content>
@@ -41,6 +42,24 @@ export default function RecentDeliveries() {
           </li>;
         })}
       </ul>
+    </div>
+    <div className="self-end">
+      <DialogTrigger>
+        <SpectrumButton size="S" variant="secondary">View All</SpectrumButton>
+        <Dialog size="M" isDismissible>
+          <Heading slot="title">Recent Deliveries</Heading>
+          <Content>
+            <ul className="m-0 list-none p-0">
+              {deliveryItems.map(item => <li key={item.id} className="py-2">
+                <p className={style({ font: "ui", fontWeight: "medium" })}>{item.name}</p>
+                <p className={style({ font: "ui-sm", color: "neutral-subdued" })}>{item.service} · {item.date}</p>
+                <p className={style({ font: "body-sm" })}>{item.result}</p>
+              </li>)}
+            </ul>
+            <p className={style({ font: "body-sm", color: "neutral-subdued" })}>Data contoh. File hasil belum terhubung.</p>
+          </Content>
+        </Dialog>
+      </DialogTrigger>
     </div>
   </CompactSection>;
 }

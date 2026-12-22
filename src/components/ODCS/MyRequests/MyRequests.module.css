@@ -48,3 +48,10 @@
 }
 .emptyState { display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; padding: 32px 12px; border: 1px solid var(--s2-gray-200, #e1e1e1); border-radius: 4px; }
 .emptyState :is(h3, p) { margin: 0; }
+
+@media (width < 768px) {
+  .collectionToolbar svg[width="20"][height="20"] {
+    width: 20px;
+    height: 20px;
+  }
+}

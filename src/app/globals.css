@@ -49,3 +49,8 @@
     view-transition-name: none !important;
   }
 }
+
+/* The sidebar frame owns its content scroll within the viewport. */
+html:has(.app-frame-with-sidebar) {
+  overflow: hidden;
+}

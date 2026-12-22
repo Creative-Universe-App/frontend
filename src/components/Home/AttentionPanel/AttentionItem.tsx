@@ -17,7 +17,7 @@ interface AttentionRowProps {
   action: ReactNode;
 }
 
-function AttentionRow({ href, icon, title, description, action }: AttentionRowProps) {
+export function AttentionRow({ href, icon, title, description, action }: AttentionRowProps) {
   return (
     <li className={styles.item}>
       <Link href={href} className={styles.row} aria-label={`${title}, ${description}`}>

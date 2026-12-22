@@ -21,37 +21,27 @@ export const activeRequests = [
 type UpcomingAgenda = {
   id: string;
   name: string;
-  service: "Design" | "Video" | "Photo";
-  kind: "Produksi" | "Review" | "Deadline" | "Delivery";
+  requestId: string;
   schedule: { day: string; time: string };
-};
+  involvement: "Tinjauan diperlukan" | "Kehadiran diperlukan" | "Untuk diketahui";
+} & (
+  | { service: "Design"; kind: "Brief Review" | "Result Review" | "Scheduled Delivery" }
+  | { service: "Video"; kind: "Brief Review" | "Script Review" | "Storyboard Review" | "Shooting Schedule" | "Result Review" | "Scheduled Delivery" | "Publication Schedule" }
+  | { service: "Photo"; kind: "Brief Review" | "Moodboard Review" | "Shooting Schedule" | "Result Review" | "Scheduled Delivery" }
+);
 
 export const upcomingAgenda: readonly UpcomingAgenda[] = [
-  { id: "production", name: "Sesi foto katalog baru", service: "Photo", kind: "Produksi", schedule: { day: "24 Des", time: "10.00" } },
-  { id: "review", name: "Video profil produk", service: "Video", kind: "Review", schedule: { day: "26 Des", time: "14.00" } },
-  { id: "delivery", name: "Foto materi promosi", service: "Photo", kind: "Delivery", schedule: { day: "27 Des", time: "10.00" } },
-  { id: "deadline", name: "Desain kampanye akhir tahun", service: "Design", kind: "Deadline", schedule: { day: "29 Des", time: "17.00" } },
+  { id: "brief-review", requestId: "REQ-024", name: "Desain kampanye akhir tahun", service: "Design", kind: "Brief Review", involvement: "Tinjauan diperlukan", schedule: { day: "24 Des", time: "10.00" } },
+  { id: "script-review", requestId: "REQ-023", name: "Video profil produk", service: "Video", kind: "Script Review", involvement: "Tinjauan diperlukan", schedule: { day: "26 Des", time: "14.00" } },
+  { id: "shooting", requestId: "REQ-018", name: "Foto materi promosi", service: "Photo", kind: "Shooting Schedule", involvement: "Kehadiran diperlukan", schedule: { day: "27 Des", time: "10.00" } },
+  { id: "delivery", requestId: "REQ-024", name: "Desain kampanye akhir tahun", service: "Design", kind: "Scheduled Delivery", involvement: "Untuk diketahui", schedule: { day: "29 Des", time: "17.00" } },
 ];
-
 export const deliveryItems = [
   { id: "DEL-003", name: "Desain media sosial", service: "Design", date: "20 Des 2026", result: "Materi desain untuk kampanye media sosial." },
   { id: "DEL-002", name: "Katalog produk", service: "Photo", date: "18 Des 2026", result: "Foto produk untuk katalog digital." },
   { id: "DEL-001", name: "Video acara internal", service: "Video", date: "10 Des 2026", result: "Video dokumentasi acara internal." },
 ] as const;
 
-export const activityItems = [
-  { id: "activity-1", kind: "status", description: "Status diperbarui: masuk tahap review", request: "Desain katalog", timestamp: "2026-12-21T02:30:00Z" },
-  { id: "activity-2", kind: "approval", description: "Brief disetujui", request: "Desain kampanye akhir tahun", timestamp: "2026-12-20T03:15:00Z" },
-  { id: "activity-3", kind: "revision", description: "Revisi diperbarui", request: "Banner promosi", timestamp: "2026-12-19T07:00:00Z" },
-  { id: "activity-4", kind: "delivery", description: "Hasil diserahkan", request: "Desain media sosial", timestamp: "2026-12-20T08:00:00Z" },
+export const distribution = [
+  { label: "Design", value: 10 }, { label: "Video", value: 8 }, { label: "Photo", value: 6 },
 ] as const;
-
-// Need Attention counts client actions and can overlap with lifecycle statuses.
-export const distribution = {
-  service: [
-    { label: "Design", value: 10 }, { label: "Video", value: 8 }, { label: "Photo", value: 6 },
-  ],
-  status: [
-    { label: "Active", value: 12 }, { label: "Completed", value: 9 }, { label: "Cancelled", value: 3 },
-  ],
-} as const;
