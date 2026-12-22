@@ -1,7 +1,8 @@
 import type { NextRequest } from "next/server";
 
 async function forwardPortalRequest(request: NextRequest) {
-  if (process.env.NODE_ENV !== "development" || process.env.CU_PORTAL_STAGING !== "1") {
+  const gatewayEnvironment = process.env.NODE_ENV === "development" || process.env.VERCEL === "1";
+  if (!gatewayEnvironment || process.env.CU_PORTAL_STAGING !== "1") {
     return new Response(null, { status: 404 });
   }
 
