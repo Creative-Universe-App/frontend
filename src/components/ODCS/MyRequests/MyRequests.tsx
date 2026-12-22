@@ -24,7 +24,6 @@ export default function MyRequests({ initialRequestId, onCreateRequest }: { init
   return <>
     <ServiceTabs selected={state.service} onChange={state.changeService}>
       <div className={layout.content}>
-        <p className={style({ font: "body-sm", color: "neutral-subdued" })}>Data contoh untuk pratinjau.</p>
         <CollectionToolbar filters={state.filters} view={state.view} onViewChange={state.setView} onFilterChange={state.changeFilter} onReset={state.resetFilters} />
         {state.filtered.length ? <RequestCollection rows={paginated ? state.rows : state.filtered} view={state.view} onPreview={state.setPreview} onDetail={state.setSelected} onCancel={setCancelCandidate} /> :
           <section role="status" className={css.emptyState}>
@@ -32,7 +31,7 @@ export default function MyRequests({ initialRequestId, onCreateRequest }: { init
             <p className={style({ font: "body-sm", color: "neutral-subdued" })}>{state.hasRequests ? "Try adjusting your search or filters." : "Create a request to get started."}</p>
             {state.hasRequests ? <Button variant="secondary" onPress={state.resetFilters}>Clear Filters</Button> : <Button variant="accent" isDisabled={!onCreateRequest} onPress={onCreateRequest}>Create Request</Button>}
           </section>}
-        {paginated && <CollectionPagination itemLabel="request" {...state.pagination} />}
+        {paginated && <CollectionPagination itemLabel="request" compactMobile {...state.pagination} />}
       </div>
     </ServiceTabs>
     <DialogContainer onDismiss={() => state.setPreview(undefined)}>

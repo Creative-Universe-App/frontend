@@ -61,6 +61,7 @@
     border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
   }
   .compact tr + tr { border-block-start: 0; }
+  .compact tr:last-child td { border-bottom: 0; }
   .compact tr td, .compact tr td:first-child, .compact tr td:last-child {
     min-width: 0;
     padding: 0;

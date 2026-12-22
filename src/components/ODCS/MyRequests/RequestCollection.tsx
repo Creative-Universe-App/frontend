@@ -1,4 +1,9 @@
+import type { ReactNode } from "react";
 import { ActionMenu, MenuItem, MenuSection } from "@react-spectrum/s2/ActionMenu";
+import FileText from "@react-spectrum/s2/icons/FileText";
+import Filmstrip from "@react-spectrum/s2/icons/Filmstrip";
+import Camera from "@react-spectrum/s2/icons/Camera";
+import InfoCircle from "@react-spectrum/s2/icons/InfoCircle";
 import { StatusLight } from "@react-spectrum/s2/StatusLight";
 import { style } from "@react-spectrum/s2/style" with { type: "macro" };
 import { InformationTable, type InformationTableColumn } from "@/components/InformationTable";
@@ -28,14 +33,48 @@ export function Assignee({ name }: { name: string }) {
   </span>;
 }
 
-export function RequestStatus({ request }: { request: ClientRequest }) {
+export function RequestStatus({ request, showAttention = true }: { request: ClientRequest; showAttention?: boolean }) {
   const variant = request.status === "Completed" ? "positive" : request.status === "Active" ? "informative" : "neutral";
   return <span className={css.requestStatus}>
     <span className={css.statusBadge}><StatusLight size="S" variant={variant}>{request.workflowStatus}</StatusLight></span>
-    {request.needsAttention && <span className={secondaryText}>Perlu tindakan</span>}
+    {showAttention && request.needsAttention && <span className={style({ font: "ui-xs", color: "orange-1000" })}>Need Attention</span>}
   </span>;
 }
 
+function MobileTableItem({ request, actions }: { request: ClientRequest; actions: ReactNode }) {
+  return <li className={css.mobileTableItem}>
+    <div className={css.mobileTableIdentity}>
+      <span className={primaryText}>{request.name}</span>
+      <span className={secondaryText}>{request.id} · {request.type}</span>
+      {request.needsAttention && <span className={style({ font: "ui-xs", color: "orange-1000" })}>Need Attention</span>}
+    </div>
+    <div className={css.mobileTableAction}>{actions}</div>
+    <dl className={css.mobileTableDetails}>
+      <div><dt className={secondaryText}>Assignee</dt><dd><Assignee name={request.assignee} /></dd></div>
+      <div><dt className={secondaryText}>Target</dt><dd><time dateTime={request.target}>{formatShortRequestDate(request.target)}</time></dd></div>
+      <div className={css.mobileTableStatus}><dt className={secondaryText}>Status</dt><dd><RequestStatus request={request} showAttention={false} /></dd></div>
+    </dl>
+  </li>;
+}
+
+function MobileListItem({ request, actions }: { request: ClientRequest; actions: ReactNode }) {
+  const ServiceIcon = request.type === "Video" ? Filmstrip : request.type === "Photo" ? Camera : FileText;
+  const date = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", timeZone: "UTC" })
+    .format(new Date(`${request.target}T00:00:00Z`));
+  return <li className={css.mobileListItem}>
+    <span className={css.mobileListIcon} aria-hidden="true"><ServiceIcon /></span>
+    <div className={css.mobileListContent}>
+      <span className={primaryText}>{request.name}</span>
+      <span className={secondaryText}>{request.id} · {request.type}</span>
+      <span className={secondaryText}>{request.assignee} · <time dateTime={request.target}>{date}</time></span>
+      <span className={css.mobileListStatus}>
+        <RequestStatus request={request} showAttention={false} />
+        {request.needsAttention && <span className={`${css.mobileListAttention} ${style({ color: "orange-1000" })}`} role="img" aria-label="Need Attention"><InfoCircle /></span>}
+      </span>
+    </div>
+    <div className={css.mobileListAction}>{actions}</div>
+  </li>;
+}
 interface RequestCollectionProps {
   rows: readonly ClientRequest[];
   view: RequestView;
@@ -61,38 +100,52 @@ export default function RequestCollection({ rows, view, onPreview, onDetail, onC
   </ActionMenu>;
 
   if (view === "board") return <BoardView rows={rows} actions={rowActions} />;
-  if (view === "calendar") return <CalendarView rows={rows} actions={rowActions} />;
+  if (view === "calendar") return <CalendarView rows={rows} actions={rowActions} onDetail={onDetail} />;
 
-  if (view === "list") return <ul aria-label="Request list" className={`${css.requestList} ${style({ backgroundColor: "base", borderRadius: "default" })}`}>
-    {rows.map(row => <li key={row.id} className={css.requestListRow}>
-      <div className={css.requestListHeader}>
-        <div>
-          <p className={style({ font: "ui", fontWeight: "medium" })}>{row.name}</p>
-          <p className={style({ font: "ui-sm", color: "neutral-subdued" })}>{row.id} · {row.type}</p>
+  if (view === "list") return <>
+    <ul aria-label="Request list" className={`${css.requestList} ${css.desktopRequestList} ${style({ backgroundColor: "base", borderRadius: "default" })}`}>
+    {rows.map(row => {
+      const ServiceIcon = row.type === "Video" ? Filmstrip : row.type === "Photo" ? Camera : FileText;
+      return <li key={row.id} className={css.requestListRow}>
+        <span className={`${css.requestServiceIcon} ${style({ backgroundColor: "gray-100", color: "neutral-subdued" })}`} aria-hidden="true"><ServiceIcon /></span>
+        <div className={css.requestListBody}>
+          <div className={css.requestListHeader}>
+            <div className={css.requestIdentity}>
+              <span className={primaryText}>{row.name}</span>
+              <span className={secondaryText}>{row.id} · {row.type}</span>
+            </div>
+            {rowActions(row)}
+          </div>
+          <RequestStatus request={row} />
+          <div className={`${css.requestListMeta} ${style({ font: "ui-xs", color: "neutral-subdued" })}`}>
+            <Assignee name={row.assignee} />
+            <span>Target <time dateTime={row.target}>{formatShortRequestDate(row.target)}</time></span>
+          </div>
         </div>
-        {rowActions(row)}
-      </div>
-      <dl className={`${css.requestListDetails} ${style({ font: "ui-sm" })}`}>
-        <div><dt className={secondaryText}>Assignee</dt><dd><Assignee name={row.assignee} /></dd></div>
-        <div><dt className={secondaryText}>Status</dt><dd><RequestStatus request={row} /></dd></div>
-        <div><dt className={secondaryText}>Target</dt><dd><time dateTime={row.target}>{formatShortRequestDate(row.target)}</time></dd></div>
-      </dl>
-    </li>)}
-  </ul>;
-
+      </li>;
+    })}
+    </ul>
+    <ul aria-label="Request list" className={`${css.requestList} ${css.mobileRequestList} ${style({ backgroundColor: "base", borderRadius: "default" })}`}>
+      {rows.map(row => <MobileListItem key={row.id} request={row} actions={rowActions(row)} />)}
+    </ul>
+  </>;
   const tableRows = rows.map(row => ({
     id: row.id,
     cells: {
       request: <div className={css.requestIdentity}>
         <span className={primaryText}>{row.name}</span>
         <span className={secondaryText}>{row.id} · {row.type}</span>
+        {row.needsAttention && <span className={style({ font: "ui-xs", color: "orange-1000" })}>Need Attention</span>}
       </div>,
       assignee: <Assignee name={row.assignee} />,
-      status: <RequestStatus request={row} />,
+      status: <RequestStatus request={row} showAttention={false} />,
       target: <time className={css.requestTarget} dateTime={row.target} title={formatRequestDate(row.target)}>{formatShortRequestDate(row.target)}</time>,
       actions: rowActions(row),
     },
   }));
 
-  return <InformationTable label="Request list" columns={columns} density="compact" showMobileLabels rows={tableRows} />;
+  return <div className={css.tableView}>
+    <div className={css.desktopTable}><InformationTable label="Request list" columns={columns} density="compact" showMobileLabels rows={tableRows} /></div>
+    <ul aria-label="Request list" className={`${css.mobileTableList} ${style({ backgroundColor: "base", borderRadius: "default" })}`}>{rows.map(row => <MobileTableItem key={row.id} request={row} actions={rowActions(row)} />)}</ul>
+  </div>;
 }

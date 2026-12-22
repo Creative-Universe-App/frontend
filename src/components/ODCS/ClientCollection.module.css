@@ -1,7 +1,15 @@
 .content { display: flex; flex-direction: column; gap: 16px; padding-block-start: 16px; min-width: 0; }
 .toolbar, .pagination { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; }
-.pagination { justify-content: flex-end; align-items: center; }
+.pagination { justify-content: space-between; align-items: center; gap: 8px 12px; }
+.paginationControls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; }
+.paginationNavigation { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 2px; }
+.paginationNavigation button[aria-pressed] { display: inline-flex; justify-content: center; align-items: center; min-width: 30px; padding-inline: 0; text-align: center; }
 .pagination > :first-child { margin-inline-end: auto; }
 .detail { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .dateInput { display: block; margin-block-start: 6px; padding: 7px 8px; color: inherit; background: transparent; border: 1px solid var(--s2-gray-400, #999); border-radius: 6px; }
 .preview { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 16px; border: 1px solid var(--s2-gray-200, #e1e1e1); border-radius: 8px; }
+@media (width < 600px) {
+  .paginationControls { width: 100%; justify-content: space-between; }
+  .paginationCompactMobile .paginationCount, .paginationCompactMobile .paginationPageSize { display: none; }
+  .paginationCompactMobile .paginationControls { justify-content: flex-end; }
+}
