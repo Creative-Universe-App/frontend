@@ -1,2 +1,25 @@
 .draftActions { display: flex; align-items: center; gap: 4px; }
 .draftForm { display: flex; width: min(100%, 40rem); flex-direction: column; align-items: flex-start; gap: 16px; }
+.desktopToolbar { display: flex; flex-direction: column; gap: 16px; }
+.mobileToolbar, .mobileDraftList { display: none; }
+@container (width < 620px) {
+  .desktopToolbar, .desktopCollection { display: none; }
+  .mobileToolbar { display: grid; gap: 8px; min-width: 0; }
+  .mobileToolbarControls { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .mobileToolbarControls > :first-child { flex: 1 1 0; min-width: 0; }
+  .mobileDraftList { display: block; list-style: none; margin: 0; padding: 0; border: 1px solid light-dark(#e1e1e1, #444444); }
+  .mobileDraftItem { display: grid; gap: 10px; padding: 12px; min-width: 0; }
+  .mobileDraftItem + .mobileDraftItem { border-top: 1px solid light-dark(#e1e1e1, #444444); }
+  .mobileDraftHeader, .mobileDraftFooter { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .mobileDraftHeader { align-items: flex-start; }
+  .mobileDraftIdentity { display: flex; min-width: 0; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
+  .mobileDraftFooter { flex-wrap: wrap; }
+}
+.filterFields { display: grid; gap: 12px; min-width: 0; padding: 4px; }
+.dateRange { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.dateRange legend { margin-block-end: 4px; }
+.filterActions { display: flex; justify-content: flex-end; }
+@media (width < 360px) { .dateRange { grid-template-columns: minmax(0, 1fr); } }
+@media (width < 768px) {
+  :global(body):has(.filterFields) :global([role="dialog"] [role="application"] table[role="grid"]) { width: 100%; table-layout: fixed; }
+}
