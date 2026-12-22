@@ -42,6 +42,10 @@ Tambahkan `CU_PORTAL_STAGING=1` ke lingkungan proses Next.js atau ke
 route handler Next.js meneruskan `/api/portal/*` ke
 `https://creative.doran.id/stage/api/portal/*` melalui origin frontend.
 Mode staging mengambil prioritas jika `CU_LOCAL_LOGIN_ORIGIN` juga terisi.
+Pada proyek `cu-frontend` di Vercel, gateway yang sama aktif ketika
+`VERCEL=1` dan `CU_PORTAL_STAGING=1`. Gunakan environment Production dan
+Preview untuk konfigurasi staging di Vercel. Proses development lokal tetap
+menggunakan pilihan `CU_LOCAL_LOGIN_ORIGIN` atau `CU_PORTAL_STAGING` miliknya.
 Request ke `/` tanpa cookie langsung diarahkan ke `/login`. Halaman login
 memulai CSRF saat dibuka dan memakai respons yang masih baru saat submit.
 Sediakan `CU_STAGING_PORTAL_GATEWAY_TOKEN` sebagai secret proses Next.js

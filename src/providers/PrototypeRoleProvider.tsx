@@ -21,7 +21,7 @@ const homeRoles = new Map<string, HomeRole>([
 const PrototypeRoleContext = createContext<{
   role: HomeRole | null;
   portalRole: string | null;
-  sessionStatus: "checking" | "authenticated";
+  sessionStatus: "checking" | "authenticated" | "error";
 } | null>(null);
 
 export function usePrototypeRole() {
@@ -39,9 +39,11 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
     portalRole: string;
   } | null>(null);
   const [previousScope, setPreviousScope] = useState(scope);
+  const [failedScope, setFailedScope] = useState<string | null>(null);
   if (scope !== previousScope) {
     setPreviousScope(scope);
     setResult(null);
+    setFailedScope(null);
   }
 
   useEffect(() => {
@@ -72,6 +74,7 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
         controller.signal.throwIfAborted();
 
         if (response.status === 401 || response.status === 403) {
+          setFailedScope(null);
           rememberPortalRoleHint(null);
           setResult(null);
           if (scope === "/") router.replace("/login");
@@ -82,6 +85,7 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
         const session: { state?: unknown; role?: unknown } = await response.json();
         controller.signal.throwIfAborted();
         if (session.state === "onboarding_required" || session.state === "pending") {
+          setFailedScope(null);
           rememberPortalRoleHint(null);
           setResult(null);
           if (scope === "/") {
@@ -95,8 +99,10 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
         if (session.state !== "completed" || !role) throw new Error("Unexpected session");
         if (sessionChange === readPortalSessionChange()) rememberPortalRoleHint(portalRole);
         retryDelay = 1_000;
+        setFailedScope(null);
         setResult({ scope, role, portalRole });
       } catch {
+        if (!disposed) setFailedScope(scope);
         if (!disposed && navigator.onLine) {
           retry = setTimeout(() => void checkSession(), retryDelay);
           retryDelay = Math.min(retryDelay * 2, 15_000);
@@ -125,7 +131,7 @@ export function PrototypeRoleProvider({ children }: { children: ReactNode }) {
     <PrototypeRoleContext.Provider value={{
       role,
       portalRole: result?.scope === scope ? result.portalRole : null,
-      sessionStatus: role ? "authenticated" : "checking",
+      sessionStatus: role ? "authenticated" : failedScope === scope ? "error" : "checking",
     }}>
       {children}
     </PrototypeRoleContext.Provider>
