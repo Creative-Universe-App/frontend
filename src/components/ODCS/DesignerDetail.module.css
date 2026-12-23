@@ -1,0 +1,20 @@
+.root, .panel { display: grid; gap: 16px; min-width: 0; }
+.root p, .panel p { margin: 0; }
+.identity { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.avatar { position: relative; flex: none; width: 48px; height: 48px; }
+.availability { position: absolute; inset-inline-end: 0; bottom: 0; display: grid; place-items: center; width: 14px; height: 14px; }
+.availabilityDot { display: block; width: 10px; height: 10px; }
+.identityText, .delivery { display: grid; gap: 4px; min-width: 0; }
+.queueSection { display: grid; gap: 4px; min-width: 0; }
+.queueHeading, .queueMeta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.queueHeading h4 { margin: 0; }
+.queue { display: grid; margin: 0; padding: 0; list-style: none; }
+.queueItem { display: grid; min-width: 0; }
+.queueContent { display: grid; gap: 8px; min-width: 0; padding-block: 12px; }
+.queueContent > span { overflow-wrap: anywhere; }
+.queueMeta { justify-content: space-between; }
+.queueAction { justify-self: start; }
+.specializations { display: flex; flex-wrap: wrap; gap: 8px; }
+.performance { display: grid; gap: 16px; margin: 0; }
+.performanceRow { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.performanceRow dd { margin: 0; text-align: end; }

@@ -20,6 +20,7 @@ import { ODCSSectionPreview } from "./ODCSSectionPreview";
 import MyRequests from "./MyRequests/index";
 import ClientDrafts from "./ClientDrafts";
 import ClientOverview from "./ClientOverview/index";
+import RequestWizard from "./RequestWizard";
 import css from "./ODCS.module.css";
 
 const roles: Record<string, NavigationRole> = {
@@ -189,11 +190,11 @@ function Workspace({ role, verifiedRole }: { role?: NavigationRole; verifiedRole
       )),
     }}>
       <div className={`${css.page} ${css.productPage}${emptyClientOverview || emptyClientRequests || emptyClientDrafts ? ` ${css.clientOverviewPage}` : ""}`} lang="id">
-        <PageHeader title={draft ? "Draft Design" : entry ? entry.title ?? "Request Design" : section}
+        {!draft?.key && <PageHeader title={draft ? "Draft Design" : entry ? entry.title ?? "Request Design" : section}
           subtitle={role === "client" && draft ? "Siapkan judul dan brief sebelum melanjutkan request Design."
-            : emptyClientOverview ? "Pantau dan kelola request kamu di ODCS." : clientCopy?.description ?? (role === "manager" ? "Cakupan New Request menunggu konfirmasi." : undefined)} />
-        {!emptyClientOverview && !emptyClientRequests && !emptyClientDrafts && error && <p className={css.notice} role="alert">{error}</p>}
-        {loadingEntry ? <ProgressCircle aria-label="Memuat detail" isIndeterminate /> : draft ? (
+            : emptyClientOverview ? "Pantau dan kelola request kamu di ODCS." : clientCopy?.description ?? (role === "manager" ? "Cakupan New Request menunggu konfirmasi." : undefined)} />}
+        {!draft?.key && !emptyClientOverview && !emptyClientRequests && !emptyClientDrafts && error && <p className={css.notice} role="alert">{error}</p>}
+        {draft?.key ? <RequestWizard /> : loadingEntry ? <ProgressCircle aria-label="Memuat detail" isIndeterminate /> : draft ? (
           <form className={role === "client" ? `${css.editor} ${css.editorBody}` : "flex flex-col items-start gap-4"} onSubmit={saveDraft}>
             <TextField label="Judul" isRequired maxLength={255} value={draft.title} isDisabled={saving}
               onChange={title => { setSaved(false); setDraft({ ...draft, title }); }} />
