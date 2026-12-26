@@ -151,6 +151,10 @@
   padding-inline: 16px;
 }
 
+@media (width >= 1024px) {
+  .productPage { flex-grow: 1; }
+}
+
 .clientOverviewPage {
   container-type: inline-size;
   padding: 16px;
